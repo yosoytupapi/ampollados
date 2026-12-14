@@ -1,11 +1,20 @@
 // Sirve la página y le pone a cada URL su título, descripción, datos estructurados
 // y un resumen en HTML (para buscadores y vistas previas). Después la app lo reemplaza.
+import { ogImage } from './og.js';
 let META = null;
+const loadMeta = async (env, url) => { if (!META) { try { META = await (await env.ASSETS.fetch(new Request(url.origin + '/meta.json'))).json(); } catch (e) { META = {}; } } };
 const PAGES = new Set(['', 'resultados', 'campeones', 'rankings', 'clubes', 'seleccion', 'colabora']);
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.hostname === 'www.ampollados.com.ar') { url.hostname = 'ampollados.com.ar'; return Response.redirect(url.toString(), 301); }
+    const og = url.pathname.match(/^\/og\/(remeros|clubes|regatas)\/([^/]+)\.png$/);
+    if (og) {
+      await loadMeta(env, url);
+      const info = META[og[1] + '/' + decodeURIComponent(og[2])];
+      if (info && info.o) { try { return await ogImage(env, url, info, ctx); } catch (e) { return env.ASSETS.fetch(new Request(url.origin + '/og.png')); } }
+      return env.ASSETS.fetch(new Request(url.origin + '/og.png'));
+    }
     const res = await env.ASSETS.fetch(req);
     if (!(res.headers.get('content-type') || '').includes('text/html')) return res;
     const path = url.pathname.replace(/\/$/, '');
@@ -14,7 +23,7 @@ export default {
     if (m) { key = m[1] + '/' + decodeURIComponent(m[2]); ssrKey = key; }
     else { const p = path.replace(/^\//, ''); if (PAGES.has(p)) { key = 'page/' + p; ssrKey = p || 'home'; } }
     if (!key) return res;
-    if (!META) { try { META = await (await env.ASSETS.fetch(new Request(url.origin + '/meta.json'))).json(); } catch (e) { META = {}; } }
+    await loadMeta(env, url);
     const info = META[key];
     let head = '', body = '';
     try {
@@ -33,6 +42,10 @@ export default {
         .on('meta[name="description"]', set('content', info.d))
         .on('meta[property="og:title"]', set('content', title))
         .on('meta[property="og:description"]', set('content', info.d));
+    }
+    if (m && info && info.o) {
+      const img = 'https://ampollados.com.ar/og/' + m[1] + '/' + encodeURIComponent(decodeURIComponent(m[2])) + '.png?v=1';
+      rw = rw.on('meta[property="og:image"]', set('content', img)).on('meta[property="og:image:secure_url"]', set('content', img)).on('meta[name="twitter:image"]', set('content', img));
     }
     rw = rw.on('meta[property="og:url"]', set('content', canon)).on('link[rel="canonical"]', set('href', canon));
     if (head) rw = rw.on('head', { element(e) { e.append(head, { html: true }); } });

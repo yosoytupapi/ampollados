@@ -49,7 +49,7 @@ for r in regs:
             if med and CIR(r)=='oficial':c['m'][med-1]+=1
         REGD[r['id']].append((evn(e),e.get('fase') or '',sorted(pod,key=lambda z:z[0])))
     fecha=r['d'];place=(', '+r['p']) if r.get('p') else ''
-    meta['regatas/'+r['id']]={'t':r['n']+' '+r['d'][:4],'d':'Resultados de '+r['n']+' ('+fecha+place+'): '+str(len(r['ev']))+' pruebas, tiempos y tripulaciones.'}
+    meta['regatas/'+r['id']]={'o':{'k':'g','n':r['n'],'f':r['d'],'p':r.get('p') or '','e':len(r['ev']),'c':r.get('k') or ''},'t':r['n']+' '+r['d'][:4],'d':'Resultados de '+r['n']+' ('+fecha+place+'): '+str(len(r['ev']))+' pruebas, tiempos y tripulaciones.'}
 def mtxt(m):
     t=[]
     if m[0]:t.append(f"{m[0]} {'oro' if m[0]==1 else 'oros'}")
@@ -60,11 +60,11 @@ for i,o in rw.items():
     tot=[sum(v[k] for v in o['m'].values()) for k in range(3)]
     d=o['n']+(' (timonel)' if o.get('tim') else '')+', '+cln(o['cl'])+'. '+str(len(o['reg']))+(' regata' if len(o['reg'])==1 else ' regatas')+' y '+str(o['pr'])+(' prueba' if o['pr']==1 else ' pruebas')
     d+=('; '+mtxt(tot) if sum(tot) else '')+'. Historial, tiempos y compañeros de bote en Ampollados.'
-    meta['remeros/'+i]={'t':o['n']+' · '+cls(o['cl']),'d':d}
+    meta['remeros/'+i]={'t':o['n']+' · '+cls(o['cl']),'d':d,'o':{'k':'r','n':o['n'],'c':cln(o['cl']),'m':tot,'r':len(o['reg']),'p':o['pr'],'x':1 if o.get('tim') else 0}}
 for c,v in clubs.items():
     if (CL.get(c) or {}).get('pais'):continue
     d=cln(c)+': resultados, medallas, figuras y plantel en '+str(len(v['reg']))+' regatas'+('; en el circuito oficial '+mtxt(v['m']) if sum(v['m']) else '')+'.'
-    meta['clubes/'+c]={'t':cln(c),'d':d}
+    meta['clubes/'+c]={'t':cln(c),'d':d,'o':{'k':'c','n':cln(c),'m':v['m'],'r':len(v['reg'])}}
 json.dump(meta,open(os.path.join(ROOT,'public','meta.json'),'w'),ensure_ascii=False,separators=(',',':'))
 
 # ---- contenido pre-renderizado para buscadores (SSR liviano) ----
