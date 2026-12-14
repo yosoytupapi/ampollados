@@ -18,6 +18,7 @@
 <meta property="og:description" content="Buscá a cualquier remero o club y mirá su historial, sus medallas y con quién remó.">
 <meta property="og:image" content="https://ampollados.com.ar/og.png">
 <meta property="og:url" content="https://ampollados.com.ar/">
+<link rel="canonical" href="https://ampollados.com.ar/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b4f9c">
 <meta name="claude:search" content="Prototipo de un sitio de resultados de remo argentino, al estilo de los portales de resultados deportivos. Se navega por temporadas, regatas, pruebas con tiempos, perfiles de remeros y de clubes con su historial, ranking anual, historial de campeones y récords, y los editores cargan resultados pegándolos desde una planilla. Diseño en azul, celeste y blanco con un ocho remando sobre el río.">
@@ -437,7 +438,7 @@ const rstat=(o,f={})=>{const s={o,pr:0,reg:new Set(),m:[0,0,0],pt:0,km:0,boats:n
     s.pr++;s.reg.add(h.r.id);s.km+=evDist(h.r,h.e);if(h.cox){s.cox++;continue}if(h.x.med)s.m[h.x.med-1]++;s.pt+=h.x.pt;s.boats.add(h.e.b)}
   s.nreg=s.reg.size;s.med=s.m[0]+s.m[1]+s.m[2];return s};
 const medTxt=m=>md(1)+m[0]+' &nbsp;'+md(2)+m[1]+' &nbsp;'+md(3)+m[2];
-const tabs=(ns,key,cur,opts)=>'<div class="tabs" role="tablist">'+opts.map(([v,n,c])=>'<a href="'+esc(location.hash||'#inicio')+'" role="tab" aria-selected="'+(String(cur)==String(v))+'" class="'+(String(cur)==String(v)?'on':'')+'" data-f="'+ns+':'+key+':'+esc(v)+'">'+esc(n)+(c!=null?' <small>'+c+'</small>':'')+'</a>').join('')+'</div>';
+const tabs=(ns,key,cur,opts)=>'<div class="tabs" role="tablist">'+opts.map(([v,n,c])=>'<a href="'+esc(HH())+'" role="tab" aria-selected="'+(String(cur)==String(v))+'" class="'+(String(cur)==String(v)?'on':'')+'" data-f="'+ns+':'+key+':'+esc(v)+'">'+esc(n)+(c!=null?' <small>'+c+'</small>':'')+'</a>').join('')+'</div>';
 const sect=(t,more,body,id)=>'<section class="sect"'+(id?' id="'+id+'"':'')+'><div class="hd"><h2>'+t+'</h2>'+(more||'')+'</div>'+body+'</section>';
 const winOf=e=>e.cr.find(x=>x.p==1)||null;
 const clubBars=(rk,max,href=true)=>rk.map((c,i)=>'<a class="bar" href="#club-'+esc(c.id)+'"><span>'+(i+1)+'. '+esc(isPais(c.id)?c.n:c.s)+'</span><div style="width:'+Math.max(2,c.pt/max*100)+'%"></div><b>'+c.pt+'</b></a>').join('');
@@ -598,7 +599,7 @@ V.vsc=arg=>{const [ia,ib]=String(arg||'').split('~');const A=ia&&allClubs().some
     body='<div class="card vsbox">'+vsRow('Puntos '+SEASON,ca.pt,cb.pt)+vsRow(md(1)+'Oros',ca.m[0],cb.m[0])+vsRow(md(2)+'Platas',ca.m[1],cb.m[1])+vsRow(md(3)+'Bronces',ca.m[2],cb.m[2])+vsRow('Botes',ca.nb,cb.nb)+vsRow('Remeros',nr(A.id),nr(B.id))+'</div>'+
     sect('Prueba por prueba','',ls.length?'<div class="score"><b>'+wa+'</b><span>'+esc(A.s)+' – '+esc(B.s)+'<br><span class="mute small">'+pl(ls.length,'prueba con los dos','pruebas con los dos')+', gana el que terminó más adelante</span></span><b>'+wb+'</b></div><details class="more"><summary>Ver las '+ls.length+' pruebas</summary><div class="scroll"><table class="stack"><thead><tr><th>Regata</th><th>Prueba</th><th class="n">'+esc(A.s)+'</th><th class="n">'+esc(B.s)+'</th></tr></thead><tbody>'+ls.slice().reverse().map(v=>'<tr><td><a href="#regata-'+esc(v.r.id)+'">'+esc(v.r.n)+'</a></td><td>'+esc(evName(v.e))+'</td><td class="n">'+v.ba+'º</td><td class="n">'+v.bb+'º</td></tr>').join('')+'</tbody></table></div></details>':'<p class="mute">No coincidieron en ninguna prueba en '+SEASON+'.</p>');
   }
-  return '<div class="wrap"><h1>Cara a cara de clubes</h1><p class="mute">Compará dos clubes en la temporada '+SEASON+'.</p>'+seasons(location.hash.slice(1))+'<div class="vs">'+vsSide(A,ib,'a',1)+'<span class="vsx">VS</span>'+vsSide(B,ia,'b',1)+'</div>'+body+'</div>'};
+  return '<div class="wrap"><h1>Cara a cara de clubes</h1><p class="mute">Compará dos clubes en la temporada '+SEASON+'.</p>'+seasons(HH().slice(1))+'<div class="vs">'+vsSide(A,ib,'a',1)+'<span class="vsx">VS</span>'+vsSide(B,ia,'b',1)+'</div>'+body+'</div>'};
 
 /* buscar */
 V.buscar=()=>{const top=IDX.list.filter(o=>!o.tim).map(o=>rstat(o,{y:SEASON})).filter(s=>s.med).sort((a,b)=>b.m[0]-a.m[0]||b.med-a.med).slice(0,12);
@@ -724,33 +725,60 @@ const handlers={
   'b-club':async(b)=>{const id=val('k-id');if(!id)return out('k-out','err','Elegí un club.');b.disabled=true;try{await DB.doc('clubes/'+id).set({s:val('k-s')||CL(id).s,n:val('k-n')||CL(id).n,c:val('k-c')});out('k-out','ok','Club guardado.')}catch(err){out('k-out','err','No se pudo guardar: '+esc(err&&err.message||err))}b.disabled=false}
 };
 
+/* direcciones */
+const RES_K=['oficial','promocional','travesia','internacional'];
+const P2H=p=>{p=decodeURIComponent(String(p||'/').replace(/\/+$/,''))||'/';let m;
+  if(p=='/')return '#inicio';
+  if(m=p.match(/^\/regatas\/(.+)$/))return '#regata-'+m[1];
+  if(m=p.match(/^\/remeros\/(.+)$/))return '#remero-'+m[1];
+  if(m=p.match(/^\/clubes\/(.+)$/))return '#club-'+m[1];
+  if(m=p.match(/^\/cara-a-cara-clubes(?:\/(.*))?$/))return '#vsc-'+(m[1]||'');
+  if(m=p.match(/^\/cara-a-cara(?:\/(.*))?$/))return '#vs-'+(m[1]||'');
+  if(m=p.match(/^\/resultados\/(\w+)$/))return '#'+m[1];
+  if(m=p.match(/^\/rankings\/(\w+)$/))return '#'+(m[1]=='campeones'?'historial':m[1]);
+  return '#'+p.slice(1)};
+const H2P=h=>{h=String(h||'');if(h[0]=='/')return h;h=h.replace(/^#/,'');let m;
+  if(!h||h=='inicio')return '/';
+  if(m=h.match(/^regata-(.+)$/))return '/regatas/'+m[1];
+  if(m=h.match(/^remero-(.+)$/))return '/remeros/'+m[1];
+  if(m=h.match(/^club-(.+)$/))return '/clubes/'+m[1];
+  if(m=h.match(/^vsc-(.*)$/))return '/cara-a-cara-clubes'+(m[1]?'/'+m[1]:'');
+  if(m=h.match(/^vs-(.*)$/))return '/cara-a-cara'+(m[1]?'/'+m[1]:'');
+  if(RES_K.includes(h))return '/resultados/'+h;
+  if(h=='records')return '/rankings/records';if(h=='historial')return '/rankings/campeones';
+  if(h=='regatas')return '/resultados';if(h=='remeros')return '/buscar';if(h=='ranking')return '/rankings';
+  return '/'+h};
+const HH=()=>P2H(location.pathname);
+const fixLinks=root=>{for(const a of root.querySelectorAll('a[href^="#"]')){const h=a.getAttribute('href');if(h=='#pruebas')continue;a.setAttribute('href',H2P(h))}};
+const NAV=(h,rep)=>{const p=H2P(h);if(p!=location.pathname||location.hash){history[rep?'replaceState':'pushState'](null,'',p);go()}else render()};
 /* render */
 const main=document.getElementById('main'),hero=document.getElementById('hero'),note=document.getElementById('note');
 const ST={rz:RZ,rk:RK,rf:RF,hm:HM,rh:RH,cc:CC};
 const ALIAS={oficial:['resultados','oficial'],promocional:['resultados','promocional'],travesia:['resultados','travesia'],internacional:['resultados','internacional'],regatas:['resultados',''],ranking:['rankings','clubes'],records:['rankings','records'],historial:['rankings','campeones'],remeros:['buscar']};
 const NAVSEC={regata:'resultados',remero:'buscar',club:'clubes',vs:'rankings',vsc:'clubes'};
 const render=()=>{if(!IDX)return;
-  const h=decodeURIComponent((location.hash||'#inicio').slice(1));const m=h.match(/^(regata|remero|club|vsc|vs)-(.*)$/);let view,arg;
+  const h=HH().slice(1);const m=h.match(/^(regata|remero|club|vsc|vs)-(.*)$/);let view,arg;
   if(m){view=m[1];arg=m[2]}else if(ALIAS[h]){const a=ALIAS[h];view=a[0];if(a[0]=='resultados')RZ.k=a[1];if(a[0]=='rankings')RK.t=a[1]}else view=V[h]?h:'inicio';
-  main.innerHTML=V[view](arg);
+  main.innerHTML=V[view](arg);fixLinks(main);
   hero.style.display=view=='inicio'?'':'none';
   const sec=NAVSEC[view]||view;
-  for(const a of document.querySelectorAll('header nav a,.bnav a'))a.classList.toggle('on',a.getAttribute('href')=='#'+sec);
+  for(const a of document.querySelectorAll('header nav a,.bnav a,.hsearch'))a.classList.toggle('on',a.getAttribute('href')==H2P('#'+sec));
+  {const u='https://ampollados.com.ar'+location.pathname;const c=document.querySelector('link[rel=canonical]');if(c)c.href=u;const o=document.querySelector('meta[property="og:url"]');if(o)o.content=u}
   document.title=(view=='inicio'?'Ampollados, resultados de remo':((main.querySelector('h1')||{}).textContent||'Ampollados')+' · Ampollados');
 };
 let lastHash='';
-const go=()=>{const h=location.hash;if(/^#regata-/.test(h)&&h!=lastHash)Object.assign(RF,{c:'',g:'',cl:'',q:''});if(/^#remero-/.test(h)&&h!=lastHash)RH.k='';render();if(h!=lastHash&&!/^#inicio$|^$/.test(h))window.scrollTo(0,0);lastHash=h};
-const refresh=()=>{build();if(/^#cargar/.test(location.hash)&&document.getElementById('c-list')){document.getElementById('c-list').innerHTML=regAdmin();return}
+const go=()=>{const h=HH();if(/^#regata-/.test(h)&&h!=lastHash)Object.assign(RF,{c:'',g:'',cl:'',q:''});if(/^#remero-/.test(h)&&h!=lastHash)RH.k='';render();if(h!=lastHash&&!/^#inicio$|^$/.test(h))window.scrollTo(0,0);lastHash=h};
+const refresh=()=>{build();if(/^#cargar/.test(HH())&&document.getElementById('c-list')){document.getElementById('c-list').innerHTML=regAdmin();return}
   const a=document.activeElement;if(a&&a.id&&main.contains(a)&&(a.tagName=='INPUT'||a.tagName=='SELECT'))return;render()};
-const curReg=()=>REGS.find(x=>x.id==decodeURIComponent(location.hash.slice(8)));
+const curReg=()=>REGS.find(x=>x.id==HH().slice(8));
 document.addEventListener('input',e=>{const t=e.target;if(!t.id)return;
-  if(t.id=='hq'||t.id=='bq'){document.getElementById(t.id+'-r').innerHTML=searchRes(t.value);return}
-  if(t.id=='vsa'||t.id=='vsb'){const club=/^#vsc-/.test(location.hash);const [ia,ib]=decodeURIComponent(location.hash.replace(/^#vsc?-/,'')).split('~');
-    const href=id=>'#'+(club?'vsc-':'vs-')+(t.id=='vsa'?id+'~'+(ib||''):(ia||'')+'~'+id);document.getElementById(t.id+'-r').innerHTML=searchRes(t.value,{club,href});return}
-  if(t.id=='rq'){RF.q=t.value;const r=curReg();if(r)document.getElementById('evs').innerHTML=regList(r);return}
+  if(t.id=='hq'||t.id=='bq'){const d=document.getElementById(t.id+'-r');d.innerHTML=searchRes(t.value);fixLinks(d);return}
+  if(t.id=='vsa'||t.id=='vsb'){const club=/^#vsc-/.test(HH());const [ia,ib]=HH().replace(/^#vsc?-/,'').split('~');
+    const href=id=>'#'+(club?'vsc-':'vs-')+(t.id=='vsa'?id+'~'+(ib||''):(ia||'')+'~'+id);const d=document.getElementById(t.id+'-r');d.innerHTML=searchRes(t.value,{club,href});fixLinks(d);return}
+  if(t.id=='rq'){RF.q=t.value;const r=curReg();if(r){const d=document.getElementById('evs');d.innerHTML=regList(r);fixLinks(d)}return}
   if(t.id=='cq'){CQ=t.value;document.getElementById('cg').innerHTML=clubGrid();return}
 });
-document.addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.target.id=='hq'||e.target.id=='bq'||e.target.id=='vsa'||e.target.id=='vsb')){const a=document.querySelector('#'+e.target.id+'-r a');if(a){e.preventDefault();location.hash=a.getAttribute('href')}}
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.target.id=='hq'||e.target.id=='bq'||e.target.id=='vsa'||e.target.id=='vsb')){const a=document.querySelector('#'+e.target.id+'-r a');if(a){e.preventDefault();NAV(a.getAttribute('href'))}}
   if(e.key=='Escape'&&/^(hq|bq|vsa|vsb)$/.test(e.target.id)){document.getElementById(e.target.id+'-r').innerHTML=''}});
 document.addEventListener('click',e=>{if(!e.target.closest('.srch'))for(const d of document.querySelectorAll('.drop'))if(!d.closest('.vsp'))d.innerHTML=''});
 main.addEventListener('change',e=>{const t=e.target;
@@ -760,11 +788,11 @@ main.addEventListener('change',e=>{const t=e.target;
 });
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');
   if(f){e.preventDefault();const [ns,k,...v]=f.dataset.f.split(':');ST[ns][k]=v.join(':');const href=f.getAttribute('href');
-    if(href&&href!=location.hash&&href!='#'+decodeURIComponent(location.hash.slice(1))){location.hash=href;return}
+    if(href&&H2P(href)!=location.pathname){NAV(href);return}
     if(ns=='rf'){const r=curReg();if(r){for(const a of f.parentNode.querySelectorAll('a')){const on=a===f;a.classList.toggle('on',on);a.setAttribute('aria-selected',on)}document.getElementById('evs').innerHTML=regList(r);return}}
     const y=window.scrollY;render();window.scrollTo(0,y);return}
   const j=e.target.closest('[data-jump]');if(j){e.preventDefault();document.getElementById(j.dataset.jump).scrollIntoView({behavior:'smooth'});return}
-  const a=e.target.closest('[data-y]');if(a){e.preventDefault();SEASON=+a.dataset.y;if(location.hash!=a.getAttribute('href'))location.hash=a.getAttribute('href');else render();return}
+  const a=e.target.closest('[data-y]');if(a){e.preventDefault();SEASON=+a.dataset.y;NAV(a.getAttribute('href'));return}
   if(!main.contains(e.target))return;
   const b=e.target.closest('button');if(!b)return;
   if(handlers[b.id])return handlers[b.id](b);
@@ -773,14 +801,18 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');
   if(b.dataset.ed){const r=REGS.find(x=>x.id==b.dataset.ed);if(!r)return;DRAFT=r.id;const set=(i,v)=>document.getElementById(i).value=v||'';set('c-n',r.n);set('c-d',r.d);set('c-d2',r.d2);set('c-p',r.p);set('c-m',r.m);set('c-k',r.k);
     document.getElementById('c-csv').value=toCSV(r);out('c-out','','Editando "'+esc(r.n)+'". Al guardar se reemplaza la versión anterior.');document.getElementById('c-n').scrollIntoView({block:'center'})}
 });
-addEventListener('hashchange',go);
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href]');if(!a||a.dataset.f!=null||a.dataset.y!=null||a.dataset.jump!=null||a.target)return;
+  const h=a.getAttribute('href');if(h=='#pruebas')return;if(h[0]=='#'||(h[0]=='/'&&h[1]!='/')){e.preventDefault();NAV(h)}});
+addEventListener('popstate',go);
+addEventListener('hashchange',()=>{if(/^#[a-z]/.test(location.hash)&&location.hash!='#pruebas')NAV(location.hash,true)});
 
 
+window.AMPIDX=()=>IDX;
 const start=async()=>{
-  try{const ix=await fetch('data/index.json').then(r=>r.json());STCL=ix.clubes||{};try{AL=await fetch('data/alias.json').then(r=>r.ok?r.json():{})}catch(e){AL={}}
-    STATIC=await Promise.all(ix.regatas.map(id=>fetch('data/'+id+'.json').then(r=>r.json())))}
+  try{const ix=await fetch('/data/index.json').then(r=>r.json());STCL=ix.clubes||{};try{AL=await fetch('/data/alias.json').then(r=>r.ok?r.json():{})}catch(e){AL={}}
+    STATIC=await Promise.all(ix.regatas.map(id=>fetch('/data/'+id+'.json').then(r=>r.json())))}
   catch(e){note.textContent='No se pudieron cargar los resultados. Probá recargar la página.'}
-  build();note.textContent='Versión beta · temporada 2026';go();
+  if(/^#[a-z]/.test(location.hash)&&location.hash!='#pruebas')history.replaceState(null,'',H2P(location.hash));fixLinks(document.querySelector('header'));fixLinks(document.querySelector('.bnav'));fixLinks(document.getElementById('hero'));build();note.textContent='Versión beta · temporada 2026';go();
   let db=null;try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){}
   if(!db)return;DB=db;
   try{const u=await window.claude.use('user');EDIT=!!(u&&await u.canEdit())}catch(e){}
