@@ -59,6 +59,7 @@ header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;color:#d8e8f1;min-height:44px;display:flex;align-items:center}
 nav a:hover{background:#ffffff1c}nav a.on{background:#fff;color:#1b4f9c}
+@media(max-width:1180px){nav a{padding:10px 8px;font-size:15px}}
 .note{background:var(--cel);color:var(--deep);font-weight:500;font-size:14px;padding:6px max(5vw,16px);text-align:center}
 </style>
 <header>
@@ -137,9 +138,9 @@ select,input{font:16px Barlow,sans-serif;min-height:44px;padding:8px 10px;border
 .bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;padding:6px 0;text-decoration:none}
 .bar div{height:22px;border-radius:4px;background:var(--water)}.bar.me div{background:var(--acc)}
 .bar b{text-align:right;font-variant-numeric:tabular-nums}
-.badge{width:56px;height:56px;border-radius:50%;background:var(--water);color:#fff;display:grid;place-items:center;font:700 15px "Barlow Condensed",sans-serif;flex:none;overflow:hidden;text-align:center;line-height:1}
+.badge{width:56px;height:56px;border-radius:50%;background:var(--water);color:#fff;display:grid;place-items:center;font:700 15px "Barlow Condensed",sans-serif;letter-spacing:-.3px;word-break:break-all;padding:0 4px;flex:none;overflow:hidden;text-align:center;line-height:1}
 nav a[hidden]{display:none}
-.fixbox{margin:26px 0 6px;padding:14px 16px;border-radius:10px;background:var(--panel);font-size:15px;line-height:1.5}.fixbox a{font-weight:700}.colab{text-decoration:none;color:inherit;display:block}.colab:hover{outline:2px solid var(--acc,#75aadb)}.ssr ul{padding-left:18px;line-height:1.7}.ssr h2{margin-top:22px}.cmps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.cmp{background:var(--panel);border-radius:10px;padding:12px 14px;border-left:4px solid #d4a017}.cmp-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.cmp-c{margin-top:4px;font-size:15px;line-height:1.4}.badge-n{font-weight:700;white-space:nowrap}
+.champ{display:block}.crow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(11,35,80,.08)}.crow b{flex:1;font-size:16px}.crow .ct{font:700 18px 'Barlow Condensed',sans-serif;color:var(--deep)}.crow .pos{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 15px 'Barlow Condensed',sans-serif;background:var(--silver);color:#fff}.crow .p1{background:var(--gold)}.crow .p3{background:var(--bronze)}.fixbox{margin:26px 0 6px;padding:14px 16px;border-radius:10px;background:var(--panel);font-size:15px;line-height:1.5}.fixbox a{font-weight:700}.colab{text-decoration:none;color:inherit;display:block}.colab:hover{outline:2px solid var(--acc,#75aadb)}.ssr ul{padding-left:18px;line-height:1.7}.ssr h2{margin-top:22px}.cmps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.cmp{background:var(--panel);border-radius:10px;padding:12px 14px;border-left:4px solid #d4a017}.cmp-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.cmp-c{margin-top:4px;font-size:15px;line-height:1.4}.badge-n{font-weight:700;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips a{background:var(--panel);border-radius:20px;padding:6px 12px;text-decoration:none;font-size:15px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
 .chips a b{color:var(--acc)}
@@ -164,7 +165,7 @@ textarea{font:14px/1.5 ui-monospace,Menlo,monospace;width:100%;min-height:220px;
 .msg.err{background:light-dark(#fde8e8,#3a1418);color:light-dark(#8a1c1c,#ffb4b4)}
 .msg.ok{background:light-dark(#e6f4ea,#10301c)}
 .step{border-left:6px solid var(--cel);padding-left:16px;margin:28px 0}
-.seas{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.seas{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;margin:12px 0 20px;padding-bottom:2px}.seas::-webkit-scrollbar{display:none}.seas a{flex:none}
 .seas a{padding:8px 14px;border-radius:20px;background:var(--panel);text-decoration:none;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
 .seas a.on{background:var(--water);color:#fff}
 .yr{display:grid;grid-template-columns:4em minmax(0,1fr) 3em;gap:10px;align-items:center;padding:4px 0}
@@ -349,7 +350,7 @@ table.rank tbody tr:nth-child(-n+3) td.pos{color:var(--acc)}
 }
 @media(max-width:600px){.logo{font-size:26px}.logo .mark{width:44px;height:44px}}
 
-@media(max-width:600px){.tile{padding:10px}.tile b{font-size:26px}.tile span{font-size:12px}.bar{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 3em}}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{padding:10px}.tile b{font-size:26px}.tile span{font-size:12px}.bar{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 3em}}
 .jump{display:inline-flex;margin-top:4px}
 
 .reclist{display:grid;gap:6px}.rec1{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--panel);border-radius:10px;padding:10px 14px}.rec1 .t{font:700 24px 'Barlow Condensed',sans-serif;white-space:nowrap;flex:none}.rec1 a{text-decoration:none}
@@ -511,7 +512,7 @@ V.inicio=()=>{if(!IDX.evs.length)return emptyState();const y=SEASON;
   '</div>'+
   (cu.length?sect('¿Sabías que…?','<a href="#rankings" data-f="rk:t:curiosidades">Más curiosidades →</a>','<div class="grid curs">'+cu.slice(0,4).map(curCard).join('')+'</div>'):'')+
   '<div class="two">'+
-   (()=>{const D=carData();if(!D.T.length)return '';const y=D.ys[0];const l=D.T.filter(v=>v.y==y);const t={};for(const v of l)t[v.x.cl]=(t[v.x.cl]||0)+1;const tl=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,3);return sect('Campeones argentinos '+y,'<a href="#campeones">Ver todos →</a>','<a class="card" href="#campeones"><p class="big">'+tl.map(([c,n],i)=>(i?' · ':'')+esc(CL(c).s)+' '+n).join('')+'</p><p>Títulos ganados en el Campeonato Argentino '+y+'. Mirá quién ganó cada prueba, año por año.</p></a>')})()+(ints.length?sect('Seleccionado','<a href="#seleccion">Ver todo →</a>','<a class="card sel" href="#seleccion"><p class="big">'+medTxt(am)+'</p><p>Medallas de Argentina en '+pl(ints.length,'competencia internacional','competencias internacionales')+' de '+y+': '+ints.map(r=>esc(r.n)).join(', ')+'.</p></a>'):'')+
+   (()=>{const D=carData();if(!D.T.length)return '';const y=D.ys[0];const l=D.T.filter(v=>v.y==y);const t={};for(const v of l)t[v.x.cl]=(t[v.x.cl]||0)+1;const tl=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,3);return sect('Campeones argentinos '+y,'<a href="#campeones">Ver todos →</a>','<a class="card champ" href="#campeones">'+tl.map(([c,n],i)=>'<div class="crow"><span class="pos p'+(i+1)+'">'+(i+1)+'</span><b>'+esc(CL(c).n)+'</b><span class="ct">'+n+' '+(n==1?'título':'títulos')+'</span></div>').join('')+'<p class="mute small" style="margin-top:10px">Títulos en el Campeonato Argentino '+y+'. Mirá quién ganó cada prueba, año por año.</p></a>')})()+(ints.length?sect('Seleccionado','<a href="#seleccion">Ver todo →</a>','<a class="card sel" href="#seleccion"><p class="big">'+medTxt(am)+'</p><p>Medallas de Argentina en '+pl(ints.length,'competencia internacional','competencias internacionales')+' de '+y+': '+ints.map(r=>esc(r.n)).join(', ')+'.</p></a>'):'')+
    sect('Cara a cara','','<div class="card"><p>Elegí dos remeros y mirá quién le ganó a quién cada vez que se cruzaron, sus medallas y sus números.</p><p><a class="btn" href="#vs-">Comparar remeros</a> <a class="btn sec" href="#vsc-">Comparar clubes</a></p></div>')+
   '</div></div>'};
 
@@ -859,7 +860,7 @@ const start=async()=>{
   try{const ix=await fetch('/data/index.json').then(r=>r.json());STCL=ix.clubes||{};try{AL=await fetch('/data/alias.json').then(r=>r.ok?r.json():{})}catch(e){AL={}}
     STATIC=(await Promise.all(ix.regatas.map(id=>fetch('/data/'+id+'.json').then(r=>r.ok?r.json():null).catch(()=>null)))).filter(Boolean)}
   catch(e){note.textContent='No se pudieron cargar los resultados. Probá recargar la página.'}
-  if(/^#[a-z]/.test(location.hash)&&location.hash!='#pruebas')history.replaceState(null,'',H2P(location.hash));fixLinks(document.querySelector('header'));fixLinks(document.querySelector('.bnav'));fixLinks(document.getElementById('hero'));build();note.textContent='Versión beta · temporada 2026';go();
+  if(/^#[a-z]/.test(location.hash)&&location.hash!='#pruebas')history.replaceState(null,'',H2P(location.hash));fixLinks(document.querySelector('header'));fixLinks(document.querySelector('.bnav'));fixLinks(document.getElementById('hero'));build();note.innerHTML='Resultados '+IDX.ys[IDX.ys.length-1]+'–'+IDX.ys[0]+' · <a href="/colabora" style="color:inherit;text-decoration:underline">¿Ves un error? Avisanos</a>';go();
   let db=null;try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){}
   if(!db)return;DB=db;
   try{const u=await window.claude.use('user');EDIT=!!(u&&await u.canEdit())}catch(e){}
