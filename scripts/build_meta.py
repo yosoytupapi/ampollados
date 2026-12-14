@@ -11,10 +11,16 @@ cls=lambda c:(CL.get(c) or {}).get('s') or c.upper()
 CIR=lambda r:{'Promocional':'promocional','Travesía':'travesia','Internacional':'internacional'}.get(r['k'],'oficial')
 scoring=lambda e:not e.get('fase') or re.match(r'^(Final A|Serie)',e.get('fase') or '')
 regs=sorted([json.load(open(os.path.join(D,i+'.json'))) for i in ix['regatas']],key=lambda r:r['d'])
-rw={};clubs={};meta={}
+rw={};clubs={};meta={};REGD={};RWE={};CLR={}
+BN={'1x':'Single','2x':'Doble par','2-':'Dos sin timonel','2+':'Dos con timonel','4x':'Cuádruple par','4x+':'Cuádruple par con timonel','4-':'Cuatro sin timonel','4+':'Cuatro con timonel','8+':'Ocho','c1x':'Coastal single','c2x':'Coastal doble','c4x+':'Coastal cuádruple'}
+CN={'men':'Menores','jun':'Junior','b':'Sub 23','sen':'Senior','mas':'Master','s16':'Sub 16','inf':'Infantiles'}
+GN={'F':'Mujeres','M':'Varones','X':'Mixto'}
+def evn(e):
+    return ' '.join(s for s in [BN.get(e.get('b'),e.get('b') or 'Bote'),CN.get(e.get('c'),e.get('c') or ''),e.get('x') or '',GN.get(e.get('g'),'')] if s)
 for r in regs:
-    nrem=set();
+    nrem=set();REGD[r['id']]=[]
     for e in r['ev']:
+        pod=[]
         if not any(x.get('p') is not None for x in e['cr']):
             for j,x in enumerate(sorted([x for x in e['cr'] if x.get('t') is not None],key=lambda x:x['t'])):x['p']=j+1
         sc=scoring(e)
@@ -29,8 +35,9 @@ for r in regs:
                 names.append(n)
             med=x['p'] if sc and x.get('p') and x['p']<=3 else 0
             circ=CIR(r)
+            if x.get('p') and x['p']<=3: pod.append((x['p'],x['cl'],[(n,slug(n)+'-'+rc[k]) for k,n in enumerate(names)],x.get('t')))
             for k,n in enumerate(names):
-                i=slug(n)+'-'+rc[k];o=rw.setdefault(i,{'n':n,'cl':rc[k],'reg':set(),'m':{},'pr':0})
+                i=slug(n)+'-'+rc[k];RWE.setdefault(i,[]).append((r['d'],r['id'],r['n'],evn(e),e.get('fase') or '',x.get('p'),x.get('t')));o=rw.setdefault(i,{'n':n,'cl':rc[k],'reg':set(),'m':{},'pr':0})
                 o['reg'].add(r['id']);o['pr']+=1;nrem.add(i)
                 if med:o['m'].setdefault(circ,[0,0,0])[med-1]+=1
             if x.get('cox'):
@@ -38,8 +45,9 @@ for r in regs:
                 if isinstance(v,list):cc=v[1];n=v[0]
                 elif v:n=v
                 i=slug(n)+'-'+cc;o=rw.setdefault(i,{'n':n,'cl':cc,'reg':set(),'m':{},'pr':0,'tim':1});o['reg'].add(r['id']);o['pr']+=1
-            c=clubs.setdefault(x['cl'],{'reg':set(),'m':[0,0,0]});c['reg'].add(r['id'])
+            c=clubs.setdefault(x['cl'],{'reg':set(),'m':[0,0,0]});c['reg'].add(r['id']);CLR.setdefault(x['cl'],set()).update(slug(n)+'-'+rc[k] for k,n in enumerate(names))
             if med and CIR(r)=='oficial':c['m'][med-1]+=1
+        REGD[r['id']].append((evn(e),e.get('fase') or '',sorted(pod,key=lambda z:z[0])))
     fecha=r['d'];place=(', '+r['p']) if r.get('p') else ''
     meta['regatas/'+r['id']]={'t':r['n']+' '+r['d'][:4],'d':'Resultados de '+r['n']+' ('+fecha+place+'): '+str(len(r['ev']))+' pruebas, tiempos y tripulaciones.'}
 def mtxt(m):
@@ -58,6 +66,57 @@ for c,v in clubs.items():
     d=cln(c)+': resultados, medallas, figuras y plantel en '+str(len(v['reg']))+' regatas'+('; en el circuito oficial '+mtxt(v['m']) if sum(v['m']) else '')+'.'
     meta['clubes/'+c]={'t':cln(c),'d':d}
 json.dump(meta,open(os.path.join(ROOT,'public','meta.json'),'w'),ensure_ascii=False,separators=(',',':'))
+
+# ---- contenido pre-renderizado para buscadores (SSR liviano) ----
+import html as H
+E_=H.escape
+def ft(t):
+    if t is None: return ''
+    m=int(t//60);s=t-m*60;return f'{m}:{s:05.2f}'
+SS=os.path.join(ROOT,'public','ssr');os.makedirs(SS,exist_ok=True)
+for sub in ('remeros','clubes','regatas'): os.makedirs(os.path.join(SS,sub),exist_ok=True)
+def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>'
+def W(key,head,body):
+    open(os.path.join(SS,key+'.html'),'w').write(head+'<!--BODY-->'+'<div class="wrap ssr">'+body+'</div>')
+BASE='https://ampollados.com.ar'
+RB={r['id']:r for r in regs}
+for r in regs:
+    rows=''.join('<li><b>'+E_(n)+('' if not f else ' · '+E_(f))+'</b>: '+'; '.join(f"{p}º {E_(cln(c))} ({', '.join('<a href=\"/remeros/'+E_(i)+'\">'+E_(nn)+'</a>' for nn,i in ppl)}){(' '+ft(t)) if t else ''}" for p,c,ppl,t in pod)+'</li>' for n,f,pod in REGD[r['id']] if pod)
+    head=ld({'@context':'https://schema.org','@type':'SportsEvent','name':r['n'],'startDate':r['d'],'endDate':r.get('d2') or r['d'],'sport':'Remo','location':{'@type':'Place','name':r.get('p') or 'Argentina','address':{'@type':'PostalAddress','addressCountry':'AR','addressLocality':r.get('p') or ''}},'url':BASE+'/regatas/'+r['id'],'eventStatus':'https://schema.org/EventScheduled','organizer':{'@type':'Organization','name':'Remo argentino'}})
+    W('regatas/'+r['id'],head,'<h1>'+E_(r['n'])+'</h1><p>'+E_(r['d'])+(' · '+E_(r['p']) if r.get('p') else '')+' · '+str(len(r['ev']))+' pruebas. Resultados completos, tiempos y tripulaciones.</p><h2>Podios</h2><ul>'+rows+'</ul>')
+for i,o in rw.items():
+    L=sorted(RWE.get(i,[]),key=lambda z:(z[0],z[1]),reverse=True)[:80]
+    rows=''.join('<li>'+E_(d[:4])+' · <a href="/regatas/'+E_(rid)+'">'+E_(rn)+'</a> · '+E_(en)+(' ('+E_(f)+')' if f else '')+(f' · {p}º puesto' if p else '')+(' · '+ft(t) if t else '')+'</li>' for d,rid,rn,en,f,p,t in L)
+    head=ld({'@context':'https://schema.org','@type':'Person','name':o['n'],'url':BASE+'/remeros/'+i,'memberOf':{'@type':'SportsOrganization','name':cln(o['cl']),'url':BASE+'/clubes/'+o['cl']},'knowsAbout':'Remo'})
+    W('remeros/'+i,head,'<h1>'+E_(o['n'])+'</h1><p>'+E_(meta['remeros/'+i]['d'])+'</p><p>Club: <a href="/clubes/'+E_(o['cl'])+'">'+E_(cln(o['cl']))+'</a></p><h2>Historial de regatas</h2><ul>'+rows+'</ul>')
+for c,v in clubs.items():
+    if 'clubes/'+c not in meta: continue
+    regl=sorted(v['reg'],key=lambda x:RB[x]['d'],reverse=True)
+    mem=sorted(CLR.get(c,set()),key=lambda i:-rw[i]['pr'] if i in rw else 0)[:120]
+    head=ld({'@context':'https://schema.org','@type':'SportsOrganization','name':cln(c),'sport':'Remo','url':BASE+'/clubes/'+c})
+    W('clubes/'+c,head,'<h1>'+E_(cln(c))+'</h1><p>'+E_(meta['clubes/'+c]['d'])+'</p><h2>Regatas</h2><ul>'+''.join('<li><a href="/regatas/'+E_(x)+'">'+E_(RB[x]['n'])+'</a> ('+E_(RB[x]['d'])+')</li>' for x in regl)+'</ul><h2>Remeros</h2><ul>'+''.join('<li><a href="/remeros/'+E_(i)+'">'+E_(rw[i]['n'])+'</a></li>' for i in mem if i in rw)+'</ul>')
+# páginas generales
+regl=sorted(regs,key=lambda r:r['d'],reverse=True)
+reglist='<ul>'+''.join('<li><a href="/regatas/'+E_(r['id'])+'">'+E_(r['n'])+'</a> · '+E_(r['d'])+(' · '+E_(r['p']) if r.get('p') else '')+'</li>' for r in regl)+'</ul>'
+home_ld=ld({'@context':'https://schema.org','@type':'WebSite','name':'Ampollados','alternateName':'Ampollados · Resultados de remo argentino','url':BASE+'/','inLanguage':'es-AR','potentialAction':{'@type':'SearchAction','target':BASE+'/buscar?q={q}','query-input':'required name=q'}})
+W('home',home_ld,'<h1>Ampollados · Resultados de remo argentino</h1><p>Todos los resultados del remo argentino en un solo lugar: Campeonato Argentino, regatas oficiales y promocionales de la AARA, travesías, coastal y competencias internacionales. Buscá cualquier remero o club y mirá su historial, sus medallas y con quién remó.</p><p><a href="/campeones">Campeones argentinos</a> · <a href="/resultados">Resultados</a> · <a href="/rankings">Rankings</a> · <a href="/clubes">Clubes</a></p><h2>Últimas regatas</h2>'+reglist[:20000]+'</ul>')
+W('resultados','', '<h1>Resultados de regatas de remo</h1><p>Resultados de todas las regatas de remo de Argentina: oficiales, promocionales, travesías, coastal e internacionales.</p>'+reglist)
+cars=[r for r in regl if r['k']=='Campeonato']
+cb=''
+for r in cars:
+    cb+='<h2>Campeones argentinos '+r['d'][:4]+'</h2><ul>'+''.join('<li>'+E_(n)+': '+E_(cln(pod[0][1]))+' ('+', '.join('<a href="/remeros/'+E_(i)+'">'+E_(nn)+'</a>' for nn,i in pod[0][2])+')</li>' for n,f,pod in REGD[r['id']] if (not f or f.startswith('Final A')) and pod and pod[0][0]==1)+'</ul>'
+W('campeones','','<h1>Campeones argentinos de remo</h1><p>Todos los ganadores del Campeonato Argentino de Remo, año por año: títulos por club, multicampeones y prueba por prueba.</p>'+cb)
+cl_list='<ul>'+''.join('<li><a href="/clubes/'+E_(c)+'">'+E_(cln(c))+'</a></li>' for c in sorted(clubs,key=lambda c:cln(c)) if 'clubes/'+c in meta)+'</ul>'
+W('clubes','','<h1>Clubes de remo de Argentina</h1><p>Resultados, medallas y remeros de cada club.</p>'+cl_list)
+GEN={'':('Ampollados · Resultados de remo argentino','Resultados del remo argentino: Campeonato Argentino, regatas oficiales, promocionales, travesías y coastal. Perfiles de remeros y clubes, rankings y campeones.'),
+ 'resultados':('Resultados de regatas de remo','Todas las regatas de remo de Argentina con resultados, tiempos y tripulaciones.'),
+ 'campeones':('Campeones argentinos de remo','Ganadores del Campeonato Argentino de Remo año por año: títulos por club, multicampeones y prueba por prueba.'),
+ 'rankings':('Rankings de remo argentino','Rankings de remeros y clubes, récords y curiosidades del remo argentino.'),
+ 'clubes':('Clubes de remo de Argentina','Medallero y resultados de todos los clubes de remo de Argentina.'),
+ 'seleccion':('Seleccionado argentino de remo','Resultados del seleccionado argentino de remo en competencias internacionales.')}
+for k,(t,d) in GEN.items(): meta['page/'+k]={'t':t,'d':d}
+json.dump(meta,open(os.path.join(ROOT,'public','meta.json'),'w'),ensure_ascii=False,separators=(',',':'))
+
 base=['','resultados','campeones','rankings','clubes','seleccion','buscar']
 urls=['https://ampollados.com.ar/'+u for u in base]+['https://ampollados.com.ar/'+k for k in sorted(meta)]
 open(os.path.join(ROOT,'public','sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')

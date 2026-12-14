@@ -1,25 +1,42 @@
-// Sirve la página y pone título y descripción propios a cada remero, club y regata.
-let META=null;
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+// Sirve la página y le pone a cada URL su título, descripción, datos estructurados
+// y un resumen en HTML (para buscadores y vistas previas). Después la app lo reemplaza.
+let META = null;
+const PAGES = new Set(['', 'resultados', 'campeones', 'rankings', 'clubes', 'seleccion']);
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.hostname === 'www.ampollados.com.ar') { url.hostname = 'ampollados.com.ar'; return Response.redirect(url.toString(), 301); }
-    const m = url.pathname.match(/^\/(remeros|clubes|regatas)\/([^/]+)\/?$/);
     const res = await env.ASSETS.fetch(req);
-    if (!m || !(res.headers.get('content-type') || '').includes('text/html')) return res;
+    if (!(res.headers.get('content-type') || '').includes('text/html')) return res;
+    const path = url.pathname.replace(/\/$/, '');
+    const m = path.match(/^\/(remeros|clubes|regatas)\/([^/]+)$/);
+    let key = null, ssrKey = null;
+    if (m) { key = m[1] + '/' + decodeURIComponent(m[2]); ssrKey = key; }
+    else { const p = path.replace(/^\//, ''); if (PAGES.has(p)) { key = 'page/' + p; ssrKey = p || 'home'; } }
+    if (!key) return res;
     if (!META) { try { META = await (await env.ASSETS.fetch(new Request(url.origin + '/meta.json'))).json(); } catch (e) { META = {}; } }
-    const info = META[m[1] + '/' + decodeURIComponent(m[2])];
-    if (!info) return res;
-    const title = info.t + ' · Ampollados', canon = 'https://ampollados.com.ar' + url.pathname.replace(/\/$/, '');
+    const info = META[key];
+    let head = '', body = '';
+    try {
+      const r = await env.ASSETS.fetch(new Request(url.origin + '/ssr/' + encodeURI(ssrKey) + '.html'));
+      if (r.ok) {
+        const t = await r.text();
+        if (t.includes('<!--BODY-->')) [head, body] = t.split('<!--BODY-->');
+      }
+    } catch (e) {}
+    const canon = 'https://ampollados.com.ar' + (path || '/');
     const set = (attr, val) => ({ element(e) { e.setAttribute(attr, val); } });
-    return new HTMLRewriter()
-      .on('title', { element(e) { e.setInnerContent(title); } })
-      .on('meta[name="description"]', set('content', info.d))
-      .on('meta[property="og:title"]', set('content', title))
-      .on('meta[property="og:description"]', set('content', info.d))
-      .on('meta[property="og:url"]', set('content', canon))
-      .on('link[rel="canonical"]', set('href', canon))
-      .transform(res);
+    let rw = new HTMLRewriter();
+    if (info) {
+      const title = key === 'page/' ? info.t : (key.startsWith('page/') && info.t.startsWith('Ampollados') ? info.t : info.t + ' · Ampollados');
+      rw = rw.on('title', { element(e) { e.setInnerContent(title); } })
+        .on('meta[name="description"]', set('content', info.d))
+        .on('meta[property="og:title"]', set('content', title))
+        .on('meta[property="og:description"]', set('content', info.d));
+    }
+    rw = rw.on('meta[property="og:url"]', set('content', canon)).on('link[rel="canonical"]', set('href', canon));
+    if (head) rw = rw.on('head', { element(e) { e.append(head, { html: true }); } });
+    if (body) rw = rw.on('main#main', { element(e) { e.setInnerContent(body, { html: true }); } });
+    return rw.transform(res);
   }
 };
