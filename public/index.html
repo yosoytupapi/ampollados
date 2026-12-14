@@ -64,7 +64,7 @@ nav a:hover{background:#ffffff1c}nav a.on{background:#fff;color:#1b4f9c}
 <header>
 <div class="wrap">
 <a class="logo" href="#inicio"><svg class="mark" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="cm"><path d="M-.9-19.5L-1.1-38.6Q-1.1-40 .3-40.4L6.6-42.3Q8.1-42.7 8.2-41.2L8.6-24.6Q8.6-23.4 7.6-22.8L1.6-19.2Q.3-18.5-.9-19.5Z"/></clipPath><g id="om"><path d="M0-20V38" stroke="#fff" stroke-width="5.04" stroke-linecap="round"/><path d="M0-20V38" stroke="#111" stroke-width="3.08" stroke-linecap="round"/><rect x="-2.2" y="21.5" width="4.4" height="3.2" rx=".7" fill="#22b14c" stroke="#fff" stroke-width=".7"/><rect x="-2" y="30" width="4" height="10" rx="1.8" fill="#f7871f" stroke="#fff" stroke-width=".7"/><g clip-path="url(#cm)"><g><rect x="-12" y="-48" width="30" height="14.5" fill="#6cace4"/><rect x="-12" y="-33.5" width="30" height="6" fill="#fff"/><rect x="-12" y="-27.5" width="30" height="16" fill="#6cace4"/></g></g><circle cx="3.5" cy="-30.5" r="1.6" fill="#f6b40e"/><path d="M-.9-19.5L-1.1-38.6Q-1.1-40 .3-40.4L6.6-42.3Q8.1-42.7 8.2-41.2L8.6-24.6Q8.6-23.4 7.6-22.8L1.6-19.2Q.3-18.5-.9-19.5Z" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></g></defs><use href="#om" transform="translate(24 24) rotate(-33) scale(-.62 .62) translate(0 -1)"/><use href="#om" transform="translate(24 24) rotate(33) scale(.62) translate(0 -1)"/></svg>Ampollados</a>
-<nav id="nav" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#resultados">Resultados</a><a href="#rankings">Rankings</a><a href="#clubes">Clubes</a><a href="#seleccion">Seleccionado</a><a href="#cargar" id="navc" hidden>Cargar</a></nav><a class="hsearch" href="#buscar" aria-label="Buscar remero, club o regata"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Buscar</span></a>
+<nav id="nav" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#resultados">Resultados</a><a href="#rankings">Rankings</a><a href="#campeones">Campeones</a><a href="#clubes">Clubes</a><a href="#seleccion">Seleccionado</a><a href="#cargar" id="navc" hidden>Cargar</a></nav><a class="hsearch" href="#buscar" aria-label="Buscar remero, club o regata"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Buscar</span></a>
 </div>
 <div class="note" id="note">Cargando resultados…</div>
 <div aria-hidden="true" style="height:6px;background:repeating-linear-gradient(90deg,var(--cel) 0 40px,#fff 40px 80px)"></div>
@@ -87,7 +87,7 @@ nav a:hover{background:#ffffff1c}nav a.on{background:#fff;color:#1b4f9c}
 <h1>Todos los resultados del remo argentino</h1>
 <p>Buscá a cualquier remero o club y mirá su historial, sus medallas y con quién remó.</p>
 <div class="srch hs"><input id="hq" type="search" autocomplete="off" placeholder="Tu nombre, un club o una regata" aria-label="Buscar remero, club o regata"><div class="drop" id="hq-r"></div></div>
-<div class="quick"><a href="#resultados">Últimos resultados</a><a href="#rankings">Rankings</a><a href="#seleccion">Seleccionado</a><a href="#vs-">Cara a cara</a></div>
+<div class="quick"><a href="#resultados">Últimos resultados</a><a href="#campeones">Campeones argentinos</a><a href="#rankings">Rankings</a><a href="#seleccion">Seleccionado</a><a href="#vs-">Cara a cara</a></div>
 </div>
 <div class="stats" id="stats"></div>
 </div>
@@ -139,6 +139,7 @@ select,input{font:16px Barlow,sans-serif;min-height:44px;padding:8px 10px;border
 .bar b{text-align:right;font-variant-numeric:tabular-nums}
 .badge{width:56px;height:56px;border-radius:50%;background:var(--water);color:#fff;display:grid;place-items:center;font:700 15px "Barlow Condensed",sans-serif;flex:none;overflow:hidden;text-align:center;line-height:1}
 nav a[hidden]{display:none}
+.cmps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.cmp{background:var(--panel);border-radius:10px;padding:12px 14px;border-left:4px solid #d4a017}.cmp-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.cmp-c{margin-top:4px;font-size:15px;line-height:1.4}.badge-n{font-weight:700;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips a{background:var(--panel);border-radius:20px;padding:6px 12px;text-decoration:none;font-size:15px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
 .chips a b{color:var(--acc)}
@@ -510,7 +511,7 @@ V.inicio=()=>{if(!IDX.evs.length)return emptyState();const y=SEASON;
   '</div>'+
   (cu.length?sect('¿Sabías que…?','<a href="#rankings" data-f="rk:t:curiosidades">Más curiosidades →</a>','<div class="grid curs">'+cu.slice(0,4).map(curCard).join('')+'</div>'):'')+
   '<div class="two">'+
-   (ints.length?sect('Seleccionado','<a href="#seleccion">Ver todo →</a>','<a class="card sel" href="#seleccion"><p class="big">'+medTxt(am)+'</p><p>Medallas de Argentina en '+pl(ints.length,'competencia internacional','competencias internacionales')+' de '+y+': '+ints.map(r=>esc(r.n)).join(', ')+'.</p></a>'):'')+
+   (()=>{const D=carData();if(!D.T.length)return '';const y=D.ys[0];const l=D.T.filter(v=>v.y==y);const t={};for(const v of l)t[v.x.cl]=(t[v.x.cl]||0)+1;const tl=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,3);return sect('Campeones argentinos '+y,'<a href="#campeones">Ver todos →</a>','<a class="card" href="#campeones"><p class="big">'+tl.map(([c,n],i)=>(i?' · ':'')+esc(CL(c).s)+' '+n).join('')+'</p><p>Títulos ganados en el Campeonato Argentino '+y+'. Mirá quién ganó cada prueba, año por año.</p></a>')})()+(ints.length?sect('Seleccionado','<a href="#seleccion">Ver todo →</a>','<a class="card sel" href="#seleccion"><p class="big">'+medTxt(am)+'</p><p>Medallas de Argentina en '+pl(ints.length,'competencia internacional','competencias internacionales')+' de '+y+': '+ints.map(r=>esc(r.n)).join(', ')+'.</p></a>'):'')+
    sect('Cara a cara','','<div class="card"><p>Elegí dos remeros y mirá quién le ganó a quién cada vez que se cruzaron, sus medallas y sus números.</p><p><a class="btn" href="#vs-">Comparar remeros</a> <a class="btn sec" href="#vsc-">Comparar clubes</a></p></div>')+
   '</div></div>'};
 
@@ -615,7 +616,7 @@ V.buscar=()=>{const top=IDX.list.filter(o=>!o.tim).map(o=>rstat(o,{y:SEASON})).f
   sect('Clubes','<a href="#clubes">Ver todos →</a>','<div class="chips">'+clubPts(SEASON,null,'oficial').filter(c=>!isPais(c.id)&&c.pt>0).slice(0,16).map(c=>'<a href="#club-'+esc(c.id)+'">'+esc(c.n)+'</a>').join('')+'</div>')+'</div>'};
 
 /* rankings */
-const RKT=[['remeros','Remeros'],['clubes','Clubes'],['records','Récords'],['campeones','Campeones'],['curiosidades','Curiosidades']];
+const RKT=[['remeros','Remeros'],['clubes','Clubes'],['records','Récords'],['curiosidades','Curiosidades']];
 V.rankings=()=>{const t=RK.t;let body='';
   if(t=='remeros'){const k=RK.k||null;const rows=IDX.list.filter(o=>!o.tim).map(o=>rstat(o,{y:SEASON,k,c:RK.c||null,g:RK.g||null})).filter(s=>s.pr);
     const key={oro:s=>s.m[0]*1e6+s.m[1]*1e3+s.m[2],med:s=>s.med*1e6+s.m[0]*1e3+s.m[1],pt:s=>s.pt*1e3+s.m[0],reg:s=>s.nreg*1e3+s.pr}[RK.m];
@@ -641,6 +642,30 @@ const historial=()=>{const camps=REGS.filter(r=>r.k=='Campeonato'&&r.ev.length);
   const l=Object.values(rows).sort((a,b)=>EVORD(a.e)-EVORD(b.e));const tit={};for(const v of Object.values(rows))for(const y in v.w){const c=v.w[y].x.cl;tit[c]=(tit[c]||0)+1}
   const tl=Object.entries(tit).sort((a,b)=>b[1]-a[1]),mx=tl[0]?tl[0][1]:1;
   return '<p class="mute">Ganador de cada prueba del Campeonato Argentino. Se completa a medida que se cargan años anteriores.</p><div class="two"><div class="scroll"><table class="stack"><thead><tr><th>Prueba</th>'+ys.map(y=>'<th>'+y+'</th>').join('')+'</tr></thead><tbody>'+l.map(v=>'<tr><td>'+esc(evName(v.e))+'</td>'+ys.map(y=>{const w=v.w[y];return '<td>'+(w?cll(w.x.cl)+' <span class="crew">'+(crewL(w.x)||'')+'</span><br><span class="mute small">'+fmt(w.x.t)+'</span>':'<span class="mute">–</span>')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div><aside class="card"><h3>Títulos por club</h3>'+tl.map(([c,n])=>'<a class="bar" href="#club-'+esc(c)+'"><span>'+esc(CL(c).s)+'</span><div style="width:'+(n/mx*100)+'%"></div><b>'+n+'</b></a>').join('')+'</aside></div>'};
+
+
+/* campeones argentinos */
+let CP={y:'',v:'anio'};
+const carData=()=>{const camps=REGS.filter(r=>r.k=='Campeonato'&&r.ev.length).sort((a,b)=>b.y-a.y);const T=[];
+  for(const r of camps)for(const e of r.ev){if(e.fase&&!/^Final A/.test(e.fase))continue;const x=e.cr.find(x=>x.p==1);if(!x)continue;T.push({r,e,x,y:r.y})}
+  return {camps,T,ys:[...new Set(camps.map(r=>r.y))]}};
+const champCard=v=>'<div class="cmp"><div class="cmp-h"><b>'+esc(evName(v.e))+'</b><span class="mute small">'+fmt(v.x.t)+'</span></div><div class="cmp-c">'+cll(v.x.cl)+' · <span class="crew">'+(crewL(v.x)||'')+(v.x.cox?' · tim. '+coxL(v.x):'')+'</span></div></div>';
+V.campeones=()=>{const D=carData();if(!D.T.length)return '<div class="wrap"><h1>Campeones argentinos</h1><p class="mute">Todavía no hay Campeonatos Argentinos cargados.</p></div>';
+  const y=+CP.y&&D.ys.includes(+CP.y)?+CP.y:D.ys[0];let body='';
+  const tabsH=tabs('cp','v',CP.v,[['anio','Por año'],['clubes','Clubes'],['remeros','Multicampeones'],['historial','Prueba por prueba']]);
+  if(CP.v=='anio'){const l=D.T.filter(v=>v.y==y);const tit={};for(const v of l)tit[v.x.cl]=(tit[v.x.cl]||0)+1;const tl=Object.entries(tit).sort((a,b)=>b[1]-a[1]);const r=D.camps.find(r=>r.y==y);
+    body='<div class="seas">'+D.ys.map(z=>'<a href="#campeones" data-f="cp:y:'+z+'" class="'+(z==y?'on':'')+'">'+z+'</a>').join('')+'</div>'+
+    '<div class="tiles">'+[[l.length,'títulos en juego'],[tl.length,'clubes campeones'],[tl[0]?CL(tl[0][0]).s:'–','más títulos ('+(tl[0]?tl[0][1]:0)+')']].map(([a,b])=>'<div class="tile"><b>'+esc(String(a))+'</b><span>'+b+'</span></div>').join('')+'</div>'+
+    sect('Títulos por club','<a href="#regata-'+esc(r.id)+'">Ver el campeonato →</a>',tl.map(([c,n])=>'<a class="bar" href="#club-'+esc(c)+'"><span>'+esc(CL(c).s)+'</span><div style="width:'+(n/tl[0][1]*100)+'%"></div><b>'+n+'</b></a>').join(''))+
+    CATS.filter(c=>l.some(v=>v.e.c==c.k)).map(c=>sect(c.n,'','<div class="cmps">'+l.filter(v=>v.e.c==c.k).sort((a,b)=>EVORD(a.e)-EVORD(b.e)).map(champCard).join('')+'</div>')).join('')}
+  else if(CP.v=='clubes'){const M={};for(const v of D.T){const m=M[v.x.cl]||(M[v.x.cl]={t:0});m[v.y]=(m[v.y]||0)+1;m.t++}
+    const l=Object.entries(M).sort((a,b)=>b[1].t-a[1].t);
+    body='<p class="mute">Cantidad de pruebas ganadas en el Campeonato Argentino, año por año.</p><div class="scroll"><table class="stack"><thead><tr><th>Club</th>'+D.ys.map(z=>'<th class="n">'+z+'</th>').join('')+'<th class="n">Total</th></tr></thead><tbody>'+l.map(([c,m])=>'<tr><td>'+cll(c)+' <span class="mute small">'+esc(CL(c).n)+'</span></td>'+D.ys.map(z=>'<td class="n">'+(m[z]||'–')+'</td>').join('')+'<td class="n"><b>'+m.t+'</b></td></tr>').join('')+'</tbody></table></div>'}
+  else if(CP.v=='remeros'){const R={};for(const v of D.T){if(v.x.np)continue;for(const id of (v.x.ids||[])){if(!IDX.rw[id])continue;(R[id]||(R[id]=[])).push(v)}}
+    const l=Object.entries(R).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])).slice(0,60);
+    body='<p class="mute">Remeros con más títulos argentinos (finales A ganadas en el Campeonato Argentino).</p><div class="cmps">'+l.map(([id,vs],i)=>'<div class="cmp"><div class="cmp-h"><b>'+(i+1)+'. '+rl(id)+'</b><span class="badge-n">'+md(1)+vs.length+'</span></div><div class="cmp-c mute small">'+esc(CL(IDX.rw[id].cl).s)+' · '+vs.map(v=>v.y+' '+esc(evName(v.e))).join(' · ')+'</div></div>').join('')+'</div>'}
+  else body=historial();
+  return '<div class="wrap"><h1>Campeones argentinos</h1><p class="mute">Los ganadores del Campeonato Argentino de Remo, la regata más importante del año. Se completa a medida que se cargan más temporadas.</p>'+tabsH+body+'</div>'};
 
 /* clubes */
 let CQ='';
@@ -743,7 +768,7 @@ const P2H=p=>{p=decodeURIComponent(String(p||'/').replace(/\/+$/,''))||'/';let m
   if(m=p.match(/^\/cara-a-cara-clubes(?:\/(.*))?$/))return '#vsc-'+(m[1]||'');
   if(m=p.match(/^\/cara-a-cara(?:\/(.*))?$/))return '#vs-'+(m[1]||'');
   if(m=p.match(/^\/resultados\/(\w+)$/))return '#'+m[1];
-  if(m=p.match(/^\/rankings\/(\w+)$/))return '#'+(m[1]=='campeones'?'historial':m[1]);
+  if(m=p.match(/^\/rankings\/(\w+)$/))return '#'+(m[1]=='campeones'?'campeones':m[1]);
   return '#'+p.slice(1)};
 const H2P=h=>{h=String(h||'');if(h[0]=='/')return h;h=h.replace(/^#/,'');let m;
   if(!h||h=='inicio')return '/';
@@ -761,7 +786,7 @@ const fixLinks=root=>{for(const a of root.querySelectorAll('a[href^="#"]')){cons
 const NAV=(h,rep)=>{const p=H2P(h);if(p!=location.pathname||location.hash){history[rep?'replaceState':'pushState'](null,'',p);go()}else render()};
 /* render */
 const main=document.getElementById('main'),hero=document.getElementById('hero'),note=document.getElementById('note');
-const ST={rz:RZ,rk:RK,rf:RF,hm:HM,rh:RH,cc:CC};
+const ST={rz:RZ,rk:RK,rf:RF,hm:HM,rh:RH,cc:CC,cp:CP};
 const ALIAS={coastal:['resultados','coastal'],oficial:['resultados','oficial'],promocional:['resultados','promocional'],travesia:['resultados','travesia'],internacional:['resultados','internacional'],regatas:['resultados',''],ranking:['rankings','clubes'],records:['rankings','records'],historial:['rankings','campeones'],remeros:['buscar']};
 const NAVSEC={regata:'resultados',remero:'buscar',club:'clubes',vs:'rankings',vsc:'clubes'};
 const render=()=>{if(!IDX)return;
