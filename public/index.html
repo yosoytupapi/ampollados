@@ -818,7 +818,7 @@ addEventListener('hashchange',()=>{if(/^#[a-z]/.test(location.hash)&&location.ha
 window.AMPIDX=()=>IDX;
 const start=async()=>{
   try{const ix=await fetch('/data/index.json').then(r=>r.json());STCL=ix.clubes||{};try{AL=await fetch('/data/alias.json').then(r=>r.ok?r.json():{})}catch(e){AL={}}
-    STATIC=await Promise.all(ix.regatas.map(id=>fetch('/data/'+id+'.json').then(r=>r.json())))}
+    STATIC=(await Promise.all(ix.regatas.map(id=>fetch('/data/'+id+'.json').then(r=>r.ok?r.json():null).catch(()=>null)))).filter(Boolean)}
   catch(e){note.textContent='No se pudieron cargar los resultados. Probá recargar la página.'}
   if(/^#[a-z]/.test(location.hash)&&location.hash!='#pruebas')history.replaceState(null,'',H2P(location.hash));fixLinks(document.querySelector('header'));fixLinks(document.querySelector('.bnav'));fixLinks(document.getElementById('hero'));build();note.textContent='Versión beta · temporada 2026';go();
   let db=null;try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){}
