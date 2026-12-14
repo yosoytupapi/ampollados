@@ -113,11 +113,12 @@ GEN={'':('Ampollados · Resultados de remo argentino','Resultados del remo argen
  'campeones':('Campeones argentinos de remo','Ganadores del Campeonato Argentino de Remo año por año: títulos por club, multicampeones y prueba por prueba.'),
  'rankings':('Rankings de remo argentino','Rankings de remeros y clubes, récords y curiosidades del remo argentino.'),
  'clubes':('Clubes de remo de Argentina','Medallero y resultados de todos los clubes de remo de Argentina.'),
+ 'colabora':('Colaborá con Ampollados','Mandanos archivos de regatas, correcciones, faltantes e ideas para el sitio de resultados del remo argentino.'),
  'seleccion':('Seleccionado argentino de remo','Resultados del seleccionado argentino de remo en competencias internacionales.')}
 for k,(t,d) in GEN.items(): meta['page/'+k]={'t':t,'d':d}
 json.dump(meta,open(os.path.join(ROOT,'public','meta.json'),'w'),ensure_ascii=False,separators=(',',':'))
 
-base=['','resultados','campeones','rankings','clubes','seleccion','buscar']
+base=['','resultados','campeones','rankings','clubes','seleccion','colabora']
 urls=['https://ampollados.com.ar/'+u for u in base]+['https://ampollados.com.ar/'+k for k in sorted(meta)]
 open(os.path.join(ROOT,'public','sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 print('paginas',len(meta),'remeros',sum(1 for k in meta if k.startswith('remeros/')))

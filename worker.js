@@ -1,7 +1,7 @@
 // Sirve la página y le pone a cada URL su título, descripción, datos estructurados
 // y un resumen en HTML (para buscadores y vistas previas). Después la app lo reemplaza.
 let META = null;
-const PAGES = new Set(['', 'resultados', 'campeones', 'rankings', 'clubes', 'seleccion']);
+const PAGES = new Set(['', 'resultados', 'campeones', 'rankings', 'clubes', 'seleccion', 'colabora']);
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
