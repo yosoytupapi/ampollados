@@ -370,6 +370,23 @@ h1{letter-spacing:-.6px}
 .toplist li a{border:1px solid rgba(11,35,80,.07)}
 .month{font:700 15px "Barlow Condensed",sans-serif;color:var(--mute);letter-spacing:.3px;margin:22px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--panel)}
 @media(max-width:600px){.sect{margin-top:38px}.tile{min-height:72px;padding:10px 12px}.tile b{font-size:30px}.tile span{font-size:12px}}
+
+/* ---- filtros ---- */
+.tabs.ov:not(.end),.seas.ov:not(.end){-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.seas{gap:2px;margin:14px 0 18px;border-bottom:2px solid light-dark(#e3ebf5,#1c3357);padding-bottom:0}
+.seas a{background:none;border-radius:0;padding:6px 12px 8px;min-height:0;font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--mute);border-bottom:4px solid transparent;margin-bottom:-2px}
+.seas a:hover{color:var(--ink)}
+.seas a.on{background:none;color:var(--ink);border-bottom-color:var(--cel)}
+.tabs{display:flex;width:max-content;max-width:100%;gap:2px;padding:4px;margin:8px 0;background:light-dark(#edf2f9,#11264a);border-radius:12px}
+.tabs a{background:none;border-radius:9px;padding:7px 13px;min-height:36px;font-size:14px;color:var(--ink)}
+.tabs a:hover{background:light-dark(#fff,#1a3560)}
+.tabs a.on{background:var(--deep);color:#fff;box-shadow:0 1px 2px rgba(11,35,80,.25)}
+.tabs a small{background:light-dark(#dbe5f2,#20406f);color:inherit;opacity:1;font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px}
+.tabs a.on small{background:rgba(255,255,255,.18)}
+.tabs a.cdot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cc,#1b4f9c);flex:none}
+select{appearance:none;-webkit-appearance:none;font:600 14px Barlow,Inter,sans-serif;color:var(--ink);background:light-dark(#edf2f9,#11264a) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231b4f9c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:0;border-radius:12px;padding:10px 36px 10px 14px;min-height:44px;cursor:pointer}
+select:focus-visible,.tabs a:focus-visible,.seas a:focus-visible{outline:3px solid var(--cel);outline-offset:2px}
+input[type=search],input.q,#rq,#f-q{border-radius:12px}
 </style>
 <footer class="band">
 <div class="wrap">
@@ -462,7 +479,7 @@ const rstat=(o,f={})=>{const s={o,pr:0,reg:new Set(),m:[0,0,0],pt:0,km:0,boats:n
     s.pr++;s.reg.add(h.r.id);s.km+=evDist(h.r,h.e);if(h.cox){s.cox++;continue}if(h.x.med)s.m[h.x.med-1]++;s.pt+=h.x.pt;s.boats.add(h.e.b)}
   s.nreg=s.reg.size;s.med=s.m[0]+s.m[1]+s.m[2];return s};
 const medTxt=m=>md(1)+m[0]+' &nbsp;'+md(2)+m[1]+' &nbsp;'+md(3)+m[2];
-const tabs=(ns,key,cur,opts)=>'<div class="tabs" role="tablist">'+opts.map(([v,n,c])=>'<a href="'+esc(HH())+'" role="tab" aria-selected="'+(String(cur)==String(v))+'" class="'+(String(cur)==String(v)?'on':'')+'" data-f="'+ns+':'+key+':'+esc(v)+'">'+esc(n)+(c!=null?' <small>'+c+'</small>':'')+'</a>').join('')+'</div>';
+const tabs=(ns,key,cur,opts)=>'<div class="tabs" role="tablist">'+opts.map(([v,n,c])=>'<a href="'+esc(HH())+'" role="tab" aria-selected="'+(String(cur)==String(v))+'" class="'+(String(cur)==String(v)?'on':'')+(CI[v]?' cdot c-'+v:'')+'" data-f="'+ns+':'+key+':'+esc(v)+'">'+esc(n)+(c!=null?' <small>'+c+'</small>':'')+'</a>').join('')+'</div>';
 const sect=(t,more,body,id)=>'<section class="sect"'+(id?' id="'+id+'"':'')+'><div class="hd"><h2>'+t+'</h2>'+(more||'')+'</div>'+body+'</section>';
 const winOf=e=>e.cr.find(x=>x.p==1)||null;
 const clubBars=(rk,max,href=true)=>rk.map((c,i)=>'<a class="bar" href="#club-'+esc(c.id)+'"><span>'+(i+1)+'. '+esc(isPais(c.id)?c.n:c.s)+'</span><div style="width:'+Math.max(2,c.pt/max*100)+'%"></div><b>'+c.pt+'</b></a>').join('');
@@ -825,6 +842,7 @@ const render=()=>{if(!IDX)return;
   const h=HH().slice(1);const m=h.match(/^(regata|remero|club|vsc|vs)-(.*)$/);let view,arg;
   if(m){view=m[1];arg=m[2]}else if(ALIAS[h]){const a=ALIAS[h];view=a[0];if(a[0]=='resultados')RZ.k=a[1];if(a[0]=='rankings')RK.t=a[1]}else view=V[h]?h:'inicio';
   main.innerHTML=V[view](arg)+fixBox(view,arg);fixLinks(main);
+  for(const t of main.querySelectorAll('.tabs,.seas')){if(t.scrollWidth>t.clientWidth+4){t.classList.add('ov');const on=t.querySelector('.on');if(on)t.scrollLeft=Math.max(0,on.offsetLeft-t.clientWidth/2+on.offsetWidth/2);const upd=()=>t.classList.toggle('end',t.scrollLeft+t.clientWidth>=t.scrollWidth-4);t.addEventListener('scroll',upd,{passive:true});upd()}}
   hero.style.display=view=='inicio'?'':'none';
   const sec=NAVSEC[view]||view;
   for(const a of document.querySelectorAll('header nav a,.bnav a,.hsearch'))a.classList.toggle('on',a.getAttribute('href')==H2P('#'+sec));
