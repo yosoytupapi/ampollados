@@ -68,7 +68,7 @@ nav a:hover{background:#ffffff1c}nav a.on{background:#fff;color:#1b4f9c}
 <nav id="nav" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#resultados">Resultados</a><a href="#rankings">Rankings</a><a href="#campeones">Campeones</a><a href="#clubes">Clubes</a><a href="#seleccion">Seleccionado</a><a href="#cargar" id="navc" hidden>Cargar</a></nav><a class="hsearch" href="#buscar" aria-label="Buscar remero, club o regata"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Buscar</span></a>
 </div>
 <div class="note" id="note">Cargando resultados…</div>
-<div aria-hidden="true" style="height:6px;background:repeating-linear-gradient(90deg,var(--cel) 0 40px,#fff 40px 80px)"></div>
+<div id="lane" aria-hidden="true" style="height:6px;background:repeating-linear-gradient(90deg,var(--cel) 0 40px,#fff 40px 80px)"></div>
 </header>
 
 <style>
@@ -180,7 +180,7 @@ textarea{font:14px/1.5 ui-monospace,Menlo,monospace;width:100%;min-height:220px;
 <nav class="bnav" aria-label="Secciones">
 <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Inicio</a>
 <a href="#resultados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Resultados</a>
-<a href="#buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Buscar</a>
+<a href="#campeones"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 8.6l2-.3z" fill="currentColor"/></svg>Campeones</a>
 <a href="#rankings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rankings</a>
 <a href="#clubes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Clubes</a>
 </nav>
@@ -431,6 +431,18 @@ input[type=search],input.q,#rq,#f-q{border-radius:12px}
 .heat span{height:28px}.heat b{color:light-dark(var(--deep),#fff)}.heat span.dk b{color:#fff}
 .hyrs{margin-top:14px}.hyrs span{height:auto;background:none;font:600 11px Inter,sans-serif;color:var(--mute)}
 .clist{margin-top:4px}
+
+/* ---- medallero regata ---- */
+.medt{padding:6px 14px 10px}.mrow{display:grid;grid-template-columns:26px 1fr 34px 34px 34px 44px;align-items:center;gap:4px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.mrow:last-child{border-bottom:0}.mhd{font-size:12px;color:var(--mute);font-weight:600;padding:6px 0}.mhd>span:not(.mcl){text-align:center}
+.mp{font:700 17px "Barlow Condensed",sans-serif;color:var(--mute);text-align:center}.mcl{display:flex;align-items:center;gap:8px;min-width:0}.mcl .badge{flex:none;transform:scale(.8);margin:-4px}.mnm{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow b{text-align:center;font:700 20px "Barlow Condensed",sans-serif}.mrow b.g{color:light-dark(#a37800,var(--gold))}.mrow b.tt{color:light-dark(var(--deep),#fff)}.mrow b:is(.g,.s,.bz):is([class]):empty{}
+.mrow a,.medt a{text-decoration:none}.wm{font-size:14px;white-space:nowrap}.win .wm{margin-left:6px}.rrow .w .wm{display:block;font-size:13px;margin-top:2px}
+/* ---- links sin subrayado ---- */
+main a{text-decoration:none}main a:hover{text-decoration:underline}
+main :is(.crew,td,.hw,.cc,.mn,.toplist,.rl) a{color:light-dark(#1b4f9c,#9cc4ef);font-weight:600}
+main :is(p,.fixbox) > a{text-decoration:underline}
+.mrow{grid-template-columns:22px minmax(0,1fr) 30px 30px 30px 40px}.mcl{flex-direction:column;align-items:flex-start;gap:0}.mcode{font:700 18px/1.1 "Barlow Condensed",sans-serif;color:light-dark(var(--deep),#fff)}.mnm{font-weight:400;font-size:12.5px;color:var(--mute);max-width:100%}
 </style>
 <footer class="band">
 <div class="wrap">
@@ -514,10 +526,11 @@ const ini=n=>String(n||'').split(' ').filter(Boolean).map(w=>w[0]).join('').slic
 const hDate=h=>h.e.dia&&h.r.d2&&h.e.dia.startsWith(String(+h.r.d2.slice(8)))?h.r.d2:h.r.d;
 const pl=(n,a,b)=>n+' '+(n==1?a:b);
 const kmf=m=>m>=1000?(Math.round(m/100)/10).toString().replace('.',',')+' km':m+' m';
-const regInfo=r=>{if(r._i)return r._i;const cl=new Set(),rw=new Set(),pts={},m={};let b=0;
-  for(const e of r.ev)for(const x of e.cr){b++;cl.add(x.cl);x.ids.forEach(i=>rw.add(i));pts[x.cl]=(pts[x.cl]||0)+x.pt;if(x.med==1)m[x.cl]=(m[x.cl]||0)+1}
+const regInfo=r=>{if(r._i)return r._i;const cl=new Set(),rw=new Set(),pts={},m={},md3={};let b=0;
+  for(const e of r.ev)for(const x of e.cr){b++;cl.add(x.cl);x.ids.forEach(i=>rw.add(i));pts[x.cl]=(pts[x.cl]||0)+x.pt;if(x.med==1)m[x.cl]=(m[x.cl]||0)+1;if(x.med)(md3[x.cl]||(md3[x.cl]=[0,0,0]))[x.med-1]++}
   const rk=Object.entries(pts).filter(p=>p[1]>0).sort((a,b)=>b[1]-a[1]);
-  return r._i={botes:b,clubes:cl.size,remeros:rw.size,rk,oros:m}};
+  const med=Object.entries(md3).sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]||b[1][2]-a[1][2]);
+  return r._i={botes:b,clubes:cl.size,remeros:rw.size,rk,oros:m,med}};
 const rstat=(o,f={})=>{const s={o,pr:0,reg:new Set(),m:[0,0,0],pt:0,km:0,boats:new Set(),cox:0};
   for(const h of o.h){if(f.y&&h.r.y!=f.y)continue;if(f.k&&circ(h.r)!=f.k)continue;if(f.c&&h.e.c!=f.c)continue;if(f.g&&h.e.g!=f.g)continue;
     s.pr++;s.reg.add(h.r.id);s.km+=evDist(h.r,h.e);if(h.cox){s.cox++;continue}if(h.x.med)s.m[h.x.med-1]++;s.pt+=h.x.pt;s.boats.add(h.e.b)}
@@ -526,6 +539,8 @@ const medTxt=m=>md(1)+m[0]+' &nbsp;'+md(2)+m[1]+' &nbsp;'+md(3)+m[2];
 const tabs=(ns,key,cur,opts)=>'<div class="tabs" role="tablist">'+opts.map(([v,n,c])=>'<a href="'+esc(HH())+'" role="tab" aria-selected="'+(String(cur)==String(v))+'" class="'+(String(cur)==String(v)?'on':'')+(CI[v]?' cdot c-'+v:'')+'" data-f="'+ns+':'+key+':'+esc(v)+'">'+esc(n)+(c!=null?' <small>'+c+'</small>':'')+'</a>').join('')+'</div>';
 const sect=(t,more,body,id)=>'<section class="sect"'+(id?' id="'+id+'"':'')+'><div class="hd"><h2>'+t+'</h2>'+(more||'')+'</div>'+body+'</section>';
 const winOf=e=>e.cr.find(x=>x.p==1)||null;
+const medTable=(l,pais)=>{const row=([id,m],i)=>'<a class="mrow" href="#club-'+esc(id)+'"><span class="mp">'+(i+1)+'</span><span class="mcl">'+(pais?esc(CL(id).n):'<span class="mcode">'+esc(CL(id).s)+'</span>'+(CL(id).n!=CL(id).s?'<span class="mnm">'+esc(CL(id).n)+'</span>':'')+'')+'</span><b class="g">'+m[0]+'</b><b class="s">'+m[1]+'</b><b class="bz">'+m[2]+'</b><b class="tt">'+(m[0]+m[1]+m[2])+'</b></a>';
+  return '<div class="card medt"><div class="mrow mhd"><span class="mp">#</span><span class="mcl">'+(pais?'País':'Club')+'</span><span class="g">'+md(1)+'</span><span class="s">'+md(2)+'</span><span class="bz">'+md(3)+'</span><span class="tt">Total</span></div>'+l.slice(0,8).map(row).join('')+(l.length>8?'<details class="more"><summary>Ver los '+l.length+'</summary>'+l.slice(8).map((x,i)=>row(x,i+8)).join('')+'</details>':'')+'</div>'};
 const clubBars=(rk,max,href=true)=>rk.map((c,i)=>'<a class="bar" href="#club-'+esc(c.id)+'"><span>'+(i+1)+'. '+esc(isPais(c.id)?c.n:c.s)+'</span><div style="width:'+Math.max(2,c.pt/max*100)+'%"></div><b>'+c.pt+'</b></a>').join('');
 const ICON={
   search:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
@@ -574,7 +589,7 @@ let CC={k:'oficial'},HM={k:'oficial',g:''},RZ={k:''},RK={t:'remeros',k:'oficial'
 
 V.inicio=()=>{if(!IDX.evs.length)return emptyState();const y=SEASON;
   const last=REGS.filter(r=>r.ev.length&&r.y==y).slice().reverse().slice(0,8);
-  const cards=last.map(r=>{const I=regInfo(r),c=CI[circ(r)],w=I.rk[0];return '<a class="card circ rcard c-'+c.k+'" href="#regata-'+esc(r.id)+'"><div class="row"><span class="tag">'+(r.k=='Campeonato'?'Campeonato Argentino':c.n)+'</span><span class="mute">'+fdr(r)+'</span></div><h3>'+esc(r.n)+'</h3><p class="mute">'+(r.p?esc(r.p)+' · ':'')+pl(r.ev.length,'prueba','pruebas')+' · '+pl(I.remeros,'remero','remeros')+'</p>'+(w?'<p class="win">'+md(1)+'<b>'+esc(isPais(w[0])?CL(w[0]).n:CL(w[0]).n)+'</b> <span class="mute">'+w[1]+' pts</span></p>':'')+'</a>'}).join('');
+  const cards=last.map(r=>{const I=regInfo(r),c=CI[circ(r)],w=I.med[0];return '<a class="card circ rcard c-'+c.k+'" href="#regata-'+esc(r.id)+'"><div class="row"><span class="tag">'+(r.k=='Campeonato'?'Campeonato Argentino':c.n)+'</span><span class="mute">'+fdr(r)+'</span></div><h3>'+esc(r.n)+'</h3><p class="mute">'+(r.p?esc(r.p)+' · ':'')+pl(r.ev.length,'prueba','pruebas')+' · '+pl(I.remeros,'remero','remeros')+'</p>'+(w?'<p class="win"><b>'+esc(CL(w[0]).n)+'</b> <span class="wm">'+medTxt(w[1])+'</span></p>':'')+'</a>'}).join('');
   const rk=clubPts(y,null,HM.k||null).filter(c=>c.pt>0&&(HM.k=='internacional'||!isPais(c.id))).slice(0,8),mx=rk[0]?rk[0].pt:1;
   const st=IDX.list.filter(o=>!o.tim).map(o=>rstat(o,{y,k:HM.k||undefined,g:HM.g||undefined})).filter(s=>s.med).sort((a,b)=>b.m[0]-a.m[0]||b.m[1]-a.m[1]||b.m[2]-a.m[2]).slice(0,6);
   const cu=curios(y);
@@ -595,8 +610,8 @@ V.inicio=()=>{if(!IDX.evs.length)return emptyState();const y=SEASON;
   '</div>'};
 
 /* resultados */
-const regRow=r=>{const c=CI[circ(r)],I=regInfo(r),w=I.rk[0],[yy,mm,dd]=r.d.split('-').map(Number);
-  return '<a class="rrow c-'+c.k+'" href="#regata-'+esc(r.id)+'"><span class="dt"><b>'+dd+(r.d2?'<small>–'+(+r.d2.slice(8))+'</small>':'')+'</b><span>'+MES[mm-1]+'</span></span><span><span class="tag">'+(r.k=='Campeonato'?'Campeonato Argentino':c.n)+'</span><h3>'+esc(r.n)+'</h3><span class="mute small">'+(r.p?esc(r.p)+' · ':'')+(r.ev.length?pl(r.ev.length,'prueba','pruebas')+' · '+pl(I.remeros,c.k=='internacional'?'remero argentino':'remero',c.k=='internacional'?'remeros argentinos':'remeros'):'sin resultados todavía')+'</span></span>'+(w?'<span class="w">'+md(1)+'<b>'+esc(CL(w[0]).s)+'</b>'+w[1]+' pts</span>':'<span></span>')+'</a>'};
+const regRow=r=>{const c=CI[circ(r)],I=regInfo(r),w=I.med[0],[yy,mm,dd]=r.d.split('-').map(Number);
+  return '<a class="rrow c-'+c.k+'" href="#regata-'+esc(r.id)+'"><span class="dt"><b>'+dd+(r.d2?'<small>–'+(+r.d2.slice(8))+'</small>':'')+'</b><span>'+MES[mm-1]+'</span></span><span><span class="tag">'+(r.k=='Campeonato'?'Campeonato Argentino':c.n)+'</span><h3>'+esc(r.n)+'</h3><span class="mute small">'+(r.p?esc(r.p)+' · ':'')+(r.ev.length?pl(r.ev.length,'prueba','pruebas')+' · '+pl(I.remeros,c.k=='internacional'?'remero argentino':'remero',c.k=='internacional'?'remeros argentinos':'remeros'):'sin resultados todavía')+'</span></span>'+(w?'<span class="w"><b>'+esc(CL(w[0]).s)+'</b><span class="wm">'+medTxt(w[1])+'</span></span>':'<span></span>')+'</a>'};
 V.resultados=()=>{if(!REGS.length)return emptyState();const k=RZ.k;const ys=REGS.filter(r=>r.y==SEASON);
   const regs=ys.filter(r=>inCirc(r,k)).slice().reverse();const c=CI[k];
   let html='',mm=-1;for(const r of regs){const m=+r.d.slice(5,7);if(m!=mm){html+='<h3 class="month">'+['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][m-1]+'</h3>';mm=m}html+=regRow(r)}
@@ -631,7 +646,7 @@ V.regata=id=>{const r=REGS.find(x=>x.id==id);if(!r)return V.resultados();const c
   const cats=[...new Set(r.ev.map(e=>e.c))].sort((a,b)=>EVORD({c:a})-EVORD({c:b})||String(a).localeCompare(b)),gs=Object.keys(G).filter(g=>r.ev.some(e=>e.g==g));
   const gen=c.k=='travesia'&&r.ev.some(e=>e.hasT)?(()=>{const all=r.ev.flatMap(e=>e.cr.filter(x=>x.t!=null).map(x=>({e,x}))).sort((a,b)=>a.x.t-b.x.t);return '<details class="evd"><summary><span class="evn">Gral</span><span class="evt"><b>Clasificación general</b><small>Los '+all.length+' botes ordenados por tiempo, sin importar la categoría</small></span></summary><div class="scroll"><table class="stack"><thead><tr><th>General</th><th>Club</th><th>Tripulación</th><th>Categoría</th><th class="n">Tiempo</th></tr></thead><tbody>'+all.map(({e,x},i)=>'<tr><td>'+(i+1)+'º</td><td>'+cll(x.cl,x.eq)+'</td><td class="crew">'+crewL(x)+(x.cox?' <span class="cox">· timonel '+coxL(x)+'</span>':'')+'</td><td>'+esc(catName(e.c)+' '+(G[e.g]||'').toLowerCase())+' · '+pos(x)+'</td><td class="n">'+fmt(x.t)+'</td></tr>').join('')+'</tbody></table></div></details>'})():'';
   return head+tiles+'<a class="btn sec jump" href="#pruebas" data-jump="pruebas">Ir a las '+r.ev.length+' pruebas ↓</a>'+
-  '<div class="two" style="margin-top:8px">'+sect('Puntos por '+(c.k=='internacional'?'país':'club'),'','<div class="card">'+clubBars(rk.slice(0,6),mx)+(rk.length>6?'<details class="more"><summary>Ver los '+rk.length+'</summary>'+clubBars(rk.slice(6),mx).replace(/<span>(\d+)\./g,(m,n)=>'<span>'+(+n+6)+'.')+'</details>':'')+'<p class="mute small">'+esc(c.pts)+'</p></div>')+
+  '<div class="two" style="margin-top:8px">'+(I.med.length?sect('Medallero','',medTable(I.med,c.k=='internacional')):'')+
   (des.length?sect('Destacados','','<div class="des">'+des.map(([k,b,t])=>'<div class="card"><span class="mute small">'+esc(k)+'</span><b>'+esc(b)+'</b><span>'+esc(t)+'</span></div>').join('')+'</div>'):'')+'</div>'+
   sect('Pruebas','','<div class="ftool">'+searchBox('rq','Buscá un remero o club en esta regata',RF.q).replace('<div class="drop" id="rq-r"></div>','')+
    tabs('rf','c',RF.c,[['','Todas'],...cats.map(k=>[k,catName(k)])])+
@@ -955,7 +970,7 @@ const start=async()=>{
   try{const ix=await fetch('/data/index.json').then(r=>r.json());STCL=ix.clubes||{};try{AL=await fetch('/data/alias.json').then(r=>r.ok?r.json():{})}catch(e){AL={}}
     STATIC=(await Promise.all(ix.regatas.map(id=>fetch('/data/'+id+'.json').then(r=>r.ok?r.json():null).catch(()=>null)))).filter(Boolean)}
   catch(e){note.textContent='No se pudieron cargar los resultados. Probá recargar la página.'}
-  if(/^#[a-z]/.test(location.hash)&&location.hash!='#pruebas')history.replaceState(null,'',H2P(location.hash));fixLinks(document.querySelector('header'));fixLinks(document.querySelector('.bnav'));fixLinks(document.getElementById('hero'));build();note.innerHTML='Resultados '+IDX.ys[IDX.ys.length-1]+'–'+IDX.ys[0]+' · <a href="/colabora" style="color:inherit;text-decoration:underline">¿Ves un error? Avisanos</a>';go();
+  if(/^#[a-z]/.test(location.hash)&&location.hash!='#pruebas')history.replaceState(null,'',H2P(location.hash));fixLinks(document.querySelector('header'));fixLinks(document.querySelector('.bnav'));fixLinks(document.getElementById('hero'));build();note.remove();document.getElementById('lane')?.remove();go();
   let db=null;try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){}
   if(!db)return;DB=db;
   try{const u=await window.claude.use('user');EDIT=!!(u&&await u.canEdit())}catch(e){}
