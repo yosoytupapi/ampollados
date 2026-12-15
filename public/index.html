@@ -7,6 +7,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  try{var _o=location.search.match(/[?&]yo=([01])/);if(_o){localStorage.ampOwner=_o[1]}if(localStorage.ampOwner=='1')gtag('set',{traffic_type:'internal'})}catch(e){}
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -372,6 +373,7 @@ h1{letter-spacing:-.6px}
 @media(max-width:600px){.sect{margin-top:38px}.tile{min-height:72px;padding:10px 12px}.tile b{font-size:30px}.tile span{font-size:12px}}
 
 /* ---- filtros ---- */
+.shr{margin-top:14px;width:100%}
 .chead.csm{font-size:14.5px;line-height:1.45;border-left-width:4px;padding:2px 0 2px 12px;margin:2px 0 14px;color:var(--mute);max-width:640px}
 .tabs.ov:not(.end),.seas.ov:not(.end){-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
 .seas{gap:2px;margin:14px 0 18px;border-bottom:2px solid light-dark(#e3ebf5,#1c3357);padding-bottom:0}
@@ -677,7 +679,7 @@ V.remero=id=>{const o=IDX.rw[id];if(!o)return V.buscar();const s=rstat(o);
   '<div class="two">'+sect('Historial','',(cs.length>1?tabs('rh','k',RH.k,[['','Todo',o.h.length],...cs.map(c=>[c.k,c.n,o.h.filter(h=>circ(h.r)==c.k).length])]):'')+'<div class="list">'+byR.map(g=>'<div class="card circ hreg c-'+circ(g.r)+'"><div class="row"><a href="#regata-'+esc(g.r.id)+'"><b>'+esc(g.r.n)+'</b></a><span class="mute small">'+fdr(g.r)+'</span></div><table><tbody>'+g.l.map(h=>'<tr><td>'+esc(evName(h.e))+(h.e.fase?' <span class="mute">· '+esc(h.e.fase)+'</span>':'')+(h.cox?' <span class="cox">(timonel)</span>':'')+'</td><td class="n">'+pos(h.x)+'</td><td class="n">'+fmt(h.x.t)+'</td></tr>').join('')+'</tbody></table></div>').join('')+'</div>')+
   '<aside>'+sect('Remó con','',mates.length?'<div class="chips">'+mates.map(([m,n])=>'<a href="#remero-'+esc(m)+'">'+esc(IDX.rw[m].n)+' <b>'+n+'</b></a>').join('')+'</div><p class="mute small">El número es cuántas veces compartieron bote.</p>':'<p class="mute">Todavía no compartió bote.</p>')+
   (rv.length?sect('Sus rivales','','<div class="rivs">'+rv.map(v=>'<a href="#vs-'+esc(o.id)+'~'+esc(v.id)+'"><span><b>'+esc(IDX.rw[v.id].n)+'</b><br><span class="mute small">'+esc(CL(IDX.rw[v.id].cl).s)+' · '+pl(v.n,'cruce','cruces')+'</span></span><span class="rec"><b class="w">'+v.w+'</b>–<b class="l">'+v.l+'</b></span></a>').join('')+'</div><p class="mute small">Ganados y perdidos cada vez que corrieron la misma prueba. Tocá uno para ver el cara a cara.</p>'):'')+
-  '<p class="msg small">Para compartir este perfil, copiá el link de la página con el perfil abierto.</p></aside></div></div>'};
+  '<button class="sec shr" data-share="remero">Compartir perfil</button></aside></div></div>'};
 
 /* cara a cara */
 const h2h=(a,b)=>{const mb={};for(const h of b.h){if(!h.cox)mb[h.r.id+'|'+h.e.id]=h}const out=[];let tog=0;
@@ -925,11 +927,13 @@ const render=()=>{if(!IDX)return;
   document.title=(view=='inicio'?'Ampollados, resultados de remo':((main.querySelector('h1')||{}).textContent||'Ampollados')+' · Ampollados');
 };
 let lastHash='';
-const go=()=>{const h=HH();if(/^#regata-/.test(h)&&h!=lastHash)Object.assign(RF,{c:'',g:'',cl:'',q:''});if(/^#remero-/.test(h)&&h!=lastHash)RH.k='';render();if(h!=lastHash&&!/^#inicio$|^$/.test(h))window.scrollTo(0,0);lastHash=h};
+const go=()=>{const h=HH();if(h!=lastHash){const m=h.match(/^#(remero|club|regata)-(.+)$/);if(m)track('ver_'+m[1],{item_id:m[2]})}if(/^#regata-/.test(h)&&h!=lastHash)Object.assign(RF,{c:'',g:'',cl:'',q:''});if(/^#remero-/.test(h)&&h!=lastHash)RH.k='';render();if(h!=lastHash&&!/^#inicio$|^$/.test(h))window.scrollTo(0,0);lastHash=h};
 const refresh=()=>{build();if(/^#cargar/.test(HH())&&document.getElementById('c-list')){document.getElementById('c-list').innerHTML=regAdmin();return}
   const a=document.activeElement;if(a&&a.id&&main.contains(a)&&(a.tagName=='INPUT'||a.tagName=='SELECT'))return;render()};
 const curReg=()=>REGS.find(x=>x.id==HH().slice(8));
+let _st;const track=(n,p)=>{try{gtag('event',n,p||{})}catch(e){}};
 document.addEventListener('input',e=>{const t=e.target;if(!t.id)return;
+  if(/^(hq|bq|rq)$/.test(t.id)){clearTimeout(_st);const v=t.value.trim();if(v.length>=3)_st=setTimeout(()=>track('search',{search_term:v,donde:t.id=='rq'?'regata':'general'}),1500)}
   if(t.id=='hq'||t.id=='bq'){const d=document.getElementById(t.id+'-r');d.innerHTML=searchRes(t.value);fixLinks(d);return}
   if(t.id=='vsa'||t.id=='vsb'){const club=/^#vsc-/.test(HH());const [ia,ib]=HH().replace(/^#vsc?-/,'').split('~');
     const href=id=>'#'+(club?'vsc-':'vs-')+(t.id=='vsa'?id+'~'+(ib||''):(ia||'')+'~'+id);const d=document.getElementById(t.id+'-r');d.innerHTML=searchRes(t.value,{club,href});fixLinks(d);return}
@@ -944,6 +948,9 @@ main.addEventListener('change',e=>{const t=e.target;
   if(t.id=='rk-c'){RK.c=t.value;render()}
   if(t.id=='k-id'){const c=CL(t.value);document.getElementById('k-s').value=t.value?c.s:'';document.getElementById('k-n').value=t.value&&c.n!=c.s?c.n:'';document.getElementById('k-c').value=t.value?c.c:''}
 });
+document.addEventListener('click',e=>{const s=e.target.closest('[data-share]');if(s){e.preventDefault();const u='https://ampollados.com.ar'+location.pathname,t=document.title;track('share',{method:navigator.share?'nativo':'copiar',content_type:s.dataset.share,item_id:location.pathname});
+  if(navigator.share)navigator.share({title:t,url:u}).catch(()=>{});else navigator.clipboard.writeText(u).then(()=>{s.textContent='¡Link copiado!';setTimeout(()=>s.textContent='Compartir perfil',2000)}).catch(()=>{});return}
+  const ml=e.target.closest('a[href^="mailto:"]');if(ml)track('colaborar',{asunto:(decodeURIComponent((ml.href.match(/subject=([^&]*)/)||[])[1]||'')).split(' · ')[0]});},true);
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');
   if(f){e.preventDefault();const [ns,k,...v]=f.dataset.f.split(':');ST[ns][k]=v.join(':');const href=f.getAttribute('href');
     if(href&&H2P(href)!=location.pathname){NAV(href);return}
