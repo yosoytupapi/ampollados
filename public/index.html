@@ -84,33 +84,17 @@ nav a:hover{background:#ffffff1c}nav a.on{background:#fff;color:#1b4f9c}
 .hero svg{display:block;width:100%;height:auto;max-height:46vh}
 </style>
 <section class="hero" id="hero">
+<div class="lanes" aria-hidden="true"><span style="top:12%"><i>1</i></span><span style="top:27%"><i>2</i></span><span style="top:42%"><i>3</i></span><span style="top:57%"><i>4</i></span><span style="top:72%"><i>5</i></span><span style="top:87%"><i>6</i></span></div>
 <div class="txt">
-<div>
-<h1>Todos los resultados del remo argentino</h1>
-<p>Buscá a cualquier remero o club y mirá su historial, sus medallas y con quién remó.</p>
+<div class="hl">
+<h1>El remo argentino, resultado por resultado</h1>
+<p id="hsub">Buscá a cualquier remero o club y mirá su historial, sus medallas y con quién remó.</p>
 <div class="srch hs"><input id="hq" type="search" autocomplete="off" placeholder="Tu nombre, un club o una regata" aria-label="Buscar remero, club o regata"><div class="drop" id="hq-r"></div></div>
-<div class="quick"><a href="#resultados">Últimos resultados</a><a href="#campeones">Campeones argentinos</a><a href="#rankings">Rankings</a><a href="#seleccion">Seleccionado</a><a href="#vs-">Cara a cara</a></div>
+<p class="quick"><a href="#resultados">Últimos resultados</a><a href="#rankings">Rankings</a><a href="#vs-">Cara a cara</a></p>
+</div>
+<div id="hboard"></div>
 </div>
 <div class="stats" id="stats"></div>
-</div>
-<svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Un ocho con timonel remando sobre el río al amanecer">
-<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky2)"/><stop offset="1" style="stop-color:var(--sky1)"/></linearGradient>
-<linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a8fd6"/><stop offset="1" stop-color="#1b4f9c"/></linearGradient>
-<g id="rw"><path d="M0 0 L-7 -25" stroke="#0c1d26" stroke-width="7" stroke-linecap="round"/><circle cx="-9" cy="-33" r="6" fill="#0c1d26"/><path d="M-6 -20 L12 -14" stroke="#0c1d26" stroke-width="4" stroke-linecap="round"/><path d="M12 -14 L-34 46" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><path d="M-38 41 l-6 14 l9 2 z" fill="#75aadb" stroke="#fff" stroke-width="1"/><ellipse cx="-40" cy="58" rx="12" ry="3" fill="#ffffff" opacity=".55"/></g>
-</defs>
-<rect width="900" height="300" fill="url(#sky)"/>
-<circle cx="700" cy="150" r="46" fill="#fff4e6" opacity=".9"/>
-<path d="M0 175 Q60 140 120 160 Q170 128 240 152 Q300 120 360 150 Q420 132 470 156 Q540 118 610 150 Q680 130 740 158 Q810 126 900 150 L900 200 L0 200Z" fill="#5b7f6e" opacity=".55"/>
-<path d="M0 188 Q90 160 170 182 Q250 156 330 180 Q420 162 500 184 Q600 158 680 182 Q780 164 900 180 L900 205 L0 205Z" fill="#2f5547" opacity=".8"/>
-<rect y="200" width="900" height="100" fill="url(#wt)"/>
-<path d="M40 226 h120 M260 274 h150 M560 262 h120 M730 286 h110 M90 290 h80" stroke="#ffffff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
-<path d="M150 214 Q450 206 760 214 L748 222 Q450 228 162 222Z" fill="#f2f2ee"/>
-<path d="M150 214 Q450 206 760 214" stroke="#75aadb" stroke-width="3" fill="none"/>
-<path d="M162 226 Q450 232 748 226" stroke="#0c1d26" stroke-opacity=".25" stroke-width="6" fill="none"/>
-<use href="#rw" x="240" y="212"/><use href="#rw" x="296" y="211"/><use href="#rw" x="352" y="210"/><use href="#rw" x="408" y="210"/><use href="#rw" x="464" y="210"/><use href="#rw" x="520" y="210"/><use href="#rw" x="576" y="211"/><use href="#rw" x="632" y="212"/>
-<path d="M700 211 L704 196" stroke="#0c1d26" stroke-width="7" stroke-linecap="round"/><circle cx="705" cy="188" r="6" fill="#0c1d26"/>
-</svg>
 </section>
 
 <style>
@@ -445,6 +429,47 @@ main a{text-decoration:none}main a:hover{text-decoration:underline}
 main :is(.crew,td,.hw,.cc,.mn,.toplist,.rl) a{color:light-dark(#1b4f9c,#9cc4ef);font-weight:600}
 main :is(p,.fixbox) > a{text-decoration:underline}
 .mrow{grid-template-columns:22px minmax(0,1fr) 30px 30px 30px 40px}.mcl{flex-direction:column;align-items:flex-start;gap:0}.mcode{font:700 18px/1.1 "Barlow Condensed",sans-serif;color:light-dark(var(--deep),#fff)}.mnm{font-weight:400;font-size:12.5px;color:var(--mute);max-width:100%}
+
+/* ---- portada v2 ---- */
+.hero{background:var(--deep);overflow:hidden;border-bottom:6px solid var(--cel);box-shadow:inset 0 -12px 0 -6px #fff}
+.hero .lanes{position:absolute;inset:0;pointer-events:none}
+.hero .lanes span{position:absolute;left:0;right:0;height:0;border-top:1px dashed #ffffff14}
+.hero .lanes span::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:repeating-linear-gradient(90deg,transparent 0 46px,#f7871f55 46px 52px)}
+.hero .lanes i{position:absolute;left:max(1.2vw,6px);top:4px;font:700 13px "Barlow Condensed",sans-serif;font-style:normal;color:#ffffff30}
+.hero .txt{position:relative;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(24px,4vw,44px)}
+.hero h1{font-size:clamp(42px,6.2vw,76px);line-height:.92;letter-spacing:-1px;max-width:11ch;margin:0 0 16px;color:#fff}
+.hero #hsub{font-size:clamp(16px,1.6vw,19px);color:#c9dcf0;max-width:30em;margin:0 0 22px}
+.hero .srch.hs input{height:58px;font-size:17px;border-radius:12px;box-shadow:0 10px 30px #00000040}
+.hero .quick{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0 0}
+.hero .quick a{border:0;padding:0;min-height:32px;border-radius:0;font-weight:600;font-size:15px;color:#fff;text-decoration:underline;text-decoration-color:#75aadb88;text-underline-offset:5px;text-decoration-thickness:2px}
+.hero .quick a:hover{background:none;text-decoration-color:#fff}
+.board{background:#061733;border:1px solid #ffffff1c;border-radius:14px;padding:18px 18px 14px;color:#fff;box-shadow:0 20px 50px #00000055;text-decoration:none;display:block}
+.board .bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #ffffff1c;padding-bottom:10px;margin-bottom:4px}
+.board .bh b{font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.2px}.board .bh span{font-size:13px;color:#9fb3cf;white-space:nowrap}
+.board .br{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff12}
+.board .br:last-of-type{border-bottom:0}
+.board .bp{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 16px "Barlow Condensed",sans-serif;color:#061733}
+.board .p1 .bp{background:var(--gold)}.board .p2 .bp{background:var(--silver)}.board .p3 .bp{background:var(--bronze);color:#fff}
+.board .bn{min-width:0}.board .bn b{display:block;font:700 24px/1 "Barlow Condensed",sans-serif}.board .bn small{display:block;color:#9fb3cf;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board .bt{font:700 34px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;text-align:right}.board .bt small{display:block;font:600 11px Inter,sans-serif;color:#9fb3cf}
+.board .bf{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;font-weight:600;color:#75aadb}
+.board:hover .bf span:last-child{text-decoration:underline}
+.hero .stats{position:relative;display:flex;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 26px;gap:0}
+.hero .stats div{background:none;border-radius:0;padding:4px 26px 4px 0;margin-right:26px;border-right:1px solid #ffffff26}
+.hero .stats div:last-child{border:0;margin:0}
+.hero .stats b{font-size:clamp(28px,3.2vw,40px);color:#fff}.hero .stats span{font-size:13px;color:#9fb3cf}
+@media(max-width:760px){
+ .hero .txt{grid-template-columns:minmax(0,1fr);padding-top:26px;gap:22px}
+ .hero h1{font-size:44px;max-width:none}
+ .hero .stats{padding-bottom:20px;justify-content:space-between}.hero .stats div{padding-right:0;margin-right:0;border:0;flex:1}
+ .hero .stats b{font-size:26px}
+ .board .bn b{font-size:21px}.board .bt{font-size:30px}
+}
+.carr{scrollbar-width:none;scroll-snap-type:x mandatory}.carr::-webkit-scrollbar{display:none}.carr>*{scroll-snap-align:start}
+
+.cur{border-top:0;border-left:4px solid var(--cel);border-radius:4px 12px 12px 4px}.cur .k{text-transform:none;letter-spacing:0;font-size:13px}
+.cur b{font-size:40px;color:light-dark(var(--deep),#fff)}
+.toplist .md{font:700 18px "Barlow Condensed",sans-serif}
 </style>
 <footer class="band">
 <div class="wrap">
@@ -507,6 +532,8 @@ const build=()=>{
   for(const o of Object.values(rw))if(o.tim&&o.h.some(h=>!h.cox))o.tim=0;
   IDX={rw,evs,ys:[...ys].sort((a,b)=>b-a),list:Object.values(rw).sort((a,b)=>a.n.localeCompare(b.n))};
   if(!SEASON||!IDX.ys.includes(SEASON))SEASON=IDX.ys[0]||new Date().getFullYear();
+  try{const D=carData();if(D.T.length){const y=D.ys[0];const t={};for(const v of D.T.filter(v=>v.y==y))t[v.x.cl]=(t[v.x.cl]||0)+1;const tl=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,3);const r=D.camps.find(r=>r.y==y);
+    document.getElementById('hboard').innerHTML='<a class="board" href="#campeones"><div class="bh"><b>Campeonato Argentino '+y+'</b><span>'+(r?fdr(r):'')+'</span></div>'+tl.map(([c,n],i)=>'<div class="br p'+(i+1)+'"><span class="bp">'+(i+1)+'</span><span class="bn"><b>'+esc(CL(c).s)+'</b><small>'+esc(CL(c).n)+'</small></span><span class="bt">'+n+'<small>'+(n==1?'título':'títulos')+'</small></span></div>').join('')+'<div class="bf"><span>Clubes con más títulos</span><span>Ver campeones →</span></div></a>'}}catch(e){}
   document.getElementById('stats').innerHTML=[[REGS.filter(r=>r.ev.length).length,'regatas'],[evs.length,'pruebas'],[IDX.list.length,'remeros'],[allClubs().filter(c=>!(STCL[c.id]&&STCL[c.id].pais)).length,'clubes']].map(([n,l])=>'<div><b>'+n+'</b><span>'+l+'</span></div>').join('');
 };
 
@@ -599,17 +626,16 @@ V.inicio=()=>{if(!IDX.evs.length)return emptyState();const y=SEASON;
   const ints=REGS.filter(r=>circ(r)=='internacional'&&r.y==y);const am=[0,0,0];for(const r of ints)for(const e of r.ev)for(const x of e.cr)if(x.cl=='arg'&&x.med)am[x.med-1]++;
   return '<div class="wrap">'+
   sect('Últimas regatas','<a href="#resultados" data-f="rz:k:">Ver todas →</a>','<div class="carr">'+cards+'</div>')+
-  '<div class="two">'+
-   (()=>{const D=carData();if(!D.T.length)return '';const y=D.ys[0];const l=D.T.filter(v=>v.y==y);const t={};for(const v of l)t[v.x.cl]=(t[v.x.cl]||0)+1;const tl=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,3);return sect('Campeones argentinos '+y,'<a href="#campeones">Ver todos →</a>','<a class="card champ" href="#campeones">'+tl.map(([c,n],i)=>'<div class="crow"><span class="pos p'+(i+1)+'">'+(i+1)+'</span><b>'+esc(CL(c).n)+'</b><span class="ct">'+n+' '+(n==1?'título':'títulos')+'</span></div>').join('')+'<p class="mute small" style="margin-top:10px">Títulos en el Campeonato Argentino '+y+'. Mirá quién ganó cada prueba, año por año.</p></a>')})()+
-   (ints.length?sect('Seleccionado','<a href="#seleccion">Ver todo →</a>','<a class="card sel" href="#seleccion"><p class="big">'+medTxt(am)+'</p><p>Medallas de Argentina en '+pl(ints.length,'competencia internacional','competencias internacionales')+' de '+y+': '+ints.map(r=>esc(r.n)).join(', ')+'.</p></a>'):'')+
-  '</div>'+
   sect('La temporada '+y,'',tabs('hm','k',HM.k,[...CIRC.filter(c=>c.k!='internacional').map(c=>[c.k,c.n]),['','Todos los circuitos']]))+
   '<div class="two">'+
    sect('Medallero de clubes','<a href="#rankings" data-f="rk:t:clubes">Ranking completo →</a>',(()=>{const l=medOf(clubPts(y,null,HM.k||null).filter(c=>HM.k=='internacional'||!isPais(c.id)));return l.length?medTable(l.slice(0,8),HM.k=='internacional'):'<p class="mute">Sin medallas.</p>'})())+
    sect('Los que más ganaron','<a href="#rankings" data-f="rk:t:remeros">Ranking completo →</a>',tabs('hm','g',HM.g,[['','Todos'],['M','Varones'],['F','Mujeres']])+'<ol class="toplist">'+st.map((s,i)=>'<li><a href="#remero-'+esc(s.o.id)+'"><span class="pos">'+(i+1)+'</span><span class="av">'+esc(ini(s.o.n))+'</span><span><b>'+esc(s.o.n)+'</b><br><span class="mute">'+esc(CL(s.o.cl).n)+'</span></span><span class="md">'+medTxt(s.m)+'</span></a></li>').join('')+'</ol>')+
   '</div>'+
   (cu.length?sect('¿Sabías que…?','<a href="#rankings" data-f="rk:t:curiosidades">Más curiosidades →</a>','<div class="grid curs">'+cu.slice(0,4).map(curCard).join('')+'</div>'):'')+
+  '<div class="two">'+
+   (ints.length?sect('Seleccionado','<a href="#seleccion">Ver todo →</a>','<a class="card sel" href="#seleccion"><p class="big">'+medTxt(am)+'</p><p>Medallas de Argentina en '+pl(ints.length,'competencia internacional','competencias internacionales')+' de '+y+'.</p></a>'):'')+
    sect('Cara a cara','','<div class="card"><p>Elegí dos remeros y mirá quién le ganó a quién cada vez que se cruzaron, sus medallas y sus números.</p><p><a class="btn" href="#vs-">Comparar remeros</a> <a class="btn sec" href="#vsc-">Comparar clubes</a></p></div>')+
+  '</div>'+
   '</div>'};
 
 /* resultados */
