@@ -448,7 +448,7 @@ main :is(p,.fixbox) > a{text-decoration:underline}
 </style>
 <footer class="band">
 <div class="wrap">
-<div><b style="font:700 24px 'Barlow Condensed',sans-serif;color:#fff">Ampollados</b><br>Resultados de remo de Argentina. Versión beta.</div>
+<div><b style="font:700 24px 'Barlow Condensed',sans-serif;color:#fff">Ampollados</b><br>Resultados de remo de Argentina.</div>
 <div>Resultados oficiales: Asociación Argentina de Remeros Aficionados (AARA) y clubes organizadores.<br>¿Tenés resultados, archivos o ves un error? <a href="#colabora" style="color:#fff;text-decoration:underline">Colaborá</a> · <a href="mailto:contacto@ampollados.com.ar" style="color:#fff">contacto@ampollados.com.ar</a></div>
 </div>
 </footer>
@@ -541,6 +541,7 @@ const medTxt=m=>md(1)+m[0]+' &nbsp;'+md(2)+m[1]+' &nbsp;'+md(3)+m[2];
 const tabs=(ns,key,cur,opts)=>'<div class="tabs" role="tablist">'+opts.map(([v,n,c])=>'<a href="'+esc(HH())+'" role="tab" aria-selected="'+(String(cur)==String(v))+'" class="'+(String(cur)==String(v)?'on':'')+(CI[v]?' cdot c-'+v:'')+'" data-f="'+ns+':'+key+':'+esc(v)+'">'+esc(n)+(c!=null?' <small>'+c+'</small>':'')+'</a>').join('')+'</div>';
 const sect=(t,more,body,id)=>'<section class="sect"'+(id?' id="'+id+'"':'')+'><div class="hd"><h2>'+t+'</h2>'+(more||'')+'</div>'+body+'</section>';
 const winOf=e=>e.cr.find(x=>x.p==1)||null;
+const medOf=l=>l.filter(c=>c.m[0]+c.m[1]+c.m[2]).map(c=>[c.id,c.m]).sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]||b[1][2]-a[1][2]);
 const medTable=(l,pais)=>{const row=([id,m],i)=>'<a class="mrow" href="#club-'+esc(id)+'"><span class="mp">'+(i+1)+'</span><span class="mcl">'+(pais?esc(CL(id).n):'<span class="mcode">'+esc(CL(id).s)+'</span>'+(CL(id).n!=CL(id).s?'<span class="mnm">'+esc(CL(id).n)+'</span>':'')+'')+'</span><b class="g">'+m[0]+'</b><b class="s">'+m[1]+'</b><b class="bz">'+m[2]+'</b><b class="tt">'+(m[0]+m[1]+m[2])+'</b></a>';
   return '<div class="card medt"><div class="mrow mhd"><span class="mp">#</span><span class="mcl">'+(pais?'País':'Club')+'</span><span class="g">'+md(1)+'</span><span class="s">'+md(2)+'</span><span class="bz">'+md(3)+'</span><span class="tt">Total</span></div>'+l.slice(0,8).map(row).join('')+(l.length>8?'<details class="more"><summary>Ver los '+l.length+'</summary>'+l.slice(8).map((x,i)=>row(x,i+8)).join('')+'</details>':'')+'</div>'};
 const clubBars=(rk,max,href=true)=>rk.map((c,i)=>'<a class="bar" href="#club-'+esc(c.id)+'"><span>'+(i+1)+'. '+esc(isPais(c.id)?c.n:c.s)+'</span><div style="width:'+Math.max(2,c.pt/max*100)+'%"></div><b>'+c.pt+'</b></a>').join('');
@@ -604,7 +605,7 @@ V.inicio=()=>{if(!IDX.evs.length)return emptyState();const y=SEASON;
   '</div>'+
   sect('La temporada '+y,'',tabs('hm','k',HM.k,[...CIRC.filter(c=>c.k!='internacional').map(c=>[c.k,c.n]),['','Todos los circuitos']]))+
   '<div class="two">'+
-   sect('Medallero de clubes','<a href="#rankings" data-f="rk:t:clubes">Ranking completo →</a>','<div class="card">'+(rk.length?clubBars(rk,mx):'<p class="mute">Sin puntos.</p>')+'</div><p class="mute small">Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º. No es el ranking oficial de la AARA.</p>')+
+   sect('Medallero de clubes','<a href="#rankings" data-f="rk:t:clubes">Ranking completo →</a>',(()=>{const l=medOf(clubPts(y,null,HM.k||null).filter(c=>HM.k=='internacional'||!isPais(c.id)));return l.length?medTable(l.slice(0,8),HM.k=='internacional'):'<p class="mute">Sin medallas.</p>'})())+
    sect('Los que más ganaron','<a href="#rankings" data-f="rk:t:remeros">Ranking completo →</a>',tabs('hm','g',HM.g,[['','Todos'],['M','Varones'],['F','Mujeres']])+'<ol class="toplist">'+st.map((s,i)=>'<li><a href="#remero-'+esc(s.o.id)+'"><span class="pos">'+(i+1)+'</span><span class="av">'+esc(ini(s.o.n))+'</span><span><b>'+esc(s.o.n)+'</b><br><span class="mute">'+esc(CL(s.o.cl).n)+'</span></span><span class="md">'+medTxt(s.m)+'</span></a></li>').join('')+'</ol>')+
   '</div>'+
   (cu.length?sect('¿Sabías que…?','<a href="#rankings" data-f="rk:t:curiosidades">Más curiosidades →</a>','<div class="grid curs">'+cu.slice(0,4).map(curCard).join('')+'</div>'):'')+
@@ -621,7 +622,7 @@ V.resultados=()=>{if(!REGS.length)return emptyState();const k=RZ.k;const ys=REGS
   return '<div class="wrap"><h1>Resultados '+SEASON+'</h1>'+seasons('resultados')+tabs('rz','k',k,[['','Todas',ys.length],...CIRC.map(x=>[x.k,x.n,ys.filter(r=>inCirc(r,x.k)).length])])+
   (c?'<p class="chead c-'+k+'">'+esc(c.d)+'.</p>':'<p class="mute">Todas las regatas cargadas, de la más reciente a la más vieja. Tocá una para ver sus pruebas.</p>')+
   '<div class="two"><div class="list">'+(html||'<div class="empty"><p>'+esc(c&&c.vacio||'No hay regatas en '+SEASON+'.')+'</p></div>')+'</div><aside>'+
-  '<div class="card sticky"><h3>'+(k=='internacional'?'Puntos por país':'Ranking de clubes'+(k?'':' · oficial'))+'</h3><p class="mute small">'+esc(c?c.pts:CI.oficial.pts)+'</p>'+clubBars(rk,mx)+'<p style="margin:12px 0 0"><a href="#rankings" data-f="rk:t:clubes">Medallero completo →</a></p></div>'+
+  '<div class="sticky"><h3>'+(k=='internacional'?'Medallero por país':'Medallero de clubes'+(k?'':' · oficial'))+'</h3>'+medTable(medOf(clubPts(SEASON,null,k||'oficial').filter(x=>k=='internacional'||!isPais(x.id))).slice(0,10),k=='internacional')+'<p style="margin:12px 0 0"><a href="#rankings" data-f="rk:t:clubes">Medallero completo →</a></p></div>'+
   (k=='internacional'?'<p><a class="btn" href="#seleccion">Ver al seleccionado argentino</a></p>':'')+'</aside></div></div>'};
 
 /* regata */
