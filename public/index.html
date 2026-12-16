@@ -525,11 +525,11 @@ const build=()=>{
       if(!hasP){const s=e.cr.slice().filter(x=>x.t!=null).sort((a,b)=>a.t-b.t);s.forEach((x,j)=>x.p=j+1)}
       e.cr.sort((a,b)=>(a.p??99)-(b.p??99)||(a.t??1e9)-(b.t??1e9));
       e.hasT=e.cr.some(x=>x.t!=null);
-      e.cr.forEach(x=>{if(!x.np)canon(x);x.pt=sc&&x.p&&x.p<=6?PTS[x.p-1]:0;x.med=sc&&x.p&&x.p<=3?x.p:0;x.ids=x.np?[]:(x.rw||[]).map((n,k)=>slug(n)+'-'+((x.rc&&x.rc[k])||x.cl))});
+      e.cr.forEach(x=>{if(!x.np)canon(x);x.pt=sc&&x.p&&x.p<=6?PTS[x.p-1]:0;x.med=sc&&x.p&&x.p<=3?x.p:0;x.ids=x.np?[]:(x.rw||[]).map((n,k)=>{const c=(x.rc&&x.rc[k])||x.cl;return FOR(c)?'~'+n:slug(n)+'-'+c})});
       evs.push({r,e});
       for(const x of e.cr){
-        x.ids.forEach((id,k)=>{const o=rw[id]||(rw[id]={id,n:x.rw[k],cl:(x.rc&&x.rc[k])||x.cl,g:e.g,c:e.c,ld:'',h:[],mate:{}});if(r.d>=o.ld){o.c=e.c;o.ld=r.d;if(e.g!='X')o.g=e.g}o.h.push({r,e,x,k});for(const o2 of x.ids)if(o2!=id)o.mate[o2]=(o.mate[o2]||0)+1});
-        if(x.cox&&!x.np){const id=slug(x.cox)+'-'+(x.rcx||x.cl);const o=rw[id]||(rw[id]={id,n:x.cox,cl:x.rcx||x.cl,g:'',c:'',ld:'',h:[],mate:{},tim:1});o.h.push({r,e,x,cox:1})}
+        x.ids.forEach((id,k)=>{if(id[0]=='~')return;const o=rw[id]||(rw[id]={id,n:x.rw[k],cl:(x.rc&&x.rc[k])||x.cl,g:e.g,c:e.c,ld:'',h:[],mate:{}});if(r.d>=o.ld){o.c=e.c;o.ld=r.d;if(e.g!='X')o.g=e.g}o.h.push({r,e,x,k});for(const o2 of x.ids)if(o2!=id&&o2[0]!='~')o.mate[o2]=(o.mate[o2]||0)+1});
+        if(x.cox&&!x.np&&!FOR(x.rcx||x.cl)){const id=slug(x.cox)+'-'+(x.rcx||x.cl);const o=rw[id]||(rw[id]={id,n:x.cox,cl:x.rcx||x.cl,g:'',c:'',ld:'',h:[],mate:{},tim:1});o.h.push({r,e,x,cox:1})}
       }});
   }
   for(const o of Object.values(rw))if(o.tim&&o.h.some(h=>!h.cox))o.tim=0;
@@ -543,8 +543,10 @@ const build=()=>{
 const clubPts=(y,g,k,rid)=>{const o={};for(const {r,e} of IDX.evs){if(y&&r.y!=y)continue;if(g&&e.g!=g)continue;if(k&&circ(r)!=k)continue;if(rid&&r.id!=rid)continue;for(const x of e.cr){const c=o[x.cl]||(o[x.cl]={...CL(x.cl),pt:0,m:[0,0,0],nb:0});c.pt+=x.pt;c.nb++;if(x.med)c.m[x.med-1]++}}return Object.values(o).sort((a,b)=>b.pt-a.pt||b.m[0]-a.m[0]||b.m[1]-a.m[1])};
 const medals=(o,y,k)=>{const m=[0,0,0];for(const h of o.h)if(!h.cox&&h.x.med&&(!y||h.r.y==y)&&(!k||circ(h.r)==k))m[h.x.med-1]++;return m};
 const evName=e=>(BOATS[e.b]?BOATS[e.b].n:e.b)+(BOATS[e.b]&&BOATS[e.b].nc?' ':' ('+e.b+') ')+catName(e.c)+' '+(G[e.g]||'')+(e.x?' · '+e.x:'');
-const crewL=x=>x.np?esc((x.rw||[]).join(', ')):x.ids.map(rl).join(', ');const coxL=x=>x.np?esc(x.cox||''):rl(slug(x.cox)+'-'+(x.rcx||x.cl));
-const rl=id=>{const o=IDX.rw[id];return o?'<a href="#remero-'+id+'">'+esc(o.n)+'</a>':''};
+const crewL=x=>x.np?esc((x.rw||[]).join(', ')):x.ids.map(rl).join(', ');const coxL=x=>x.np?esc(x.cox||''):(rl(slug(x.cox)+'-'+(x.rcx||x.cl))||esc(x.cox||''));
+const FOR=c=>{const v=STCL[c];return !!(v&&(v.ext||(v.pais&&c!='arg')))};
+const RN=i=>i[0]=='~'?i.slice(1):IDX.rw[i].n;
+const rl=id=>{if(id[0]=='~')return esc(id.slice(1));const o=IDX.rw[id];return o?'<a href="#remero-'+id+'">'+esc(o.n)+'</a>':''};
 const cll=(id,eq)=>STCL[id]&&STCL[id].pais?'<span>'+esc(CL(id).n)+'</span>':'<a href="#club-'+esc(id)+'">'+esc(CL(id).s)+(eq?' '+esc(eq):'')+'</a>';
 const md=p=>p&&p<4?'<span class="m m'+p+'" aria-hidden="true"></span>':'';
 const A3='<small class="a3" title="Era el único bote anotado: ganó por Artículo 3 y la prueba no se corrió">Art. 3</small>';
@@ -586,7 +588,7 @@ const curios=y=>{const out=[];const evs=IDX.evs.filter(v=>v.r.y==y);
     if(a&&a.p==1&&a.t!=null&&evDist(r,e)==2000&&(!fast||a.t<fast.a.t))fast={r,e,a};
     if(!a||!b||a.p!=1||b.p!=2||a.t==null||b.t==null)continue;const d=b.t-a.t;if(d<=0||!evDist(r,e)||evDist(r,e)>2500)continue;
     if(!aj||d<aj.d)aj={r,e,a,b,d};const rel=d/a.t;if(e.cr.length>=3&&(!pal||rel>pal.rel))pal={r,e,a,b,d,rel}}
-  const nm=x=>x.ids.length?x.ids.map(i=>IDX.rw[i].n.split(' ').slice(-1)[0]).join(' / '):CL(x.cl).n;
+  const nm=x=>x.ids.length?x.ids.map(i=>RN(i).split(' ').slice(-1)[0]).join(' / '):CL(x.cl).n;
   if(aj)out.push({k:'Llegada más ajustada',big:aj.d.toFixed(2).replace('.',',')+' s',txt:nm(aj.a)+' ('+CL(aj.a.cl).s+') le ganó a '+nm(aj.b)+' ('+CL(aj.b.cl).s+') en '+evName(aj.e)+', '+aj.r.n+'.',href:'#regata-'+aj.r.id});
   if(fast)out.push({k:'El bote más rápido en 2000 m',big:fmt(fast.a.t),txt:'El '+evName(fast.e).toLowerCase()+' de '+CL(fast.a.cl).n+' en '+fast.r.n+'.',href:'#regata-'+fast.r.id});
   if(pal)out.push({k:'La victoria más amplia',big:(pal.d>=60?fmt(pal.d).replace(/\.\d+$/,''):pal.d.toFixed(1).replace('.',',')+' s'),txt:nm(pal.a)+' ('+CL(pal.a.cl).s+') sacó esa ventaja en '+evName(pal.e)+', '+pal.r.n+'.',href:'#regata-'+pal.r.id});
@@ -596,7 +598,7 @@ const curios=y=>{const out=[];const evs=IDX.evs.filter(v=>v.r.y==y);
   const mo=top(s=>s.m[0]*1000+s.m[1]*10+s.m[2]);if(mo&&mo.m[0])out.push({k:'Más primeros puestos',big:pl(mo.m[0],'oro','oros'),txt:mo.o.n+' ('+CL(mo.o.cl).s+') es quien más ganó en '+y+'.',href:'#remero-'+mo.o.id});
   const vb=top(s=>s.boats.size*100+s.med);if(vb&&vb.boats.size>2)out.push({k:'El más versátil',big:pl(vb.boats.size,'tipo de bote','tipos de bote'),txt:vb.o.n+' remó en '+[...vb.boats].map(b=>BOATS[b]?BOATS[b].n.toLowerCase():b).join(', ')+'.',href:'#remero-'+vb.o.id});
   const tc=top(s=>s.cox,s=>s.cox>0);if(tc&&tc.cox>2)out.push({k:'El timonel con más pruebas',big:pl(tc.cox,'prueba','pruebas'),txt:tc.o.n+' ('+CL(tc.o.cl).s+') llevó el timón en '+pl(tc.reg.size,'regata','regatas')+'.',href:'#remero-'+tc.o.id});
-  const pairs={};for(const {r,e} of evs)for(const x of e.cr){const ids=x.ids.slice().sort();for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const k=ids[i]+'|'+ids[j];pairs[k]=(pairs[k]||0)+1}}
+  const pairs={};for(const {r,e} of evs)for(const x of e.cr){const ids=x.ids.filter(i=>i[0]!='~').sort();for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const k=ids[i]+'|'+ids[j];pairs[k]=(pairs[k]||0)+1}}
   const pp=Object.entries(pairs).sort((a,b)=>b[1]-a[1])[0];if(pp&&pp[1]>2){const [a,b]=pp[0].split('|');out.push({k:'La dupla inseparable',big:pl(pp[1],'bote compartido','botes compartidos'),txt:IDX.rw[a].n+' y '+IDX.rw[b].n+' son los que más veces remaron juntos.',href:'#remero-'+a})}
   const cr={};for(const s of st){if(isPais(s.o.cl))continue;(cr[s.o.cl]||(cr[s.o.cl]=new Set())).add(s.o.id)}const cm=Object.entries(cr).sort((a,b)=>b[1].size-a[1].size)[0];
   if(cm)out.push({k:'El club con más remeros en el agua',big:pl(cm[1].size,'remero','remeros'),txt:CL(cm[0]).n+' llevó a la mayor cantidad de remeros distintos a las regatas de '+y+'.',href:'#club-'+cm[0]});
@@ -658,7 +660,7 @@ V.resultados=()=>{if(!REGS.length)return emptyState();const k=RZ.k;const ys=REGS
 /* regata */
 const crewTable=(e,hl)=>{const w=e.cr.find(x=>x.p==Math.min(...e.cr.filter(c=>c.p).map(c=>c.p)));
   return '<table class="stack"><thead><tr><th>Puesto</th><th>'+(e.cr.some(x=>isPais(x.cl))?'País':'Club')+'</th><th>Tripulación</th>'+(e.hasT?'<th class="n">Tiempo</th><th class="n">Dif.</th>':'')+'</tr></thead><tbody>'+e.cr.map(x=>'<tr'+(hl&&hl(x)?' class="hl"':'')+'><td>'+pos(x)+(x.l?' <span class="mute">· cancha '+esc(x.l)+'</span>':'')+'</td><td>'+cll(x.cl,x.eq)+'</td><td class="crew">'+(crewL(x)||'<span class="mute">'+esc(CL(x.cl).n)+'</span>')+(x.cox?' <span class="cox">· timonel '+coxL(x)+'</span>':'')+'</td>'+(e.hasT?'<td class="n">'+fmt(x.t)+'</td><td class="n">'+(x===w||x.t==null||!w||w.t==null?'':(x.t-w.t>=0?'+':'-')+(Math.abs(x.t-w.t)>=60?fmt(Math.abs(x.t-w.t)).replace(/\.\d+$/,''):Math.abs(x.t-w.t).toFixed(1)))+'</td>':'')+'</tr>').join('')+'</tbody></table>'};
-const winLine=x=>x?'<span class="win">'+md(1)+'<b>'+esc(isPais(x.cl)?CL(x.cl).n:CL(x.cl).s)+'</b> '+esc(x.ids.length?x.ids.map(i=>IDX.rw[i].n).join(', '):(x.np?(x.rw||[]).join(', '):''))+(x.t!=null?' <span class="mute">· '+fmt(x.t)+'</span>':'')+(x.a3?' '+A3:'')+'</span>':'';
+const winLine=x=>x?'<span class="win">'+md(1)+'<b>'+esc(isPais(x.cl)?CL(x.cl).n:CL(x.cl).s)+'</b> '+esc(x.ids.length?x.ids.map(RN).join(', '):(x.np?(x.rw||[]).join(', '):''))+(x.t!=null?' <span class="mute">· '+fmt(x.t)+'</span>':'')+(x.a3?' '+A3:'')+'</span>':'';
 const rfMatch=(x)=>{const q=norm(RF.q);if(!q)return false;return norm((x.rw||[]).join(' ')+' '+(x.cox||'')+' '+CL(x.cl).n+' '+CL(x.cl).s).includes(q)};
 const regList=r=>{const ev=r.ev.filter(e=>(!RF.c||e.c==RF.c)&&(!RF.g||e.g==RF.g)&&(!RF.cl||e.cr.some(x=>x.cl==RF.cl))&&(!RF.q||e.cr.some(rfMatch)));
   const hl=RF.q?rfMatch:(RF.cl?x=>x.cl==RF.cl:null);const open=!!(RF.q||RF.cl);
@@ -694,7 +696,7 @@ const progress=o=>{const g={};for(const h of o.h){if(h.cox||h.x.t==null)continue
     const X=i=>P+(v.length==1?0:i*(W-2*P)/(v.length-1)),Y=t=>mxx==mn?H/2:26+(t-mn)/(mxx-mn)*(H-56);
     const best=v.find(h=>h.x.t==mn);
     return '<div class="card chart"><b>'+esc(BOATS[b]?BOATS[b].n:b)+' · '+dist(d)+'</b><span class="mute small"> · mejor marca '+fmt(mn)+'</span><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Tiempos en '+esc(BOATS[b]?BOATS[b].n:b)+' '+d+' m: '+v.map(h=>fmt(h.x.t)).join(', ')+'"><path d="M'+P+' '+(H-20)+'H'+(W-P)+'" stroke="currentColor" stroke-opacity=".15"/><polyline points="'+v.map((h,i)=>X(i)+','+Y(h.x.t)).join(' ')+'" fill="none" stroke="var(--water)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'+v.map((h,i)=>'<circle cx="'+X(i)+'" cy="'+Y(h.x.t)+'" r="'+(h===best?6:4.5)+'" fill="'+(h===best?'var(--acc)':'var(--water)')+'"><title>'+esc(h.r.n+': '+fmt(h.x.t))+'</title></circle><text x="'+X(i)+'" y="'+(Y(h.x.t)-10)+'" text-anchor="middle" font-size="11" fill="currentColor">'+fmt(h.x.t)+'</text><text x="'+X(i)+'" y="'+(H-4)+'" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">'+esc(fd(hDate(h)).replace(/ \d{4}$/,''))+'</text>').join('')+'</svg><span class="mute small">Más arriba es más rápido.</span></div>'}).join('')};
-const rivals=o=>{const m={};for(const h of o.h){if(h.cox)continue;for(const x of h.e.cr){if(x===h.x)continue;for(const id of x.ids){if(id==o.id)continue;const v=m[id]||(m[id]={id,n:0,w:0,l:0});v.n++;if(h.x.p&&x.p){if(h.x.p<x.p)v.w++;else if(h.x.p>x.p)v.l++}}}}
+const rivals=o=>{const m={};for(const h of o.h){if(h.cox)continue;for(const x of h.e.cr){if(x===h.x)continue;for(const id of x.ids){if(id==o.id||id[0]=='~')continue;const v=m[id]||(m[id]={id,n:0,w:0,l:0});v.n++;if(h.x.p&&x.p){if(h.x.p<x.p)v.w++;else if(h.x.p>x.p)v.l++}}}}
   return Object.values(m).filter(v=>v.n>1).sort((a,b)=>b.n-a.n||(b.w+b.l)-(a.w+a.l))};
 V.remero=id=>{const o=IDX.rw[id];if(!o)return V.buscar();const s=rstat(o);
   const cs=CIRC.filter(c=>o.h.some(h=>circ(h.r)==c.k));if(RH.k&&!cs.some(c=>c.k==RH.k))RH.k='';

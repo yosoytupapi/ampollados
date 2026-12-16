@@ -50,6 +50,8 @@ for r in regs:
         REGD[r['id']].append((evn(e),e.get('fase') or '',sorted(pod,key=lambda z:z[0])))
     fecha=r['d'];place=(', '+r['p']) if r.get('p') else ''
     meta['regatas/'+r['id']]={'o':{'k':'g','n':r['n'],'f':r['d'],'p':r.get('p') or '','e':len(r['ev']),'c':r.get('k') or ''},'t':r['n']+' '+r['d'][:4],'d':'Resultados de '+r['n']+' ('+fecha+place+'): '+str(len(r['ev']))+' pruebas, tiempos y tripulaciones.'}
+FORC={k for k,v in CL.items() if v.get('ext') or (v.get('pais') and k!='arg')}
+for _i in [i for i,o in rw.items() if o['cl'] in FORC]:rw.pop(_i)
 def mtxt(m):
     t=[]
     if m[0]:t.append(f"{m[0]} {'oro' if m[0]==1 else 'oros'}")
@@ -81,7 +83,7 @@ def W(key,head,body):
 BASE='https://ampollados.com.ar'
 RB={r['id']:r for r in regs}
 for r in regs:
-    rows=''.join('<li><b>'+E_(n)+('' if not f else ' · '+E_(f))+'</b>: '+'; '.join(f"{p}º {E_(cln(c))} ({', '.join('<a href=\"/remeros/'+E_(i)+'\">'+E_(nn)+'</a>' for nn,i in ppl)}){(' '+ft(t)) if t else ''}" for p,c,ppl,t in pod)+'</li>' for n,f,pod in REGD[r['id']] if pod)
+    rows=''.join('<li><b>'+E_(n)+('' if not f else ' · '+E_(f))+'</b>: '+'; '.join(f"{p}º {E_(cln(c))} ({', '.join(('<a href=\"/remeros/'+E_(i)+'\">'+E_(nn)+'</a>') if i in rw else E_(nn) for nn,i in ppl)}){(' '+ft(t)) if t else ''}" for p,c,ppl,t in pod)+'</li>' for n,f,pod in REGD[r['id']] if pod)
     head=ld({'@context':'https://schema.org','@type':'SportsEvent','name':r['n'],'startDate':r['d'],'endDate':r.get('d2') or r['d'],'sport':'Remo','location':{'@type':'Place','name':r.get('p') or 'Argentina','address':{'@type':'PostalAddress','addressCountry':'AR','addressLocality':r.get('p') or ''}},'url':BASE+'/regatas/'+r['id'],'eventStatus':'https://schema.org/EventScheduled','organizer':{'@type':'Organization','name':'Remo argentino'}})
     W('regatas/'+r['id'],head,'<h1>'+E_(r['n'])+'</h1><p>'+E_(r['d'])+(' · '+E_(r['p']) if r.get('p') else '')+' · '+str(len(r['ev']))+' pruebas. Resultados completos, tiempos y tripulaciones.</p><h2>Podios</h2><ul>'+rows+'</ul>')
 for i,o in rw.items():
