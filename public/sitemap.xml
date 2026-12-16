@@ -64,6 +64,7 @@
   <url><loc>https://ampollados.com.ar/clubes/crm</loc></url>
   <url><loc>https://ampollados.com.ar/clubes/crmer</loc></url>
   <url><loc>https://ampollados.com.ar/clubes/crmiramar</loc></url>
+  <url><loc>https://ampollados.com.ar/clubes/crmur</loc></url>
   <url><loc>https://ampollados.com.ar/clubes/crmuru</loc></url>
   <url><loc>https://ampollados.com.ar/clubes/crpay</loc></url>
   <url><loc>https://ampollados.com.ar/clubes/crpiura</loc></url>
@@ -648,10 +649,12 @@
   <url><loc>https://ampollados.com.ar/remeros/aldo-augusto-bordon-cdps</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/aldo-garavelli-cra</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/aldo-guido-dsc-giacometti-crlm</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/aldo-gustavo-perini-tbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/aldo-marcelo-carrizo-rca</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/aldo-pellegrino-crlm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/alec-hoffmann-crt</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/alec-peter-neumann-martinez-cdps</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/alejandr-guth-cristian-rca</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/alejandra-albornoz-nrc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/alejandra-barrionuevo-crlm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/alejandra-beatriz-corbetto-crab</loc></url>
@@ -1194,8 +1197,6 @@
   <url><loc>https://ampollados.com.ar/remeros/burguez-nimia-acr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/butista-juan-faccio-crsn</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/c-art-y-crha</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/c-crlm</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/c-etr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/c-gonzalez-crs</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/c-no-calif-categ-crlp</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/c-sin-clasific-tbc</loc></url>
@@ -1295,6 +1296,7 @@
   <url><loc>https://ampollados.com.ar/remeros/carlos-david-clauser-rca</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/carlos-desiano-vilardebo-cra</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/carlos-dziencielsky-cnh</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/carlos-eduardo-vescowo-acr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/carlos-emilio-dulce-cbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/carlos-enrique-may-tbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/carlos-ezequiel-otero-tbc</loc></url>
@@ -1342,6 +1344,7 @@
   <url><loc>https://ampollados.com.ar/remeros/carmen-bardi-barc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/carmen-gomez-lcr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/carmen-liliana-bardi-tbc</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/carmen-luisa-gonzalez-tbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/carmen-zarate-bosco-prc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/carmona-csf</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/carmonafredes-cre</loc></url>
@@ -1387,6 +1390,7 @@
   <url><loc>https://ampollados.com.ar/remeros/catalina-cabral-pintos-crt</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/catalina-colombo-crsf</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/catalina-cornejo-csf</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/catalina-danada-cra</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/catalina-deandrea-barc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/catalina-delucci-cnmp</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/catalina-dettler-pereyra-prc</loc></url>
@@ -1414,6 +1418,7 @@
   <url><loc>https://ampollados.com.ar/remeros/cecilia-cohen-crlm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cecilia-de-leo-csf</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cecilia-diaz-cci</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/cecilia-diaz-sd</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cecilia-doufur-cra</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cecilia-dufour-crab</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cecilia-elena-almada-tbc</loc></url>
@@ -1437,6 +1442,7 @@
   <url><loc>https://ampollados.com.ar/remeros/centurion-crcon</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cesar-albarracin-rca</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cesar-bigi-crha</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/cesar-bradi-crab</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cesar-gabriel-caceres-dettler-prc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cesar-lopez-barc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cesar-olsina-cral</loc></url>
@@ -1545,7 +1551,7 @@
   <url><loc>https://ampollados.com.ar/remeros/coyaconesa-crlp</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cristian-alberto-rosso-caaa</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cristian-alberto-sanchez-nrc</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/cristian-alejandro-guth-rca</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/cristian-alejandro-guth-crlm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cristian-cornagria-julian-mnrc-castro-nrc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cristian-david-dotta-cralb</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cristian-federico-chaina-crr</loc></url>
@@ -1597,6 +1603,7 @@
   <url><loc>https://ampollados.com.ar/remeros/damian-franco-dell-olio-sierra-crcon</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/damian-grosso-acr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/damian-hernan-ordas-rca</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/damian-tabaran-carc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/damian-veld-crha</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/dana-belen-damari-carc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/dangelo-cnz</loc></url>
@@ -1664,6 +1671,7 @@
   <url><loc>https://ampollados.com.ar/remeros/dario-nunes-csf</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/dario-paoloni-cnma</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/dario-perez-cra</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/datos-crlm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/datos-lrc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/datos-tbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/david-coria-cnet</loc></url>
@@ -1707,6 +1715,7 @@
   <url><loc>https://ampollados.com.ar/remeros/denise-veron-cnz</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/desantis-crsn</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/dialaima-rodiguez-crha</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/diamela-luz-luciani-asrc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/diana-connie-alisio-crr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/diana-ester-romano-cnh</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/diana-hilda-troncoso-prc</loc></url>
@@ -1718,6 +1727,7 @@
   <url><loc>https://ampollados.com.ar/remeros/diego-alfredo-pasinato-prc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/diego-arduino-prc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/diego-ariel-elias-crlm</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/diego-ariel-enas-crlm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/diego-benitez-navas-cnma</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/diego-bernardo-pascua-tbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/diego-diaz-crab</loc></url>
@@ -1765,6 +1775,7 @@
   <url><loc>https://ampollados.com.ar/remeros/donatto-sicolo-tbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/dono-acr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/dora-del-pino-cra</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/dorotrya-reka-ruzsits-prc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/duarte-valentin-rca</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/duartes-morena-csf</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/duartesacosta-crlm</loc></url>
@@ -2266,6 +2277,7 @@
   <url><loc>https://ampollados.com.ar/remeros/fernando-marino-crha</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/fernando-maumus-pnbe</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/fernando-miguel-burrafato-crab</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/fernando-molina-pnbe</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/fernando-osinaga-cmr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/fernando-perez-bagliani-cra</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/fernando-resiale-acr</loc></url>
@@ -2356,7 +2368,6 @@
   <url><loc>https://ampollados.com.ar/remeros/francisco-caricato-csdba</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/francisco-chamorro-crsf</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/francisco-ciucio-crcon</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/francisco-cortez-acr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/francisco-diaz-crab</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/francisco-ercolano-cnmp</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/francisco-falero-lrc</loc></url>
@@ -2381,6 +2392,7 @@
   <url><loc>https://ampollados.com.ar/remeros/francisco-mansilla-cnvc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/francisco-maria-garcia-olano-tbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/francisco-martin-crt</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/francisco-martin-molina-morra-cortes-acr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/francisco-martin-silveyra-barc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/francisco-miguel-moreira-rosas-cnz</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/francisco-montenegro-rca</loc></url>
@@ -2767,7 +2779,6 @@
   <url><loc>https://ampollados.com.ar/remeros/gunter-medel-cnmp</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/gustavo-abbate-cral</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/gustavo-adrian-velazquez-deliy-anez-rca</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/gustavo-aldo-perini-tbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/gustavo-alejandro-herrera-cnma</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/gustavo-andres-louzao-crlm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/gustavo-andres-sanchez-crha</loc></url>
@@ -2818,8 +2829,7 @@
   <url><loc>https://ampollados.com.ar/remeros/hans-stickforth-crt</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/he-to-chaskiel-e-g-cnh</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/he-tor-chaskiel-erg-cnh</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/hebe-ethel-van-der-vee-cra</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/hebe-van-der-vee-crlm</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/hebe-ethel-van-der-vee-crlm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/hector-carrera-crlm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/hector-chaskielberg-cnh</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/hector-daniel-galiano-barc</loc></url>
@@ -3233,6 +3243,7 @@
   <url><loc>https://ampollados.com.ar/remeros/jorgelina-prestera-cnsa</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/jorgelina-willver-rca</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/jorgelina-wilvers-rca</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/jose-agustin-palma-asrc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/jose-alberto-rodriguez-crha</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/jose-augusto-ribetti-prc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/jose-daniel-bjerring-crlp</loc></url>
@@ -3305,7 +3316,7 @@
   <url><loc>https://ampollados.com.ar/remeros/juan-cruz-sandoval-alarcon-crc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/juan-cruz-saravia-barc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/juan-cruz-sendra-cmr</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/juan-de-dios-magnano-tbc</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/juan-de-dios-magnano-prc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/juan-duro-crha</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/juan-echeverria-crb</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/juan-encrenaz-cmr</loc></url>
@@ -3650,6 +3661,7 @@
   <url><loc>https://ampollados.com.ar/remeros/lazaro-gasco-raggio</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/lazaro-maniel-cnvc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/lea-amendolari-daniel-cre</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/leandro-adan-cancio-rca</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/leandro-agustin-di-genova-csf</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/leandro-arlettaz-lopez-cnz</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/leandro-benjamin-cardozo-cra</loc></url>
@@ -3675,6 +3687,7 @@
   <url><loc>https://ampollados.com.ar/remeros/leivacorrea-cmr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/lena-atkins-cci</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/lenacio-lucas-fernandez-bustos-tbc</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/leo-audisio-cnma</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/leon-kitay-prc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/leon-sabsay-tbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/leon-yanquinto-rrc</loc></url>
@@ -4131,6 +4144,7 @@
   <url><loc>https://ampollados.com.ar/remeros/marcelo-javier-flamarique-acr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/marcelo-kornblau-cnh</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/marcelo-lommo-crlp</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/marcelo-luis-daponte-tbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/marcelo-marino-martinez-crha</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/marcelo-petrucci-crsn</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/marcelo-reartes-cra</loc></url>
@@ -4276,7 +4290,7 @@
   <url><loc>https://ampollados.com.ar/remeros/maria-fernanda-munduteguy-acr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/maria-fernanda-torreblanca-csf</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/maria-flavia-gonzalez-crab</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/maria-florencia-baker-crsf</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/maria-florencia-baker-crha</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/maria-florencia-falzetti-crc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/maria-florencia-garay-pnbe</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/maria-florencia-gonzalez-gainza-tbc</loc></url>
@@ -4874,14 +4888,13 @@
   <url><loc>https://ampollados.com.ar/remeros/molina-mattana-acr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/molinavazquez-crt</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/molinos-barc</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/monica-de-benedeto-rca</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/monica-de-benedetto-rca</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/monica-demetrio-crlm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/monica-fehmann-cra</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/monica-gabriela-schpilberg-csdba</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/monica-liliana-aparicio-cra</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/monica-pannunzio-crlm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/monica-ramirez-cra</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/monica-schpilberg-csdba</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/monica-segurado-barc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/monica-tomchinsky-rca</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/monica-vendakis-crt</loc></url>
@@ -5097,7 +5110,7 @@
   <url><loc>https://ampollados.com.ar/remeros/nunez-cci</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/nunez-cnz</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/nunez-luz-micaela-pna</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/nuri-zysman-csba</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/nuri-zysman-csdba</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/o-cnmp</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/occhiuzzo-cci</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/ochoasperle-cre</loc></url>
@@ -5191,6 +5204,7 @@
   <url><loc>https://ampollados.com.ar/remeros/pablo-d-orazio-pnbe</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/pablo-daniel-aguirre-crlm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/pablo-daniel-alarcon-cralb</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/pablo-dario-urenda-acr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/pablo-david-mahnic-cmr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/pablo-emanuel-kinsvater-crcon</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/pablo-emmanuel-conte-cnz</loc></url>
@@ -5674,7 +5688,6 @@
   <url><loc>https://ampollados.com.ar/remeros/ruth-colman-crr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/ruth-ladenheim-cnh</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/ruth-perez-rial-rca</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/ruzsits-prc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/sabina-veloz-crsn</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/sabrina-alarcon-crcon</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/sabrina-candela-garcia-cnz</loc></url>
@@ -5854,6 +5867,7 @@
   <url><loc>https://ampollados.com.ar/remeros/scheffer-cci</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/schillaci-acr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/schneider-cbc</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/schpilberg-monica-csba</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/sdrigotti-crr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/sebastian-abbate-crha</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/sebastian-angel-pedace-crha</loc></url>
@@ -5965,7 +5979,6 @@
   <url><loc>https://ampollados.com.ar/remeros/simon-rigo-crt</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/simon-sebastian-mendez-crcon</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/simonnuti-nadia-rrc</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/sin-datos-crlm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/siro-san-giuliano-cci</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/so-rousseau-portalis-tbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/sofia-ailen-perez-tosto-tbc</loc></url>
@@ -5980,6 +5993,7 @@
   <url><loc>https://ampollados.com.ar/remeros/sofia-dominguez-nrc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/sofia-esteras-csf</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/sofia-ferraza-crr</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/sofia-gaita-carc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/sofia-galvan-tupa</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/sofia-gatica-miles-emrt</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/sofia-hosein-cra</loc></url>
@@ -6276,6 +6290,7 @@
   <url><loc>https://ampollados.com.ar/remeros/valentina-mattano-cnet</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/valentina-perez-crm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/valentina-sichetti-cbc</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/valentina-torres-acr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/valentina-vega-cci</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/valentina-verdinelli-cnz</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/valentino-aversso-cci</loc></url>
