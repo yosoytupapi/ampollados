@@ -1,6 +1,6 @@
 import json,re,pandas as pd
 x=pd.read_excel('/home/claude/trav/src/2017-dv8.xls',header=None)
-CL={'T.B.C.':'tbc','TBC':'tbc','LA MARINA':'crlm','Teutonia':'crt','CRA':'cra','America':'cra','CRC del U':'crcu','P.R.C.':'prc','A.C.R.':'acr','Canotieri':'cci','Mercedes':'crmer','Alberdi':'cralb'}
+CL={'T.B.C.':'tbc','TBC':'tbc','LA MARINA':'crlm','Teutonia':'crt','CRA':'cra','America':'cra','CRC del U':'cru','P.R.C.':'prc','A.C.R.':'acr','Canotieri':'cci','Mercedes':'crmer','Alberdi':'cralb'}
 CAT={'DAMAS':('F','',''),'MIXTO fenenino MAYOR':('X','','Femenino mayor'),'MIXTO fenenino MENOR':('X','','Femenino menor'),'MIXTO masculino':('X','','Masculino'),'MASCULINO + 60':('M','60',''),'MASCULINO + 45':('M','45',''),'MASCULINO - 23':('M','','Menores de 23'),'SEÑORS':('M','','Senior'),'MASCULINO MAYORES 43':('M','43','')}
 def tsec(s):
     m=re.match(r'(\d)\.(\d+)´(\d+)',s.strip());return int(m[1])*3600+int(m[2])*60+int(m[3])

@@ -16,6 +16,7 @@ def boat(spec,dcl):
         rw.append(n.strip());rc.append(c)
     return rw,rc
 def mk(cl,spec,t=None,p=None,st=None):
+    if p is None and st is None and t is None:pass
     dcl=CL[cl] if cl in CL else None
     rw,rc=boat(spec,dcl)
     if not dcl:dcl=max(set(rc),key=rc.count) if len(set(rc))<len(rc) else rc[0]
@@ -120,3 +121,16 @@ build('vuelta-al-ocho-escuelas-prc-2015',[
 d=json.load(open(OUT+'vuelta-al-ocho-escuelas-prc-2015.json'))
 d['ev'][0]['cr'][-1]['st']='Sin tiempo'
 json.dump(d,open(OUT+'vuelta-al-ocho-escuelas-prc-2015.json','w'),ensure_ascii=False,separators=(',',':'))
+# ---- Doble Vuelta del Ocho 2018 (planilla xls del PRC, transcripta; sin DNI ni fechas de nacimiento)
+CL.update({'CRU':'cru','CON':'crcon','CDA':'cdaf','CPP':'cpp','CRT':'crt','ACR':'acr','PRC':'prc'})
+def tt3(s):return s
+build('doble-vuelta-del-ocho-2018',[
+ ('F','','',0,[('PNBE','Soledad Carrozza;Florencia Garay;Victoria Funes','2:02:09',1)]),
+ ('X','','Femenino',0,[('CRU','Diego Fabián Andrada;Margarita Ali;Mariela Praderio','2:14:13',1),('CRU','Patricia Hornus;Adrián Navoni;Verónica Racigh','2:18:13',2),('PRC','Sara Del Porto;Vanesa Sanchez;Luis Largui',None,None,'Abandonó')]),
+ ('X','','Masculino',0,[('PNBE','Cristian Ganem;Joel Gustaffson;Mailén Serrano','1:37:58',1),('ACR','Marcelo Flamarique;Santiago Martin;Claudia Elizabeth Nieva','1:41:09',2),('CRLM','Miguel Carrere;Ayelén Loinaz;Juan Rodriguez','1:52:49',3)]),
+ ('M','33','',0,[('CCI','Gerardo Fajardin;Gustavo Rinaldi;Ramiro Grano Cortinez','1:37:08',1),('CDA','Emanuel Moretti;Guillermo Perez;Hernán Garcia','1:45:37',2),('CRR','Ignacio Alegre;Santos Tuten;Gustavo Carrizo','1:53:35',3)]),
+ ('M','45','',0,[('CRA','Pablo Pasman;Rubén Ensunza;Gustavo Perez','1:28:52',1),('TBC','Tom Dieussaert;Ramiro Gonzalez Gainza;Félix Snarski','1:37:58',2),('CON','Pablo Fassi;José Luis Nalivaiko;Guillermo Busch','1:49:01',3),('PNBE','Omar Funes;Domingo Thedy;Guillermo Juster','1:50:15',4),('PRC','Roberto Torres;Osvaldo Guidoni;Gerardo Denardi','1:51:28',5),('PRC','Leopoldo Markoswky;Octavio Zampronio;Cristian Rocca','2:11:18',6)]),
+ ('M','55','',0,[('X','Luis Marcelo Jovenich/CRA;Cristóbal Gonzalez/CRA;Guillermo Gasparro/CRT','1:47:26',1),('ACR','Martín Alfredo López;Rubén Aníbal Seibel;Walter Fabián Bocchio','1:48:57',2)]),
+ ('M','','Junior',0,[('PRC','Emiliano Calderón;Luciano Moreyra;Caetano Merlo','1:37:00',1),('CPP','Ivo Tabarez;Felipe Silva;Sebastián Ruppel','1:51:14',2)]),
+ ('M','','Senior',0,[('PRC','Juan Magnano;Esteban Alfaro;Pablo Tech',None,1)]),
+],{'fuente':'Calendario de Remo de Primera (resultadosregatas.blogspot.com), planilla publicada por el organizador (Paraná Rowing Club).'})
