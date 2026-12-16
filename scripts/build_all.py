@@ -5,7 +5,15 @@ S='/home/claude/trav/src/';O='/home/claude/rcar/out/'
 SRC='Calendario de Remo de Primera (resultadosregatas.blogspot.com), resultados publicados por el organizador'
 MAPC={'cral':'cralb','crm':'crmer','mt':'emrt','lacr':'crl','lcr':'crl','csba':'csdba','escuelas técnicas raggio':'raggio','cral':'cral'}
 # (clave, id, nombre, fecha, lugar, parser)
-L=[('2016-nrc','travesia-nrc-2016','Travesía Copa Nahuel Rowing Club','2016-03-20','Tigre','old'),
+L=[('2015-nrc','travesia-nrc-2015','Travesía Copa Raúl Cassina (Nahuel Rowing Club)','2015-03-15','Tigre','old'),
+('2015-cra','travesia-cra-2015','Travesía Copa Club de Regatas América','2015-04-19','Tigre','old'),
+('2015-barc','travesia-barc-2015','Travesía BARC · Copa Miguel Estévez','2015-05-10','Tigre','old'),
+('2015-csba','vuelta-isla-victoria-2015','Vuelta Isla Victoria (Club Suizo)','2015-07-09','Tigre','old'),
+('2015-cnh','travesia-cnh-2015','Travesía Club Náutico Hacoaj · Copa Primavera','2015-09-20','Tigre','old'),
+('2015-cci','zarate-tigre-2015','Regata Zárate-Tigre (CCI)','2015-10-11','Tigre','old'),
+('2015-lcr','copa-jean-mermoz-2015',"Travesía Copa Jean Mermoz (L'Aviron)",'2015-11-08','Tigre','old'),
+('2015-rca','travesia-rca-2015','Travesía RCA · Copa Mono Villa','2015-11-29','Tigre','old'),
+('2016-nrc','travesia-nrc-2016','Travesía Copa Nahuel Rowing Club','2016-03-20','Tigre','old'),
 ('2016-cra','travesia-cra-2016','Travesía Copa Club de Regatas América','2016-05-15','Tigre','old'),
 ('2016-barc','travesia-barc-2016','Travesía BARC · Copa Miguel Estévez','2016-05-22','Tigre','old'),
 ('2016-tbc','travesia-tbc-2016','Travesía Tigre Boat Club · Copa Edward','2016-06-12','Tigre','old'),
