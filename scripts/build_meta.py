@@ -73,7 +73,7 @@ E_=H.escape
 def ft(t):
     if t is None: return ''
     m=int(t//60);s=t-m*60;return f'{m}:{s:05.2f}'
-SS=os.path.join(ROOT,'public','ssr');os.makedirs(SS,exist_ok=True)
+SS=os.path.join(ROOT,'public','ssr');import shutil;shutil.rmtree(SS,ignore_errors=True);os.makedirs(SS,exist_ok=True)
 for sub in ('remeros','clubes','regatas'): os.makedirs(os.path.join(SS,sub),exist_ok=True)
 def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>'
 def W(key,head,body):
