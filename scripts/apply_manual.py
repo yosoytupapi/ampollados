@@ -3,6 +3,7 @@ import json,glob,sys
 RULES=[  # (club, nombre en datos, condicion, nombre correcto)
  ('barc','Pedro Dickson',lambda e:True,'Peter Dickson'),
  ('barc','Dickson',lambda e:e.get('g') in ('M','X'),'Peter Dickson'),
+ ('barc','Dickson',lambda e:e.get('g')=='F','Felicitas Dickson'),
  # Corrección de Manuel Schoo (CAR 2018): el doble par junior fue Duncan Dickson con Manuel Schoo; el dos sin timonel, Peter Dickson con Francisco Schoo
  ('barc','Peter Dickson',lambda e:e.get('_r')=='campeonato-argentino-2018' and e['n']==21,'Duncan Alan Kirk Dickson'),
  ('barc','Schoo',lambda e:e.get('_r')=='campeonato-argentino-2018' and e['n']==21,'Manuel Schoo'),
