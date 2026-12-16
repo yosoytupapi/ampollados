@@ -2,7 +2,10 @@ import json,glob,re
 ST={'largó':'No largó','largo':'No largó','abandonó':'Abandonó','descalificado':'Descalificado'}
 JUNK=re.compile(r'(?i)^(s/)?c(\s+(no\s+larg[oó]|abandon[oó]|descalificado))?$')
 CODES={'crab','crha','cre','crt','cra','tbc','barc','rca','cci','crlm','cnh','csf','nrc','pnbe'}
+CLN=sorted({v['n'] for v in json.load(open('/home/claude/ampollados/public/data/index.json'))['clubes'].values() if v.get('n') and len(v['n'])>8},key=len,reverse=True)
 def fix(n):
+    for c in CLN:
+        if c in n:n=n.replace(c,' ')
     st=None
     m=re.search(r'(?i)\b(no larg[oó]|abandon[oó]|descalif\w*)(\s+s\b)?',n)
     if m: st=m[1];n=n.replace(m[0],' ')
