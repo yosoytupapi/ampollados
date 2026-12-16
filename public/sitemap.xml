@@ -98,6 +98,7 @@
   <url><loc>https://ampollados.com.ar/page/rankings</loc></url>
   <url><loc>https://ampollados.com.ar/page/resultados</loc></url>
   <url><loc>https://ampollados.com.ar/page/seleccion</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/cabecera-de-rio-tbc-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/campeonato-argentino-2013</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/campeonato-argentino-2014</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/campeonato-argentino-2016</loc></url>
@@ -108,8 +109,11 @@
   <url><loc>https://ampollados.com.ar/regatas/campeonato-argentino-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/campeonato-argentino-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/campeonato-argentino-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/campeonato-entrerriano-2023-08</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/campeonato-entrerriano-2023-10</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/campeonato-entrerriano-f2-2026</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/coastal-villa-constitucion-2025</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/copa-alberto-madero-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/copa-alberto-madero-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/copa-alberto-madero-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/copa-alberto-madero-2026</loc></url>
@@ -117,6 +121,7 @@
   <url><loc>https://ampollados.com.ar/regatas/copa-rene-abrigo-2026</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/copa-tarzan-capdevila-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/copa-tarzan-capdevila-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/doble-vuelta-del-ocho-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/doble-vuelta-del-ocho-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/doble-vuelta-del-ocho-2026</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/encuentro-crab-2025</loc></url>
@@ -125,7 +130,9 @@
   <url><loc>https://ampollados.com.ar/regatas/encuentro-parcito-cre-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/especial-cnvc-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/especial-cnvc-2024</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/especial-copa-gallino-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/especial-crsf-2023</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/especial-vendimia-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/festival-de-ochos-2026</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/juegos-odesur-2026</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/juegos-odesur-coastal-2026</loc></url>
@@ -136,6 +143,9 @@
   <url><loc>https://ampollados.com.ar/regatas/oficial-cril-villa-constitucion-2023-03</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/oficial-cril-villa-constitucion-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/oficial-cril-villa-constitucion-2026-10</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/oficial-crit-2023-06</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/oficial-crit-2023-09</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/oficial-la-plata-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/oficial-laguna-de-los-padres-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/oficial-laguna-de-los-padres-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/oficial-mar-del-plata-2024</loc></url>
@@ -146,57 +156,79 @@
   <url><loc>https://ampollados.com.ar/regatas/oficial-zarate-dia-de-la-bandera-2026</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-cnz-aniversario-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-crt-sudamericano-escuelas-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/promocional-emrt-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-emrt-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-mar-del-plata-2024</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/promocional-tbc-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-tbc-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-tbc-2026-10</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/promocional-vendimia-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-villa-constitucion-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-villa-constitucion-2025</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/regata-dia-de-la-mujer-rca-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/regata-dia-de-la-mujer-rca-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/regata-dia-de-la-mujer-rca-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/remada-dia-de-la-mujer-carc-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/sudamericano-u19-u23-2026</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-avp-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-avp-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/travesia-carc-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-cci-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/travesia-cnma-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-cnma-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-cnma-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/travesia-cra-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-cra-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-cra-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-cra-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/travesia-crab-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-crb-2026</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-cre-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-cre-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-cre-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/travesia-crha-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-crha-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-crha-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-crha-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/travesia-crlm-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-crlm-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-crlm-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-crlm-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/travesia-crr-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-crr-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-crr-cuna-de-olimpicos-2025</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/travesia-crsn-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-crsn-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-crsn-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-crsn-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/travesia-crt-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-crt-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-crt-2026</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-csf-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-csf-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/travesia-franco-escandinava-2023</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/travesia-hacoaj-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-hacoaj-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-hacoaj-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-hacoaj-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/travesia-rca-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-rca-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-rca-csf-2024</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/travesia-rio-coronda-2023</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/travesia-tbc-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-tbc-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-tbc-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-tbc-2026</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/travesia-villa-gobernador-galvez-2025</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/vuelta-al-banquito-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/vuelta-al-banquito-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/vuelta-al-banquito-2026</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/vuelta-al-charigue-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/vuelta-al-lago-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/vuelta-al-lago-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/vuelta-al-lago-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/vuelta-al-lago-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/vuelta-al-mundo-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/vuelta-al-mundo-2026</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/aaron-hale-pna</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/abalsamo-cbc</loc></url>

@@ -471,6 +471,8 @@ main :is(p,.fixbox) > a{text-decoration:underline}
 .cur{border-top:0;border-left:4px solid var(--cel);border-radius:4px 12px 12px 4px}.cur .k{text-transform:none;letter-spacing:0;font-size:13px}
 .cur b{font-size:40px;color:light-dark(var(--deep),#fff)}
 .toplist .md{font:700 18px "Barlow Condensed",sans-serif}
+.nodata{border:2px dashed var(--line);border-radius:14px;padding:22px 20px;margin-top:16px;max-width:680px}.nodata h2{font-size:26px;margin:0 0 8px}.nodata p{line-height:1.55}
+.rrow.nores{opacity:.85}.rrow.nores h3{font-weight:600}.nd{color:light-dark(#1b4f9c,#9cc4ef);font-weight:600}
 </style>
 <footer class="band">
 <div class="wrap">
@@ -642,7 +644,7 @@ V.inicio=()=>{if(!IDX.evs.length)return emptyState();const y=SEASON;
 
 /* resultados */
 const regRow=r=>{const c=CI[circ(r)],I=regInfo(r),w=I.med[0],[yy,mm,dd]=r.d.split('-').map(Number);
-  return '<a class="rrow c-'+c.k+'" href="#regata-'+esc(r.id)+'"><span class="dt"><b>'+dd+(r.d2?'<small>–'+(+r.d2.slice(8))+'</small>':'')+'</b><span>'+MES[mm-1]+'</span></span><span><span class="tag">'+(r.k=='Campeonato'?'Campeonato Argentino':c.n)+'</span><h3>'+esc(r.n)+'</h3><span class="mute small">'+(r.p?esc(r.p)+' · ':'')+(r.ev.length?pl(r.ev.length,'prueba','pruebas')+' · '+pl(I.remeros,c.k=='internacional'?'remero argentino':'remero',c.k=='internacional'?'remeros argentinos':'remeros'):'sin resultados todavía')+'</span></span>'+(w?'<span class="w"><b>'+esc(CL(w[0]).s)+'</b><span class="wm">'+medTxt(w[1])+'</span></span>':'<span></span>')+'</a>'};
+  return '<a class="rrow c-'+c.k+(r.ev.length?'':' nores')+'" href="#regata-'+esc(r.id)+'"><span class="dt"><b>'+dd+(r.d2?'<small>–'+(+r.d2.slice(8))+'</small>':'')+'</b><span>'+MES[mm-1]+'</span></span><span><span class="tag">'+(r.k=='Campeonato'?'Campeonato Argentino':c.n)+'</span><h3>'+esc(r.n)+'</h3><span class="mute small">'+(r.p?esc(r.p)+' · ':'')+(r.ev.length?pl(r.ev.length,'prueba','pruebas')+' · '+pl(I.remeros,c.k=='internacional'?'remero argentino':'remero',c.k=='internacional'?'remeros argentinos':'remeros'):'<span class="nd">Sin resultados · ¿Los tenés?</span>')+'</span></span>'+(w?'<span class="w"><b>'+esc(CL(w[0]).s)+'</b><span class="wm">'+medTxt(w[1])+'</span></span>':'<span></span>')+'</a>'};
 V.resultados=()=>{if(!REGS.length)return emptyState();const k=RZ.k;const ys=REGS.filter(r=>r.y==SEASON);
   const regs=ys.filter(r=>inCirc(r,k)).slice().reverse();const c=CI[k];
   let html='',mm=-1;for(const r of regs){const m=+r.d.slice(5,7);if(m!=mm){html+='<h3 class="month">'+['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][m-1]+'</h3>';mm=m}html+=regRow(r)}
@@ -664,7 +666,7 @@ const regList=r=>{const ev=r.ev.filter(e=>(!RF.c||e.c==RF.c)&&(!RF.g||e.g==RF.g)
 const sel=(id,lab,opts,v,all='Todas')=>'<label for="'+id+'">'+lab+'<select id="'+id+'"><option value="">'+all+'</option>'+opts.map(([k,n])=>'<option value="'+esc(k)+'"'+(k==v?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>';
 V.regata=id=>{const r=REGS.find(x=>x.id==id);if(!r)return V.resultados();const c=CI[circ(r)],I=regInfo(r);
   const head='<div class="wrap c-'+c.k+'"><a class="back" href="#resultados" data-f="rz:k:'+c.k+'">← Resultados '+c.n.toLowerCase()+'</a><div class="rhead"><span class="tag">'+(r.k=='Campeonato'?'Campeonato Argentino':c.n)+'</span><h1>'+esc(r.n)+'</h1><p class="mute">'+fdr(r)+(r.p?' · '+esc(r.p):'')+'</p></div>';
-  if(!r.ev.length)return head+'<div class="card"><h3>Todavía no hay resultados</h3><p>Los resultados aparecen acá cuando se cargan.</p></div></div>';
+  if(!r.ev.length)return head+'<div class="nodata"><h2>Todavía no tenemos los resultados de esta regata</h2><p>Sabemos que se corrió'+(r.org?', organizada por '+esc(r.org):'')+', pero no encontramos la planilla de resultados. Si la tenés, ayudanos a completar la historia: sirve un PDF, un Excel, una foto de la planilla o del pizarrón, o una captura de la página de resultados.</p><p><a class="btn" href="'+mailto('Resultados: '+r.n+' ('+fdr(r)+')','Hola, les mando los resultados de '+r.n+' ('+fdr(r)+'). Adjunto el archivo.\n\nMi nombre:\nMi club:')+'">Mandar los resultados</a></p><p class="mute small">Escribinos a '+MAIL+'. Revisamos cada archivo antes de cargarlo y te avisamos cuando esté publicado.</p></div></div>';
   const tiles='<div class="tiles">'+[[r.ev.length,'pruebas'],[I.botes,'botes'],[I.remeros,'remeros'],[I.clubes,c.k=='internacional'?'países':'clubes']].map(([n,l])=>'<div class="tile"><b>'+n+'</b><span>'+l+'</span></div>').join('')+'</div>';
   const rk=I.rk.map(([id,pt])=>({...CL(id),pt}));const mx=rk[0]?rk[0].pt:1;
   /* destacados */
