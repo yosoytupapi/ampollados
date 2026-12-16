@@ -63,7 +63,8 @@ L=[('2015-nrc','travesia-nrc-2015','Travesía Copa Raúl Cassina (Nahuel Rowing 
 ('2021-crsn','travesia-crsn-2021','Travesía 129° Aniversario CRSN · Vuelta por el Yaguarón','2021-09-26','San Nicolás, Buenos Aires','new'),
 ('2021-rca','travesia-rca-2021','Travesía RCA · Copa Mono Villa','2021-11-21','Tigre','new'),
 ('2021-vam','vuelta-al-mundo-2021','Vuelta al Mundo (Club Remeros Alberdi)','2021-12-05','Rosario, Santa Fe','new'),
-('2021-lcr','copa-jean-mermoz-2021',"Travesía Copa Jean Mermoz (L'Aviron)",'2021-10-24','Tigre','new')]
+('2021-lcr','copa-jean-mermoz-2021',"Travesía Copa Jean Mermoz (L'Aviron)",'2021-10-24','Tigre','new'),
+('2017-cci','zarate-tigre-2017','Regata Zárate-Tigre (CCI)','2017-10-15','Tigre','old')]
 def cbc(path):
     txt=subprocess.run(['pdftotext','-layout',path,'-'],capture_output=True,text=True).stdout
     rows={}
