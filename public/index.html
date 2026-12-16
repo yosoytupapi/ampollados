@@ -357,6 +357,7 @@ h1{letter-spacing:-.6px}
 @media(max-width:600px){.sect{margin-top:38px}.tile{min-height:72px;padding:10px 12px}.tile b{font-size:30px}.tile span{font-size:12px}}
 
 /* ---- filtros ---- */
+.a3{display:inline-block;font:600 11px Inter,sans-serif;padding:1px 6px;border-radius:5px;background:var(--panel);color:var(--mute);vertical-align:2px;cursor:help;white-space:nowrap}
 .shr{margin-top:14px;width:100%}
 .chead.csm{font-size:14.5px;line-height:1.45;border-left-width:4px;padding:2px 0 2px 12px;margin:2px 0 14px;color:var(--mute);max-width:640px}
 .tabs.ov:not(.end),.seas.ov:not(.end){-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
@@ -544,7 +545,8 @@ const crewL=x=>x.np?esc((x.rw||[]).join(', ')):x.ids.map(rl).join(', ');const co
 const rl=id=>{const o=IDX.rw[id];return o?'<a href="#remero-'+id+'">'+esc(o.n)+'</a>':''};
 const cll=(id,eq)=>STCL[id]&&STCL[id].pais?'<span>'+esc(CL(id).n)+'</span>':'<a href="#club-'+esc(id)+'">'+esc(CL(id).s)+(eq?' '+esc(eq):'')+'</a>';
 const md=p=>p&&p<4?'<span class="m m'+p+'" aria-hidden="true"></span>':'';
-const pos=x=>x.p?md(x.med)+x.p+'º':'<span class="mute">'+esc(x.st||'–')+'</span>';
+const A3='<small class="a3" title="Era el único bote anotado: ganó por Artículo 3 y la prueba no se corrió">Art. 3</small>';
+const pos=x=>x.p?md(x.med)+x.p+'º'+(x.a3?' '+A3:''):'<span class="mute">'+esc(x.st||'–')+'</span>';
 const seasons=(base)=>IDX.ys.length>1?'<div class="seas" role="group" aria-label="Temporada">'+IDX.ys.map(y=>'<a href="#'+base+'" data-y="'+y+'" class="'+(y==SEASON?'on':'')+'">'+y+'</a>').join('')+'</div>':'';
 
 const emptyState=()=>'<div class="wrap"><div class="empty"><h2>Todavía no hay resultados cargados</h2><p>Los resultados aparecen acá apenas se cargan.</p>'+(EDIT?'<p><a href="#cargar">Ir al panel de carga</a></p>':'')+'</div></div>';
@@ -654,7 +656,7 @@ V.resultados=()=>{if(!REGS.length)return emptyState();const k=RZ.k;const ys=REGS
 /* regata */
 const crewTable=(e,hl)=>{const w=e.cr.find(x=>x.p==Math.min(...e.cr.filter(c=>c.p).map(c=>c.p)));
   return '<table class="stack"><thead><tr><th>Puesto</th><th>'+(e.cr.some(x=>isPais(x.cl))?'País':'Club')+'</th><th>Tripulación</th>'+(e.hasT?'<th class="n">Tiempo</th><th class="n">Dif.</th>':'')+'</tr></thead><tbody>'+e.cr.map(x=>'<tr'+(hl&&hl(x)?' class="hl"':'')+'><td>'+pos(x)+(x.l?' <span class="mute">· cancha '+esc(x.l)+'</span>':'')+'</td><td>'+cll(x.cl,x.eq)+'</td><td class="crew">'+(crewL(x)||'<span class="mute">'+esc(CL(x.cl).n)+'</span>')+(x.cox?' <span class="cox">· timonel '+coxL(x)+'</span>':'')+'</td>'+(e.hasT?'<td class="n">'+fmt(x.t)+'</td><td class="n">'+(x===w||x.t==null||!w||w.t==null?'':(x.t-w.t>=0?'+':'-')+(Math.abs(x.t-w.t)>=60?fmt(Math.abs(x.t-w.t)).replace(/\.\d+$/,''):Math.abs(x.t-w.t).toFixed(1)))+'</td>':'')+'</tr>').join('')+'</tbody></table>'};
-const winLine=x=>x?'<span class="win">'+md(1)+'<b>'+esc(isPais(x.cl)?CL(x.cl).n:CL(x.cl).s)+'</b> '+esc(x.ids.length?x.ids.map(i=>IDX.rw[i].n).join(', '):(x.np?(x.rw||[]).join(', '):''))+(x.t!=null?' <span class="mute">· '+fmt(x.t)+'</span>':'')+'</span>':'';
+const winLine=x=>x?'<span class="win">'+md(1)+'<b>'+esc(isPais(x.cl)?CL(x.cl).n:CL(x.cl).s)+'</b> '+esc(x.ids.length?x.ids.map(i=>IDX.rw[i].n).join(', '):(x.np?(x.rw||[]).join(', '):''))+(x.t!=null?' <span class="mute">· '+fmt(x.t)+'</span>':'')+(x.a3?' '+A3:'')+'</span>':'';
 const rfMatch=(x)=>{const q=norm(RF.q);if(!q)return false;return norm((x.rw||[]).join(' ')+' '+(x.cox||'')+' '+CL(x.cl).n+' '+CL(x.cl).s).includes(q)};
 const regList=r=>{const ev=r.ev.filter(e=>(!RF.c||e.c==RF.c)&&(!RF.g||e.g==RF.g)&&(!RF.cl||e.cr.some(x=>x.cl==RF.cl))&&(!RF.q||e.cr.some(rfMatch)));
   const hl=RF.q?rfMatch:(RF.cl?x=>x.cl==RF.cl:null);const open=!!(RF.q||RF.cl);
