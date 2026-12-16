@@ -6,19 +6,21 @@ NOM=set(map(tuple,json.load(open('/home/claude/dedup/nomerge.json')))) if __impo
 def strict_double(A,B):
     a,b=toks(A['n']),toks(B['n']);s,l=(a,b) if len(a)<len(b) else (b,a)
     return all(any(lev(t,u)<=1 for u in l) for t in s)
+COMUNES=set('gonzalez perez fernandez rodriguez martinez gomez lopez garcia sanchez diaz alvarez romero sosa torres ruiz ramirez flores acosta benitez medina suarez herrera aguirre gimenez martin castro rojas molina silva ramos vazquez sanchez morales ortiz nunez dominguez cabrera rios ferreyra luna juarez ponce godoy correa vera peralta quiroga ojeda blanco navarro paz mendez campos'.split())
 edges=[];link=collections.defaultdict(set)
 for r,i,j in out:
     if (i,j) in NOM or (j,i) in NOM:continue
     A,B=P[i],P[j]
     if r=='doble nombre' and not strict_double(A,B):continue
-    if r=='otro club':
-        small=min(A['c'],B['c'])
-        if A['y']&B['y'] and small>3:continue
+    if r=='otro club doble nombre':
+        a,b=toks(A['n']),toks(B['n'])
+        if not strict_double(A,B) or a[0]!=b[0] or a[-1]!=b[-1] or a[-1] in COMUNES:continue
     edges.append((r,i,j));link[i].add(j);link[j].add(i)
 # ambiguity: a short/ surname-only id linked (by doble nombre/apellido) to 2+ longer ids not linked between themselves
 amb=set()
 for i in P:
     longs=[j for j in link[i] if len(toks(P[j]['n']))>len(toks(P[i]['n']))]
+    longs=list({toks(P[j]['n']).__str__():j for j in longs}.values()) if False else longs
     for a in range(len(longs)):
         for b in range(a+1,len(longs)):
             if longs[b] not in link[longs[a]] and toks(P[longs[a]]['n'])!=toks(P[longs[b]]['n']):amb.add(i)
@@ -28,7 +30,7 @@ def f(k):
     return k
 used=collections.Counter()
 for r,i,j in edges:
-    if r in ('doble nombre','apellido solo') and (i in amb or j in amb):continue
+    if r in ('doble nombre','apellido solo','otro club doble nombre') and (i in amb or j in amb):continue
     a,b=f(i),f(j)
     if a!=b:par[a]=b;used[r]+=1
 G=collections.defaultdict(list)

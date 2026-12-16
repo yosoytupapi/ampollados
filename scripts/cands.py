@@ -103,6 +103,24 @@ def run():
     for k,L in sig.items():
         for i,j in itertools.combinations(L,2):
             if P[i]['cl']!=P[j]['cl'] and gok(P[i],P[j]):out.append(('otro club',i,j))
+    # otro club con variantes (tipeo, orden, doble nombre): mismo apellido final, sexo conocido e igual
+    sb=collections.defaultdict(list)
+    for i in ids:
+        t=toks(P[i]['n'])
+        if len(t)>=2:
+            for w in set(t[1:]):
+                if len(w)>=4:sb[w].append(i)
+    seen=set()
+    for w,L in sb.items():
+        if len(L)>60:continue
+        for i,j in itertools.combinations(L,2):
+            if P[i]['cl']==P[j]['cl'] or (i,j) in seen:continue
+            seen.add((i,j))
+            A,B=P[i],P[j]
+            if not (A['g'] and B['g'] and A['g']==B['g'] and len(A['g'])==1 and bok(A,B)):continue
+            if sorted(toks(A['n']))==sorted(toks(B['n'])):continue
+            r=rel(A,B)
+            if r and r!='igual':out.append(('otro club '+r,i,j))
     return out
 if __name__=='__main__':
     out=run()

@@ -15,12 +15,14 @@ def fix(n):
     n=re.sub(r'\b\d{1,2}:\d{2}(:\d{2})?\b',' ',n)
     n=re.sub(r'\b\d+([.,]\d+)?"?',' ',n).replace('"',' ')
     n=re.sub(r'(?i)pesaje:.*?hs\.?',' ',n);n=re.sub(r'(?i)categ\.\s*\w\s*seg\.',' ',n);n=re.sub(r'\(cid:\s*\d*\)',' ',n).replace('Natal!','Natali').replace('Germаn','Germán')
+    n=re.sub(r'(?i)programa de pruebas \w+',' ',n);n=re.sub(r'(?i)\bno finaliz[oó]\b',' ',n);n=re.sub(r'\(\w*|\)',' ',n);n=re.sub(r'\bDsc Art\b',' ',n)
     n=re.sub(r'(?i)\bno corri[oó]\b',' ',n);n=re.sub(r'\bResultados\b',' ',n);n=n.replace(';',' ').replace("Crl'a",' ')
     if len(n.split())>=6 and 'Regata' in n: n=re.sub(r'Regata\b.*\bde\b',' ',n)
     n=re.sub(r'\bAgus n\b','Agustín',n)
     n=n.replace('Adriлаn','Adrián').replace('M.Clara','María Clara')
     t=[w for w in n.split() if w.lower() not in CODES]
     if len(t)>=3: t=[w for w in t if w not in ('s','S')]
+    t=[w for k,w in enumerate(t) if k==0 or w.lower()!=t[k-1].lower()]
     return ' '.join(t),st
 tot=0
 for base in ('/home/claude/ampollados/public/data/','/home/claude/paladas/data/'):

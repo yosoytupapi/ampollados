@@ -514,8 +514,8 @@ const CL=id=>{const b=STCL[id]||{},d=DBCL[id]||{};const s=d.s||b.s||String(id).t
 const allClubs=()=>{const ids=new Set([...Object.keys(STCL),...Object.keys(DBCL)]);if(IDX)for(const {e} of IDX.evs)for(const x of e.cr)ids.add(x.cl);return [...ids].map(CL).sort((a,b)=>a.n.localeCompare(b.n))};
 const merge=()=>{const m={};for(const r of STATIC)m[r.id]={...JSON.parse(JSON.stringify(r)),src:'static'};for(const r of DBREGS){if(r.del){delete m[r.id];continue}m[r.id]={...JSON.parse(JSON.stringify(r)),src:m[r.id]?'edit':'db'}}REGS=Object.values(m)};
 
-const canon=x=>{if(x.rw){const rc=x.rw.map((n,k)=>(x.rc&&x.rc[k])||x.cl);x.rw=x.rw.map((n,k)=>{const v=AL[rc[k]+'|'+slug(n)];if(Array.isArray(v)){rc[k]=v[1];return v[0]}return v||n});x.rc=rc}
-  if(x.cox){const v=AL[(x.rcx||x.cl)+'|'+slug(x.cox)];if(Array.isArray(v)){x.cox=v[0];x.rcx=v[1]}else if(v)x.cox=v}};
+const canon=x=>{if(x.rw){const rc=x.rw.map((n,k)=>(x.rc&&x.rc[k])||x.cl);x.orc=rc.slice();x.rw=x.rw.map((n,k)=>{const v=AL[rc[k]+'|'+slug(n)];if(Array.isArray(v)){rc[k]=v[1];return v[0]}return v||n});x.rc=rc}
+  if(x.cox){x.orcx=x.orcx||x.rcx||x.cl;const v=AL[(x.rcx||x.cl)+'|'+slug(x.cox)];if(Array.isArray(v)){x.cox=v[0];x.rcx=v[1]}else if(v)x.cox=v}};
 const build=()=>{
   merge();const rw={},evs=[],ys=new Set();
   REGS.sort((a,b)=>a.d<b.d?-1:1);
@@ -528,7 +528,7 @@ const build=()=>{
       e.cr.forEach(x=>{if(!x.np)canon(x);x.pt=sc&&x.p&&x.p<=6?PTS[x.p-1]:0;x.med=sc&&x.p&&x.p<=3?x.p:0;x.ids=x.np?[]:(x.rw||[]).map((n,k)=>slug(n)+'-'+((x.rc&&x.rc[k])||x.cl))});
       evs.push({r,e});
       for(const x of e.cr){
-        x.ids.forEach((id,k)=>{const o=rw[id]||(rw[id]={id,n:x.rw[k],cl:(x.rc&&x.rc[k])||x.cl,g:e.g,c:e.c,ld:'',h:[],mate:{}});if(r.d>=o.ld){o.c=e.c;o.ld=r.d;if(e.g!='X')o.g=e.g}o.h.push({r,e,x});for(const o2 of x.ids)if(o2!=id)o.mate[o2]=(o.mate[o2]||0)+1});
+        x.ids.forEach((id,k)=>{const o=rw[id]||(rw[id]={id,n:x.rw[k],cl:(x.rc&&x.rc[k])||x.cl,g:e.g,c:e.c,ld:'',h:[],mate:{}});if(r.d>=o.ld){o.c=e.c;o.ld=r.d;if(e.g!='X')o.g=e.g}o.h.push({r,e,x,k});for(const o2 of x.ids)if(o2!=id)o.mate[o2]=(o.mate[o2]||0)+1});
         if(x.cox&&!x.np){const id=slug(x.cox)+'-'+(x.rcx||x.cl);const o=rw[id]||(rw[id]={id,n:x.cox,cl:x.rcx||x.cl,g:'',c:'',ld:'',h:[],mate:{},tim:1});o.h.push({r,e,x,cox:1})}
       }});
   }
@@ -701,8 +701,10 @@ V.remero=id=>{const o=IDX.rw[id];if(!o)return V.buscar();const s=rstat(o);
   const mates=Object.entries(o.mate).sort((a,b)=>b[1]-a[1]).slice(0,10),rv=rivals(o).slice(0,8);
   const best=o.h.filter(h=>!h.cox&&h.x.med).sort((a,b)=>a.x.med-b.x.med||(circ(a.r)=='internacional'?-1:0)-(circ(b.r)=='internacional'?-1:0)||(hDate(a)<hDate(b)?1:-1)).slice(0,6);
   const hs=o.h.filter(h=>!RH.k||circ(h.r)==RH.k);const byR=[];for(const h of hs.slice().reverse()){let g=byR.find(v=>v.r===h.r);if(!g)byR.push(g={r:h.r,l:[]});g.l.push(h)}
-  const first=o.h[0];
-  return '<div class="wrap"><a class="back" href="#buscar">← Buscar</a><div class="phead"><div class="badge big">'+esc(ini(o.n))+'</div><div><h1>'+esc(o.n)+'</h1><p class="mute"><a href="#club-'+esc(o.cl)+'">'+esc(CL(o.cl).n)+'</a>'+(o.tim?' · timonel':' · '+esc(catName(o.c))+' '+esc((G[o.g]||'').toLowerCase()))+'</p><p class="row"><a class="btn" href="#vs-'+esc(o.id)+'~">Comparar con otro remero</a></p></div></div>'+
+  const first=o.h[0];const CH={};for(const h of o.h){const c=h.cox?(h.x.orcx||h.x.cl):((h.x.orc&&h.x.orc[h.k])||h.x.cl);const v=CH[c]||(CH[c]={c,a:h.r.y,b:h.r.y,n:0,ld:''});v.a=Math.min(v.a,h.r.y);v.b=Math.max(v.b,h.r.y);v.n++;if(h.r.d>v.ld)v.ld=h.r.d}
+  const chs=Object.values(CH).filter((v,_,A)=>v.n>=2||A.length==1).sort((a,b)=>a.ld<b.ld?-1:1);const cur=chs.length?chs[chs.length-1].c:o.cl;
+  const chl=chs.length>1?'<p class="mute small clh">Clubes: '+chs.map(v=>'<a href="#club-'+esc(v.c)+'">'+esc(CL(v.c).s)+'</a> '+(v.a==v.b?v.a:v.a+'–'+v.b)).join(' · ')+'</p>':'';
+  return '<div class="wrap"><a class="back" href="#buscar">← Buscar</a><div class="phead"><div class="badge big">'+esc(ini(o.n))+'</div><div><h1>'+esc(o.n)+'</h1><p class="mute"><a href="#club-'+esc(cur)+'">'+esc(CL(cur).n)+'</a>'+(o.tim?' · timonel':' · '+esc(catName(o.c))+' '+esc((G[o.g]||'').toLowerCase()))+'</p>'+chl+'<p class="row"><a class="btn" href="#vs-'+esc(o.id)+'~">Comparar con otro remero</a></p></div></div>'+
   '<div class="tiles">'+[[s.nreg,s.nreg==1?'regata':'regatas'],[s.pr,s.pr==1?'prueba':'pruebas'],[s.m[0],md(1)+(s.m[0]==1?'oro':'oros')],[s.m[1],md(2)+(s.m[1]==1?'plata':'platas')],[s.m[2],md(3)+(s.m[2]==1?'bronce':'bronces')]].concat(s.km?[[kmf(s.km).split(' ')[0],kmf(s.km).split(' ')[1]+' remados']]:[]).map(([n,l])=>'<div class="tile"><b>'+n+'</b><span>'+l+'</span></div>').join('')+'</div>'+
   (first?'<p class="mute small">Primera regata cargada: '+esc(first.r.n)+', '+fd(first.r.d)+'.</p>':'')+
   (best.length?sect('Sus mejores resultados','','<div class="grid bests">'+best.map(h=>'<a class="card circ c-'+circ(h.r)+'" href="#regata-'+esc(h.r.id)+'"><span class="medal m'+h.x.med+'">'+h.x.p+'º</span><span><b>'+esc(evName(h.e))+'</b><br><span class="mute small">'+esc(h.r.n)+' · '+fd(hDate(h))+(h.x.t!=null?' · '+fmt(h.x.t):'')+'</span></span></a>').join('')+'</div>'):'')+
