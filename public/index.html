@@ -765,7 +765,7 @@ V.rankings=()=>{const t=RK.t;let body='';
   return '<div class="wrap"><h1>Rankings</h1>'+seasons('rankings')+tabs('rk','t',t,RKT)+'<div class="rkbody">'+body+'</div></div>'};
 const historial=()=>{const camps=REGS.filter(r=>r.k=='Campeonato'&&r.ev.length);if(!camps.length)return '<p class="mute">Todavía no hay Campeonatos Argentinos cargados.</p>';
   const ys=[...new Set(camps.map(r=>r.y))].sort((a,b)=>b-a);const rows={};
-  for(const r of camps)for(const e of r.ev){if(!scoring(e))continue;const x=e.cr.find(x=>x.p==1);if(!x)continue;const k=[e.b,e.g,e.c,e.x].join('|');(rows[k]||(rows[k]={e,w:{}})).w[r.y]={x,r}}
+  for(const r of camps)for(const e of r.ev){if(!scoring(e))continue;const x=e.cr.filter(x=>x.p&&!(STCL[x.cl]||{}).ext&&!(STCL[x.cl]||{}).pais).sort((a,b)=>a.p-b.p)[0];if(!x)continue;const k=[e.b,e.g,e.c,e.x].join('|');(rows[k]||(rows[k]={e,w:{}})).w[r.y]={x,r}}
   const l=Object.values(rows).sort((a,b)=>EVORD(a.e)-EVORD(b.e));const tit={};for(const v of Object.values(rows))for(const y in v.w){const c=v.w[y].x.cl;tit[c]=(tit[c]||0)+1}
   const tl=Object.entries(tit).sort((a,b)=>b[1]-a[1]),mx=tl[0]?tl[0][1]:1;
   return '<p class="mute">Ganador de cada prueba del Campeonato Argentino. Se completa a medida que se cargan años anteriores.</p><div class="two"><div class="scroll"><table class="stack"><thead><tr><th>Prueba</th>'+ys.map(y=>'<th>'+y+'</th>').join('')+'</tr></thead><tbody>'+l.map(v=>'<tr><td>'+esc(evName(v.e))+'</td>'+ys.map(y=>{const w=v.w[y];return '<td>'+(w?cll(w.x.cl)+' <span class="crew">'+(crewL(w.x)||'')+'</span><br><span class="mute small">'+fmt(w.x.t)+'</span>':'<span class="mute">–</span>')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div><aside class="card"><h3>Títulos por club</h3>'+tl.map(([c,n])=>'<a class="bar" href="#club-'+esc(c)+'"><span>'+esc(CL(c).s)+'</span><div style="width:'+(n/mx*100)+'%"></div><b>'+n+'</b></a>').join('')+'</aside></div>'};
@@ -788,7 +788,7 @@ V.colabora=()=>'<div class="wrap"><h1>Colaborá con Ampollados</h1><p class="lea
 /* campeones argentinos */
 let CP={y:'',v:'anio',g:'',c:''};
 const carData=()=>{const camps=REGS.filter(r=>r.k=='Campeonato'&&r.ev.length).sort((a,b)=>b.y-a.y);const T=[];
-  for(const r of camps)for(const e of r.ev){if(e.fase&&!/^Final A/.test(e.fase))continue;const x=e.cr.find(x=>x.p==1);if(!x)continue;T.push({r,e,x,y:r.y})}
+  for(const r of camps)for(const e of r.ev){if(e.fase&&!/^Final A/.test(e.fase))continue;const x=e.cr.filter(x=>x.p&&!(STCL[x.cl]||{}).ext&&!(STCL[x.cl]||{}).pais).sort((a,b)=>a.p-b.p)[0];if(!x)continue;T.push({r,e,x,y:r.y})}
   return {camps,T,ys:[...new Set(camps.map(r=>r.y))]}};
 const bcode=b=>BOATS[b]&&!BOATS[b].nc?b:(BOATS[b]?BOATS[b].n.slice(0,3):b);
 const crewCox=x=>(crewL(x)||'')+(x.cox?' · tim. '+coxL(x):'');

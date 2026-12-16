@@ -103,8 +103,9 @@ W('home',home_ld,'<h1>Ampollados · Resultados de remo argentino</h1><p>Todos lo
 W('resultados','', '<h1>Resultados de regatas de remo</h1><p>Resultados de todas las regatas de remo de Argentina: oficiales, promocionales, travesías, coastal e internacionales.</p>'+reglist)
 cars=[r for r in regl if r['k']=='Campeonato']
 cb=''
+EXTC={k for k,v in CL.items() if v.get('ext') or v.get('pais')}
 for r in cars:
-    cb+='<h2>Campeones argentinos '+r['d'][:4]+'</h2><ul>'+''.join('<li>'+E_(n)+': '+E_(cln(pod[0][1]))+' ('+', '.join('<a href="/remeros/'+E_(i)+'">'+E_(nn)+'</a>' for nn,i in pod[0][2])+')</li>' for n,f,pod in REGD[r['id']] if (not f or f.startswith('Final A')) and pod and pod[0][0]==1)+'</ul>'
+    cb+='<h2>Campeones argentinos '+r['d'][:4]+'</h2><ul>'+''.join('<li>'+E_(n)+': '+E_(cln(pa[0][1]))+' ('+', '.join('<a href="/remeros/'+E_(i)+'">'+E_(nn)+'</a>' for nn,i in pa[0][2])+')</li>' for n,f,pod in REGD[r['id']] for pa in [[z for z in pod if z[1] not in EXTC]] if (not f or f.startswith('Final A')) and pa)+'</ul>'
 W('campeones','','<h1>Campeones argentinos de remo</h1><p>Todos los ganadores del Campeonato Argentino de Remo, año por año: títulos por club, multicampeones y prueba por prueba.</p>'+cb)
 cl_list='<ul>'+''.join('<li><a href="/clubes/'+E_(c)+'">'+E_(cln(c))+'</a></li>' for c in sorted(clubs,key=lambda c:cln(c)) if 'clubes/'+c in meta)+'</ul>'
 W('clubes','','<h1>Clubes de remo de Argentina</h1><p>Resultados, medallas y remeros de cada club.</p>'+cl_list)
