@@ -2,13 +2,17 @@
 // y un resumen en HTML (para buscadores y vistas previas). Después la app lo reemplaza.
 import { ogImage } from './og.js';
 let META = null;
+let MV = null;
 const loadMeta = async (env, url) => { if (!META) { try { META = await (await env.ASSETS.fetch(new Request(url.origin + '/meta.json'))).json(); } catch (e) { META = {}; } } };
 const PAGES = new Set(['', 'resultados', 'campeones', 'rankings', 'clubes', 'seleccion', 'colabora']);
 // Remeros unificados por correcciones: URL vieja -> nueva
 const MOVED={'/remeros/pedro-dickson-barc':'/remeros/peter-dickson-barc'};
 export default {
   async fetch(req, env, ctx) {
-    { const u0=new URL(req.url); const to=MOVED[u0.pathname]; if(to) return Response.redirect(u0.origin+to,301); }
+    { const u0=new URL(req.url); const to=MOVED[u0.pathname]; if(to) return Response.redirect(u0.origin+to,301);
+      const mr=u0.pathname.match(/^\/remeros\/([^/]+)\/?$/);
+      if(mr){ if(!MV){ try{ MV=await (await env.ASSETS.fetch(new Request(u0.origin+'/moved.json'))).json(); }catch(e){ MV={}; } }
+        const nw=MV[decodeURIComponent(mr[1])]; if(nw) return Response.redirect(u0.origin+'/remeros/'+nw,301); } }
     const url = new URL(req.url);
     if (url.hostname === 'www.ampollados.com.ar') { url.hostname = 'ampollados.com.ar'; return Response.redirect(url.toString(), 301); }
     const og = url.pathname.match(/^\/og\/(remeros|clubes|regatas)\/([^/]+)\.png$/);
