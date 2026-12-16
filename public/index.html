@@ -160,6 +160,13 @@ textarea{font:14px/1.5 ui-monospace,Menlo,monospace;width:100%;min-height:220px;
 .seas{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;margin:12px 0 20px;padding-bottom:2px}.seas::-webkit-scrollbar{display:none}.seas a{flex:none}
 .seas a{padding:8px 14px;border-radius:20px;background:var(--panel);text-decoration:none;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
 .seas a.on{background:var(--water);color:#fff}
+#mdlg{border:0;border-radius:18px;padding:24px;max-width:min(92vw,420px);width:100%;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px #0006}
+#mdlg::backdrop{background:#0b1f3f99}
+#mdlg h2{margin:0 0 6px;font-size:22px}#mdlg p{margin:0 0 16px}
+#mdlg .mopts{display:grid;gap:10px}
+#mdlg .mopts a,#mdlg .mopts button{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font:600 16px Barlow,Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;background:light-dark(#edf2f9,#11264a);color:var(--ink)}
+#mdlg .mopts a,#mdlg .mopts button{border:1.5px solid light-dark(#c9d6ea,#2a4470)}#mdlg .mopts a.pri{background:var(--water);color:#fff;border-color:var(--water)}
+#mdlg .mx{position:absolute;top:10px;right:12px;background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--ink);min-width:44px;min-height:44px}
 .yr{display:grid;grid-template-columns:4em minmax(0,1fr) 3em;gap:10px;align-items:center;padding:4px 0}
 .yr div{height:18px;border-radius:4px;background:var(--cel)}
 .empty{text-align:center;padding:48px 16px;background:var(--panel);border-radius:12px}
@@ -516,7 +523,7 @@ const inCirc=(r,k)=>!k||circ(r)==k||(k=='coastal'&&!!r.co);
 const scoring=e=>!e.fase||/^(Final A|Serie)/.test(e.fase);
 
 /* estado */
-let AL={},STATIC=[],STCL={},DBREGS=[],DBCL={},REGS=[],DB=null,EDIT=false,IDX=null,SEASON=null,DRAFT=null,KT='';
+let AL={},STATIC=[],STCL={},DBREGS=[],DBCL={},REGS=[],DB=null,EDIT=false,IDX=null,SEASON=null,HIST=false,DRAFT=null,KT='';
 const CL=id=>{const b=STCL[id]||{},d=DBCL[id]||{};const s=d.s||b.s||String(id).toUpperCase();return {id,s,n:d.n||b.n||s,c:d.c||b.c||''}};
 const allClubs=()=>{const ids=new Set([...Object.keys(STCL),...Object.keys(DBCL)]);if(IDX)for(const {e} of IDX.evs)for(const x of e.cr)ids.add(x.cl);return [...ids].map(CL).sort((a,b)=>a.n.localeCompare(b.n))};
 const merge=()=>{const m={};for(const r of STATIC)m[r.id]={...JSON.parse(JSON.stringify(r)),src:'static'};for(const r of DBREGS){if(r.del){delete m[r.id];continue}m[r.id]={...JSON.parse(JSON.stringify(r)),src:m[r.id]?'edit':'db'}}REGS=Object.values(m)};
@@ -558,7 +565,7 @@ const cll=(id,eq)=>STCL[id]&&STCL[id].pais?'<span>'+esc(CL(id).n)+'</span>':'<a 
 const md=p=>p&&p<4?'<span class="m m'+p+'" aria-hidden="true"></span>':'';
 const A3='<small class="a3" title="Era el único bote anotado: ganó por Artículo 3 y la prueba no se corrió">Art. 3</small>';
 const pos=x=>x.p?md(x.med)+x.p+'º'+(x.a3?' '+A3:''):'<span class="mute">'+esc(x.st||'–')+'</span>';
-const seasons=(base)=>IDX.ys.length>1?'<div class="seas" role="group" aria-label="Temporada">'+IDX.ys.map(y=>'<a href="#'+base+'" data-y="'+y+'" class="'+(y==SEASON?'on':'')+'">'+y+'</a>').join('')+'</div>':'';
+const seasons=(base,h)=>IDX.ys.length>1?'<div class="seas" role="group" aria-label="Temporada">'+(h?'<a href="#'+base+'" data-y="0" class="'+(HIST?'on':'')+'">Histórico</a>':'')+IDX.ys.map(y=>'<a href="#'+base+'" data-y="'+y+'" class="'+(y==SEASON&&!(h&&HIST)?'on':'')+'">'+y+'</a>').join('')+'</div>':'';
 
 const emptyState=()=>'<div class="wrap"><div class="empty"><h2>Todavía no hay resultados cargados</h2><p>Los resultados aparecen acá apenas se cargan.</p>'+(EDIT?'<p><a href="#cargar">Ir al panel de carga</a></p>':'')+'</div></div>';
 /* ---------- ayudas ---------- */
@@ -589,7 +596,7 @@ const ICON={
   search:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
 
 /* ---------- curiosidades ---------- */
-const curios=y=>{const out=[];const evs=IDX.evs.filter(v=>v.r.y==y);
+const curios=y=>{const out=[];const evs=IDX.evs.filter(v=>!y||v.r.y==y),en=y?'en '+y:'en toda la historia cargada';
   let aj=null,pal=null,fast=null;
   for(const {r,e} of evs){if(!scoring(e)||circ(r)=='travesia'||circ(r)=='internacional')continue;const a=e.cr[0],b=e.cr[1];
     if(a&&a.p==1&&a.t!=null&&evDist(r,e)==2000&&(!fast||a.t<fast.a.t))fast={r,e,a};
@@ -601,14 +608,14 @@ const curios=y=>{const out=[];const evs=IDX.evs.filter(v=>v.r.y==y);
   if(pal)out.push({k:'La victoria más amplia',big:(pal.d>=60?fmt(pal.d).replace(/\.\d+$/,''):pal.d.toFixed(1).replace('.',',')+' s'),txt:nm(pal.a)+' ('+CL(pal.a.cl).s+') sacó esa ventaja en '+evName(pal.e)+', '+pal.r.n+'.',href:'#regata-'+pal.r.id});
   const st=IDX.list.map(o=>rstat(o,{y})).filter(s=>s.pr);
   const top=(f,flt)=>st.filter(flt||(()=>1)).sort((a,b)=>f(b)-f(a))[0];
-  const mr=top(s=>s.nreg*1000+s.pr);if(mr)out.push({k:'El que más regatas corrió',big:pl(mr.nreg,'regata','regatas'),txt:mr.o.n+' ('+CL(mr.o.cl).s+') estuvo en '+pl(mr.pr,'prueba','pruebas')+' en '+y+'.',href:'#remero-'+mr.o.id});
-  const mo=top(s=>s.m[0]*1000+s.m[1]*10+s.m[2]);if(mo&&mo.m[0])out.push({k:'Más primeros puestos',big:pl(mo.m[0],'oro','oros'),txt:mo.o.n+' ('+CL(mo.o.cl).s+') es quien más ganó en '+y+'.',href:'#remero-'+mo.o.id});
+  const mr=top(s=>s.nreg*1000+s.pr);if(mr)out.push({k:'El que más regatas corrió',big:pl(mr.nreg,'regata','regatas'),txt:mr.o.n+' ('+CL(mr.o.cl).s+') estuvo en '+pl(mr.pr,'prueba','pruebas')+' '+en+'.',href:'#remero-'+mr.o.id});
+  const mo=top(s=>s.m[0]*1000+s.m[1]*10+s.m[2]);if(mo&&mo.m[0])out.push({k:'Más primeros puestos',big:pl(mo.m[0],'oro','oros'),txt:mo.o.n+' ('+CL(mo.o.cl).s+') es quien más ganó '+en+'.',href:'#remero-'+mo.o.id});
   const vb=top(s=>s.boats.size*100+s.med);if(vb&&vb.boats.size>2)out.push({k:'El más versátil',big:pl(vb.boats.size,'tipo de bote','tipos de bote'),txt:vb.o.n+' remó en '+[...vb.boats].map(b=>BOATS[b]?BOATS[b].n.toLowerCase():b).join(', ')+'.',href:'#remero-'+vb.o.id});
   const tc=top(s=>s.cox,s=>s.cox>0);if(tc&&tc.cox>2)out.push({k:'El timonel con más pruebas',big:pl(tc.cox,'prueba','pruebas'),txt:tc.o.n+' ('+CL(tc.o.cl).s+') llevó el timón en '+pl(tc.reg.size,'regata','regatas')+'.',href:'#remero-'+tc.o.id});
   const pairs={};for(const {r,e} of evs)for(const x of e.cr){const ids=x.ids.filter(i=>i[0]!='~').sort();for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const k=ids[i]+'|'+ids[j];pairs[k]=(pairs[k]||0)+1}}
   const pp=Object.entries(pairs).sort((a,b)=>b[1]-a[1])[0];if(pp&&pp[1]>2){const [a,b]=pp[0].split('|');out.push({k:'La dupla inseparable',big:pl(pp[1],'bote compartido','botes compartidos'),txt:IDX.rw[a].n+' y '+IDX.rw[b].n+' son los que más veces remaron juntos.',href:'#remero-'+a})}
   const cr={};for(const s of st){if(isPais(s.o.cl))continue;(cr[s.o.cl]||(cr[s.o.cl]=new Set())).add(s.o.id)}const cm=Object.entries(cr).sort((a,b)=>b[1].size-a[1].size)[0];
-  if(cm)out.push({k:'El club con más remeros en el agua',big:pl(cm[1].size,'remero','remeros'),txt:CL(cm[0]).n+' llevó a la mayor cantidad de remeros distintos a las regatas de '+y+'.',href:'#club-'+cm[0]});
+  if(cm)out.push({k:'El club con más remeros en el agua',big:pl(cm[1].size,'remero','remeros'),txt:CL(cm[0]).n+' llevó a la mayor cantidad de remeros distintos a las regatas '+(y?'de '+y:'cargadas')+'.',href:'#club-'+cm[0]});
   const bg=REGS.filter(r=>r.y==y&&r.ev.length).sort((a,b)=>regInfo(b).botes-regInfo(a).botes)[0];if(bg){const I=regInfo(bg);out.push({k:'La regata más convocante',big:pl(I.botes,'bote','botes'),txt:bg.n+' juntó '+I.remeros+' remeros de '+I.clubes+' clubes.',href:'#regata-'+bg.id})}
   return out};
 const curCard=c=>'<a class="cur" href="'+esc(c.href)+'"><span class="k">'+esc(c.k)+'</span><b>'+esc(c.big)+'</b><span>'+esc(c.txt)+'</span></a>';
@@ -755,15 +762,15 @@ V.buscar=()=>{const top=IDX.list.filter(o=>!o.tim).map(o=>rstat(o,{y:SEASON})).f
 
 /* rankings */
 const RKT=[['remeros','Remeros'],['clubes','Clubes'],['records','Récords'],['curiosidades','Curiosidades']];
-V.rankings=()=>{const t=RK.t;let body='';
-  if(t=='remeros'){const k=RK.k||null;const rows=IDX.list.filter(o=>!o.tim).map(o=>rstat(o,{y:SEASON,k,c:RK.c||null,g:RK.g||null})).filter(s=>s.pr);
+V.rankings=()=>{const t=RK.t,Y=HIST?0:SEASON;let body='';
+  if(t=='remeros'){const k=RK.k||null;const rows=IDX.list.filter(o=>!o.tim).map(o=>rstat(o,{y:Y,k,c:RK.c||null,g:RK.g||null})).filter(s=>s.pr);
     const key={oro:s=>s.m[0]*1e6+s.m[1]*1e3+s.m[2],med:s=>s.med*1e6+s.m[0]*1e3+s.m[1],pt:s=>s.pt*1e3+s.m[0],reg:s=>s.nreg*1e3+s.pr}[RK.m];
     const l=rows.filter(s=>RK.m=='reg'||s.pt||s.med).sort((a,b)=>key(b)-key(a)).slice(0,50);
-    const cats=CATS.filter(c=>IDX.evs.some(v=>v.r.y==SEASON&&v.e.c==c.k));
+    const cats=CATS.filter(c=>IDX.evs.some(v=>(!Y||v.r.y==Y)&&v.e.c==c.k));
     body=tabs('rk','k',RK.k,[...CIRC.map(c=>[c.k,c.n]),['','Todos los circuitos']])+'<div class="row">'+tabs('rk','g',RK.g,[['','Todos'],['M','Varones'],['F','Mujeres'],['X','Mixto']])+'<label class="inl" for="rk-c"><span class="sr">Categoría</span><select id="rk-c"><option value="">Todas las categorías</option>'+cats.map(c=>'<option value="'+c.k+'"'+(c.k==RK.c?' selected':'')+'>'+c.n+'</option>').join('')+'</select></label><label class="inl" for="rk-m"><span class="sr">Ordenar por</span><select id="rk-m">'+[['oro','Ordenar por oros'],['med','Ordenar por medallas'],['pt','Ordenar por puntos'],['reg','Ordenar por regatas']].map(([v,n])=>'<option value="'+v+'"'+(v==RK.m?' selected':'')+'>'+n+'</option>').join('')+'</select></label></div>'+
     
     (l.length?'<div class="scroll"><table class="rank"><thead><tr><th>#</th><th>Remero</th><th class="n">'+md(1)+'</th><th class="n">'+md(2)+'</th><th class="n">'+md(3)+'</th><th class="n pts">Pts</th><th class="n">Reg.</th></tr></thead><tbody>'+l.map((s,i)=>'<tr><td class="pos">'+(i+1)+'</td><td><a href="#remero-'+esc(s.o.id)+'"><b>'+esc(s.o.n)+'</b></a><br><span class="mute small">'+esc(CL(s.o.cl).s)+' · '+esc(catName(s.o.c))+'</span></td><td class="n'+(RK.m=='oro'?' on':'')+'">'+s.m[0]+'</td><td class="n">'+s.m[1]+'</td><td class="n">'+s.m[2]+'</td><td class="n'+(RK.m=='pt'?' on':'')+'">'+s.pt+'</td><td class="n'+(RK.m=='reg'?' on':'')+'">'+s.nreg+'</td></tr>').join('')+'</tbody></table></div><p class="mute small">Los 50 primeros. Medallas: puestos 1 a 3 en finales A y series. Puntos: 7, 5, 4, 3, 2 y 1.</p>':'<p class="mute">No hay remeros con esos filtros.</p>')}
-  else if(t=='clubes'){const k=RK.k||null;const rk=clubPts(SEASON,RK.g||null,k).filter(c=>(k=='internacional'||!isPais(c.id))&&c.nb);
+  else if(t=='clubes'){const k=RK.k||null;const rk=clubPts(Y,RK.g||null,k).filter(c=>(k=='internacional'||!isPais(c.id))&&c.nb);
     body=tabs('rk','k',RK.k,[...CIRC.map(c=>[c.k,c.n]),['','Todos los circuitos']])+tabs('rk','g',RK.g,[['','Todos'],['M','Varones'],['F','Mujeres'],['X','Mixto']])+
     '<div class="scroll"><table class="rank"><thead><tr><th>#</th><th>'+(k=='internacional'?'País':'Club')+'</th><th class="n">'+md(1)+'</th><th class="n">'+md(2)+'</th><th class="n">'+md(3)+'</th><th class="n">Botes</th><th class="n pts">Pts</th></tr></thead><tbody>'+rk.map((c,i)=>'<tr><td class="pos">'+(i+1)+'</td><td><a href="#club-'+esc(c.id)+'"><b>'+esc(c.n)+'</b></a></td><td class="n">'+c.m[0]+'</td><td class="n">'+c.m[1]+'</td><td class="n">'+c.m[2]+'</td><td class="n">'+c.nb+'</td><td class="n on">'+c.pt+'</td></tr>').join('')+'</tbody></table></div><p class="mute small">No es el ranking oficial de la AARA. <a href="#vsc-">Compará dos clubes →</a></p>'}
   else if(t=='records'){const ds=[...new Set(IDX.evs.filter(v=>circ(v.r)!='travesia'&&scoring(v.e)).map(v=>evDist(v.r,v.e)).filter(d=>d&&d<=3000))].sort((a,b)=>b-a);if(!ds.includes(+RK.d))RK.d=String(ds[0]||2000);
@@ -772,8 +779,8 @@ V.rankings=()=>{const t=RK.t;let body='';
     const byC={};for(const v of l){(byC[v.e.c]||(byC[v.e.c]=[])).push(v)}
     body='<p class="mute">El tiempo ganador más rápido de cada bote, rama y categoría entre las regatas cargadas.</p>'+tabs('rk','d',RK.d,ds.map(d=>[String(d),dist(d)]))+Object.entries(byC).map(([c,vs])=>'<h3 class="month">'+esc(catName(c))+'</h3><div class="reclist">'+vs.map(({r,e,x})=>'<div class="rec1"><span><b>'+esc((BOATS[e.b]?BOATS[e.b].n:e.b)+' '+(G[e.g]||'').toLowerCase()+(e.x?' · '+e.x:''))+'</b><br><span class="crew small">'+(crewL(x)||esc(CL(x.cl).n))+'</span><br><span class="mute small">'+cll(x.cl,x.eq)+' · <a href="#regata-'+esc(r.id)+'">'+esc(r.n)+'</a></span></span><b class="t">'+fmt(x.t)+'</b></div>').join('')+'</div>').join('')}
   else if(t=='campeones')body=historial();
-  else body='<div class="grid curs">'+curios(SEASON).map(curCard).join('')+'</div>';
-  return '<div class="wrap"><h1>Rankings</h1>'+seasons('rankings')+tabs('rk','t',t,RKT)+'<div class="rkbody">'+body+'</div></div>'};
+  else body='<div class="grid curs">'+curios(Y).map(curCard).join('')+'</div>';
+  return '<div class="wrap"><h1>Rankings'+(HIST?' históricos':'')+'</h1>'+seasons('rankings',1)+(HIST?'<p class="mute">Suma todas las temporadas cargadas, de '+IDX.ys[IDX.ys.length-1]+' a '+IDX.ys[0]+'.</p>':'')+tabs('rk','t',t,RKT)+'<div class="rkbody">'+body+'</div></div>'};
 const historial=()=>{const camps=REGS.filter(r=>r.k=='Campeonato'&&r.ev.length);if(!camps.length)return '<p class="mute">Todavía no hay Campeonatos Argentinos cargados.</p>';
   const ys=[...new Set(camps.map(r=>r.y))].sort((a,b)=>b-a);const rows={};
   for(const r of camps)for(const e of r.ev){if(!scoring(e))continue;const x=e.cr.filter(x=>x.p&&!(STCL[x.cl]||{}).ext&&!(STCL[x.cl]||{}).pais).sort((a,b)=>a.p-b.p)[0];if(!x)continue;const k=[e.b,e.g,e.c,e.x].join('|');(rows[k]||(rows[k]={e,w:{}})).w[r.y]={x,r}}
@@ -873,7 +880,7 @@ V.seleccion=()=>{const ints=REGS.filter(r=>circ(r)=='internacional'&&r.y==SEASON
 
 /* panel de carga */
 const EJ='prueba;fase;bote;categoria;rama;distancia;cancha;club;puesto;tiempo;remeros;timonel\n1;Final A;1x;Senior;V;2000;3;BARC;1;7:02.4;Juan Pérez;\n1;Final A;1x;Senior;V;2000;2;TBC;2;7:05.1;Martín Gómez;\n2;Serie 1;4x;Sub 16;D;1000;1;CRLP;1;;Ana Ruiz / Sofía Paz / Lucía Sosa / Clara Vega;\n2;Serie 1;4x;Sub 16;D;1000;2;CCI;N/P;;Paula Díaz / Julieta Sanz / Abril Mora / Pilar Gil;';
-const EJT='prueba;fase;bote;categoria;rama;distancia;cancha;club;puesto;tiempo;remeros;timonel\n1;;X;Mayores;V;12000;;BARC;;1:02:15.4;Juan Pérez / Tomás Gil;\n1;;X;Mayores;V;12000;;TBC;;1:04:02.0;Martín Gómez / Lucas Ríos;\n2;;X;Veteranos;D;12000;;CNZ;;1:15:30.8;Ana Ruiz / Sofía Paz;';
+const EJT='prueba;fase;bote;categoria;rama;distancia;cancha;club;puesto;tiempo;remeros;timonel\n1;;X;Mayores;V;18000;;BARC;;1:32:15.4;Juan Pérez / Tomás Gil;\n1;;X;Mayores;V;18000;;TBC;;1:34:02.0;Martín Gómez / Lucas Ríos;\n2;;X;Veteranos;D;18000;;CNZ;;1:45:30.8;Ana Ruiz / Sofía Paz;';
 const catOf=s=>{const n=norm(s).replace(/\s/g,'');const m={sub12:'s12',s12:'s12',sub14:'s14',s14:'s14',sub16:'s16',s16:'s16',sub18:'s18',s18:'s18',me:'men',menor:'men',menores:'men',j:'jun',junior:'jun',juniors:'jun',nov:'nov',novicio:'nov',novicios:'nov',b:'b',categoriab:'b',libre:'lib',lib:'lib',senior:'sen',sen:'sen','':'sen',master:'mas',mas:'mas',pr:'pr',adaptado:'pr'};const k=CATS.find(c=>norm(c.n).replace(/\s/g,'')==n);return k?k.k:m[n]};
 const ramaOf=s=>{const n=norm(s);if(['v','varones','m','masculino','hombres','h'].includes(n))return 'M';if(['d','damas','mujeres','f','w','femenino'].includes(n))return 'F';if(['x','mixto'].includes(n))return 'X'};
 const timeOf=s=>{s=String(s||'').trim().replace(',','.');if(!s)return null;const p=s.split(':');if(p.length<2||p.length>3||p.some(x=>x===''||isNaN(+x)))return NaN;const v=p.reduce((a,x)=>a*60+(+x),0);return Math.round(v*100)/100};
@@ -914,7 +921,7 @@ const preview=()=>{const p=parseCSV(val('c-csv'));if(!val('c-csv'))return p;
   out('c-out',p.errs.some(e=>!/se guarda igual/.test(e))?'err':'ok',(p.errs.length?'<b>Revisá:</b><br>'+p.errs.map(esc).join('<br>')+'<br><br>':'')+(sum?'<b>Se van a guardar:</b><br>'+sum:'')+(p.newcl.length?'<br><br>Clubes nuevos: '+p.newcl.map(esc).join(', ')+'. Completalos en el paso 4.':''));return p};
 const handlers={
   'b-ej':()=>{document.getElementById('c-csv').value=EJ},
-  'b-ejt':()=>{document.getElementById('c-csv').value=EJT;document.getElementById('c-k').value='Travesía';document.getElementById('c-m').value=12000},
+  'b-ejt':()=>{document.getElementById('c-csv').value=EJT;document.getElementById('c-k').value='Travesía';document.getElementById('c-m').value=18000},
   'b-prev':()=>preview(),
   'b-save':async(b)=>{const n=val('c-n'),d=val('c-d');if(!n||!d)return out('c-out','err','Completá al menos el nombre y la fecha.');
     const p=preview();if(p.errs.some(e=>!/se guarda igual/.test(e)))return;
@@ -993,14 +1000,22 @@ main.addEventListener('change',e=>{const t=e.target;
 });
 document.addEventListener('click',e=>{const s=e.target.closest('[data-share]');if(s){e.preventDefault();const u='https://ampollados.com.ar'+location.pathname,t=document.title;track('share',{method:navigator.share?'nativo':'copiar',content_type:s.dataset.share,item_id:location.pathname});
   if(navigator.share)navigator.share({title:t,url:u}).catch(()=>{});else navigator.clipboard.writeText(u).then(()=>{s.textContent='¡Link copiado!';setTimeout(()=>s.textContent='Compartir perfil',2000)}).catch(()=>{});return}
-  const ml=e.target.closest('a[href^="mailto:"]');if(ml)track('colaborar',{asunto:(decodeURIComponent((ml.href.match(/subject=([^&]*)/)||[])[1]||'')).split(' · ')[0]});},true);
+  const ml=e.target.closest('a[href^="mailto:"]');if(ml&&!ml.dataset.raw){e.preventDefault();track('colaborar',{asunto:(decodeURIComponent((ml.href.match(/subject=([^&]*)/)||[])[1]||'')).split(' · ')[0]});mailDlg(ml.href)}},true);
+const mailDlg=h=>{const q=new URLSearchParams(h.split('?')[1]||''),su=q.get('subject')||'',bo=q.get('body')||'',E=encodeURIComponent;
+  let d=document.getElementById('mdlg');if(!d){d=document.createElement('dialog');d.id='mdlg';document.body.appendChild(d);d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('.mx'))d.close();const c=ev.target.closest('[data-copy]');if(c){navigator.clipboard.writeText(c.dataset.copy).then(()=>{c.textContent='¡Copiado!';setTimeout(()=>c.textContent=c.dataset.lbl,2000)}).catch(()=>{})}})}
+  const cp=(t,l)=>'<button type="button" data-copy="'+esc(t)+'" data-lbl="'+l+'">'+l+'</button>';
+  d.innerHTML='<button type="button" class="mx" aria-label="Cerrar">×</button><h2>Escribinos</h2><p class="mute">Elegí cómo mandar el mail a <b>'+MAIL+'</b>. Si tenés un archivo o una foto, adjuntalo ahí.</p><div class="mopts">'+
+    '<a class="pri" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to='+E(MAIL)+'&su='+E(su)+'&body='+E(bo)+'">Abrir en Gmail</a>'+
+    '<a target="_blank" rel="noopener" href="https://outlook.live.com/mail/0/deeplink/compose?to='+E(MAIL)+'&subject='+E(su)+'&body='+E(bo)+'">Abrir en Outlook / Hotmail</a>'+
+    '<a data-raw="1" href="'+esc(h)+'">Usar la app de mail del celu o la compu</a>'+cp(MAIL,'Copiar la dirección')+'</div>';
+  d.showModal();d.querySelector('.pri').focus()};
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');
   if(f){e.preventDefault();const [ns,k,...v]=f.dataset.f.split(':');ST[ns][k]=v.join(':');const href=f.getAttribute('href');
     if(href&&H2P(href)!=location.pathname){NAV(href);return}
     if(ns=='rf'){const r=curReg();if(r){for(const a of f.parentNode.querySelectorAll('a')){const on=a===f;a.classList.toggle('on',on);a.setAttribute('aria-selected',on)}document.getElementById('evs').innerHTML=regList(r);return}}
     const y=window.scrollY;render();window.scrollTo(0,y);return}
   const j=e.target.closest('[data-jump]');if(j){e.preventDefault();document.getElementById(j.dataset.jump).scrollIntoView({behavior:'smooth'});return}
-  const a=e.target.closest('[data-y]');if(a){e.preventDefault();SEASON=+a.dataset.y;NAV(a.getAttribute('href'));return}
+  const a=e.target.closest('[data-y]');if(a){e.preventDefault();if(+a.dataset.y){SEASON=+a.dataset.y;HIST=false}else HIST=true;NAV(a.getAttribute('href'));return}
   if(!main.contains(e.target))return;
   const b=e.target.closest('button');if(!b)return;
   if(handlers[b.id])return handlers[b.id](b);
