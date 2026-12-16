@@ -20,7 +20,7 @@ def norm(ev):
         f=re.sub(r'\s+',' ',f).strip()
         cr=[]
         for x in e['cr']:
-            x['cl']={'crm':'crmer','bc':'bigornia'}.get(x['cl'],x['cl'])
+            x['cl']={'crm':'crmer','bc':'bigornia','etrt':'tupa','ectrt':'tupa','actrt':'tupa','mt':'emrt','arc':'barc','rc':'prc','caa':'caaa'}.get(x['cl'],x['cl'])
             o={'cl':x['cl'],'l':x.get('l',''),'t':x['t'],'p':x['p'],'rw':x['rw']}
             if x.get('cox'):o['cox']=x['cox']
             st=x.get('st') or ''
@@ -29,10 +29,13 @@ def norm(ev):
             cr.append(o)
         out.append({'n':e['n'] if isinstance(e['n'],int) else int(re.sub(r'\D','',str(e['n'])) or 0),'b':e['b'],'c':e['c'],'g':e['g'],'x':e['x'],'fase':f,'m':e['m'],'cr':cr})
     return out
-ids=[]
-for f,id_,n,d,p,k in REG:
-    ev,bad=run(S+f);ev=norm(ev)
-    R={'id':id_,'n':n,'d':d,'p':p,'m':2000,'k':k,'fuente':SRC,'ev':ev}
-    json.dump(R,open('/home/claude/rcar/out/'+id_+'.json','w'),ensure_ascii=False,separators=(',',':'))
-    ids.append(id_);print(id_,len(ev),sum(len(e['cr']) for e in ev),'bad',len(bad),collections.Counter(x['cl'] for e in ev for x in e['cr']).most_common(40))
-open('/tmp/ids17.txt','w').write(' '.join(ids))
+def main():
+  ids=[]
+  for f,id_,n,d,p,k in REG:
+      ev,bad=run(S+f);ev=norm(ev)
+      R={'id':id_,'n':n,'d':d,'p':p,'m':2000,'k':k,'fuente':SRC,'ev':ev}
+      json.dump(R,open('/home/claude/rcar/out/'+id_+'.json','w'),ensure_ascii=False,separators=(',',':'))
+      ids.append(id_);print(id_,len(ev),sum(len(e['cr']) for e in ev),'bad',len(bad),collections.Counter(x['cl'] for e in ev for x in e['cr']).most_common(40))
+  open('/tmp/ids17.txt','w').write(' '.join(ids))
+
+if __name__=='__main__':main()

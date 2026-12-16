@@ -2,8 +2,17 @@ import sys,re,json
 sys.path.insert(0,'/home/claude/r26/py')
 import prog,pdfplumber
 from pdfplumber.page import Page
-prog.HEAD2=re.compile(r'Prueba Nro\.\s*(\w+)\s+(?:((?:Serie|Final|Repechaje|Semifinal)\b[^H\d(]*?(?:\d+|[A-Z])?)\s+)?(?:(?:Hora[:.]?\s*)?\d{1,2}:\d{2}\s*|\d{1,2}/\d{1,2}/\d{4}\s*)*\([^)]*\)\s*(.+?)\s+(\d{3,4})\s*m\b',re.I)
+prog.HEAD2=re.compile(r'Prueba\s*Nro\.?\s*(\w+)\s+(?:((?:Serie|Final|Repechaje|Semifinal|Eliminatoria)\s*"?[A-Z0-9]?"?(?:\s+\d+)?(?:\s+Categ[^(\d]*?(?=\s+\d|\s+\())?)\s+)?[^(]*?\(([^)]*)\)\s*(.+?)\s+(\d{3,4})\s*m\b',re.I)
 prog.desc2=prog.desc
+class _H:
+    def __init__(s,r):s.r=r
+    def search(s,t):
+        m=s.r.search(t)
+        if not m:return None
+        class M:
+            def groups(_):return (m[1],(m[2] or '').replace('"',''),m[4],m[5])
+        return M()
+prog.HEAD2=_H(prog.HEAD2)
 def dec(s):
     if s is None:return ''
     if any(ord(c)>0xFF for c in s):

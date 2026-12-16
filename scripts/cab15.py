@@ -4,7 +4,7 @@ from oldtrav import CODE,fixname
 f='/home/claude/r17/src/TBC-CABECERA-2015.pdf'
 txt=subprocess.run(['pdftotext','-layout',f,'-'],capture_output=True,text=True).stdout
 CLS=['CRT/CSF','Parana RC','ESC TUPÁ','C. Regatas Rosario','Esc. Tupa','ATLANTIS','BIGORNIA','C. Mendoza','CRLP','CNZ','CSF','CRT','CRLM','TBC','CCI','PNA','BARC','CRR','CNMP','CBC','NRC','CNH','CRA','RCA','CRHA','CRE','CSBA','LCR','CRSN','CMR','CNET','CRAB','CRL','EMRT','CRSF','CRAlb']
-CM={'Parana RC':'prc','ESC TUPÁ':'actrt','C. Regatas Rosario':'crr','ATLANTIS':'caaa','BIGORNIA':'bigornia','Esc. Tupa':'actrt','PNA':'pna','CSBA':'csdba','LCR':'crl','CRAlb':'cralb','C. Mendoza':'cmr'}
+CM={'Parana RC':'prc','ESC TUPÁ':'tupa','C. Regatas Rosario':'crr','ATLANTIS':'caaa','BIGORNIA':'bigornia','Esc. Tupa':'tupa','PNA':'pna','CSBA':'csdba','LCR':'crl','CRAlb':'cralb','C. Mendoza':'cmr'}
 cre='|'.join(re.escape(c) for c in sorted(CLS,key=len,reverse=True))
 R=re.compile(r'^\s*(\d+)\s+(.+?)\s+('+cre+r')\s+(.+?)\s*$')
 rows=[];bad=[]
