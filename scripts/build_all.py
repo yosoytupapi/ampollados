@@ -3,9 +3,17 @@ sys.path.insert(0,'/home/claude/r26/py');sys.path.insert(0,'/home/claude/trav/py
 import trav as T,oldtrav,cab2
 S='/home/claude/trav/src/';O='/home/claude/rcar/out/'
 SRC='Calendario de Remo de Primera (resultadosregatas.blogspot.com), resultados publicados por el organizador'
-MAPC={'crm':'crmer','mt':'emrt','lacr':'crl','lcr':'crl','csba':'csdba','escuelas técnicas raggio':'raggio','cral':'cral'}
+MAPC={'cral':'cralb','crm':'crmer','mt':'emrt','lacr':'crl','lcr':'crl','csba':'csdba','escuelas técnicas raggio':'raggio','cral':'cral'}
 # (clave, id, nombre, fecha, lugar, parser)
-L=[('2017-nrc','travesia-nrc-2017','Travesía Copa Nahuel Rowing Club','2017-03-19','Tigre','xls'),
+L=[('2016-nrc','travesia-nrc-2016','Travesía Copa Nahuel Rowing Club','2016-03-20','Tigre','old'),
+('2016-cra','travesia-cra-2016','Travesía Copa Club de Regatas América','2016-05-15','Tigre','old'),
+('2016-barc','travesia-barc-2016','Travesía BARC · Copa Miguel Estévez','2016-05-22','Tigre','old'),
+('2016-tbc','travesia-tbc-2016','Travesía Tigre Boat Club · Copa Edward','2016-06-12','Tigre','old'),
+('2016-csba','vuelta-isla-victoria-2016','Vuelta Isla Victoria (Club Suizo)','2016-07-10','Tigre','old'),
+('2016-crlm','travesia-crlm-2016','Travesía CRLM · Vuelta Grande','2016-08-14','Tigre','old'),
+('2016-cci','zarate-tigre-2016','Regata Zárate-Tigre (CCI)','2016-10-09','Tigre','old'),
+('2016-rca','travesia-rca-2016','Travesía RCA · Copa Mono Villa','2016-11-27','Tigre','old'),
+('2017-nrc','travesia-nrc-2017','Travesía Copa Nahuel Rowing Club','2017-03-19','Tigre','xls'),
 ('2017-cra','travesia-cra-2017','Travesía Copa Club de Regatas América','2017-04-23','Tigre','old'),
 ('2017-barc','travesia-barc-2017','Travesía BARC · Copa Miguel Estévez','2017-05-21','Tigre','xls'),
 ('2017-tbc','travesia-tbc-2017','Travesía Tigre Boat Club · Copa Edward','2017-06-11','Tigre','old'),
