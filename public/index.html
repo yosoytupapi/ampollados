@@ -804,7 +804,7 @@ V.colabora=()=>'<div class="wrap"><h1>Colaborá con Ampollados</h1><p class="lea
   '<p style="margin-top:20px">Escribinos a <a href="'+mailto('Hola Ampollados')+'"><b>'+MAIL+'</b></a>. Si mandás archivos, decinos de qué regata y año son.</p></div>';
 
 /* campeones argentinos */
-let CP={y:'',v:'anio',g:'',c:''};
+let CP={y:'',v:'anio',g:'',c:'',mv:'clubes'};
 const carData=()=>{const camps=REGS.filter(r=>r.k=='Campeonato'&&r.ev.length).sort((a,b)=>b.y-a.y);const T=[];
   for(const r of camps)for(const e of r.ev){if(e.fase&&!/^Final A/.test(e.fase))continue;const x=e.cr.filter(x=>x.p&&!(STCL[x.cl]||{}).ext&&!(STCL[x.cl]||{}).pais).sort((a,b)=>a.p-b.p)[0];if(!x)continue;T.push({r,e,x,y:r.y})}
   return {camps,T,ys:[...new Set(camps.map(r=>r.y))]}};
@@ -816,7 +816,7 @@ V.campeones=()=>{const D=carData();if(!D.T.length)return '<div class="wrap"><h1>
   const y=+CP.y&&D.ys.includes(+CP.y)?+CP.y:D.ys[0];let body='';
   const all={};for(const v of D.T)all[v.x.cl]=(all[v.x.cl]||0)+1;const top=Object.entries(all).sort((a,b)=>b[1]-a[1])[0];
   const hero='<div class="carhero"><h1>Campeones argentinos</h1><p>Los ganadores del Campeonato Argentino de Remo, año por año.</p><div class="chn"><div><b>'+D.ys.length+'</b><span>campeonatos</span></div><div><b>'+D.T.length+'</b><span>títulos</span></div><div><b>'+esc(CL(top[0]).s)+'</b><span>el más ganador ('+top[1]+')</span></div></div></div>';
-  const tabsH=tabs('cp','v',CP.v,[['anio','Por año'],['historial','Por prueba'],['clubes','Clubes'],['remeros','Multicampeones']]);
+  const tabsH=tabs('cp','v',CP.v,[['anio','Por año'],['historial','Por prueba'],['clubes','Clubes'],['remeros','Multicampeones'],['medallero','Medallero histórico']]);
   if(CP.v=='anio'){const la=D.T.filter(v=>v.y==y);const tit={};for(const v of la)tit[v.x.cl]=(tit[v.x.cl]||0)+1;const tl=Object.entries(tit).sort((a,b)=>b[1]-a[1]);const r=D.camps.find(r=>r.y==y);
     const gt=gTabs(la,v=>v.e.g);const l=la.filter(v=>!CP.g||v.e.g==CP.g);const cats=CATS.filter(c=>l.some(v=>v.e.c==c.k));
     body='<div class="seas">'+D.ys.map(z=>'<a href="#campeones" data-f="cp:y:'+z+'" class="'+(z==y?'on':'')+'">'+z+'</a>').join('')+'</div>'+
@@ -826,6 +826,15 @@ V.campeones=()=>{const D=carData();if(!D.T.length)return '<div class="wrap"><h1>
     '<p class="mute small">'+la.length+' títulos en juego · '+tl.length+' clubes campeones</p>'+
     '<div class="carf">'+gt+(cats.length>1?'<div class="jumps">'+cats.map(c=>'<a href="#car-'+c.k+'" data-jump="car-'+c.k+'">'+esc(c.n)+'</a>').join('')+'</div>':'')+'</div>'+
     cats.map(c=>'<section class="csec" id="car-'+c.k+'"><h2>'+esc(c.n)+' <small>'+l.filter(v=>v.e.c==c.k).length+'</small></h2><div class="ccards">'+l.filter(v=>v.e.c==c.k).sort((a,b)=>EVORD(a.e)-EVORD(b.e)).map(champCard).join('')+'</div></section>').join('')}
+  else if(CP.v=='medallero'){const C={},W={};
+    for(const r of D.camps)for(const e of r.ev){if(e.fase&&!/^Final A/.test(e.fase)||!scoring(e))continue;const pod=e.cr.filter(x=>x.p&&!(STCL[x.cl]||{}).ext&&!(STCL[x.cl]||{}).pais).sort((a,b)=>a.p-b.p).slice(0,3);
+      pod.forEach((x,i)=>{if(x.cl&&x.cl!='sd'){const c=C[x.cl]||(C[x.cl]={m:[0,0,0],ys:new Set()});c.m[i]++;c.ys.add(r.y)}if(x.np)return;for(const id of (x.ids||[])){if(!IDX.rw[id])continue;const w=W[id]||(W[id]={m:[0,0,0],ys:new Set()});w.m[i]++;w.ys.add(r.y)}})}
+    const ord=(a,b)=>b[1].m[0]-a[1].m[0]||b[1].m[1]-a[1].m[1]||b[1].m[2]-a[1].m[2];const sub=CP.mv=='remeros'?'remeros':'clubes';
+    const sw=tabs('cp','mv',sub,[['clubes','Clubes'],['remeros','Remeros']]);const th='<th class="n">'+md(1)+'</th><th class="n">'+md(2)+'</th><th class="n">'+md(3)+'</th><th class="n">Total</th>';const td=m=>'<td class="n on">'+m[0]+'</td><td class="n">'+m[1]+'</td><td class="n">'+m[2]+'</td><td class="n">'+(m[0]+m[1]+m[2])+'</td>';
+    const yr=D.ys.length?D.ys[D.ys.length-1]+' a '+D.ys[0]:'';
+    if(sub=='clubes'){const l=Object.entries(C).sort(ord);body='<p class="mute">Oros, platas y bronces de cada club en las finales A de los '+D.ys.length+' Campeonatos Argentinos cargados ('+yr+'). Cuentan solo los botes argentinos.</p>'+sw+'<div class="scroll"><table class="rank"><thead><tr><th>#</th><th>Club</th>'+th+'</tr></thead><tbody>'+l.map(([c,v],i)=>'<tr><td class="pos">'+(i+1)+'</td><td><a href="#club-'+esc(c)+'"><b>'+esc(CL(c).n)+'</b></a><br><span class="mute small">'+esc(CL(c).s)+' · '+v.ys.size+' '+(v.ys.size==1?'campeonato con medallas':'campeonatos con medallas')+'</span></td>'+td(v.m)+'</tr>').join('')+'</tbody></table></div>'}
+    else{const all=Object.entries(W);const gt=gTabs(all,([id])=>IDX.rw[id].g);const l=all.filter(([id])=>!CP.g||IDX.rw[id].g==CP.g).sort((a,b)=>ord(a,b)||a[0].localeCompare(b[0])).slice(0,100);
+      body='<p class="mute">Los remeros con más medallas en finales A de Campeonatos Argentinos ('+yr+'). Los 100 primeros.</p>'+sw+gt+'<div class="scroll"><table class="rank"><thead><tr><th>#</th><th>Remero</th>'+th+'</tr></thead><tbody>'+l.map(([id,v],i)=>'<tr><td class="pos">'+(i+1)+'</td><td>'+rl(id)+'<br><span class="mute small">'+esc(CL(IDX.rw[id].cl).s)+' · '+[...v.ys].sort((a,b)=>a-b).join(', ')+'</span></td>'+td(v.m)+'</tr>').join('')+'</tbody></table></div>'}}
   else if(CP.v=='clubes'){const M={};for(const v of D.T){const m=M[v.x.cl]||(M[v.x.cl]={t:0});m[v.y]=(m[v.y]||0)+1;m.t++}
     const l=Object.entries(M).filter(([c])=>c&&c!='sd').sort((a,b)=>b[1].t-a[1].t);const mx=Math.max(...l.map(([,m])=>Math.max(...D.ys.map(z=>m[z]||0))));const ys=[...D.ys].reverse();
     body='<p class="mute">Títulos ganados en cada Campeonato Argentino. Cuanto más oscuro el casillero, más títulos ese año.</p><div class="heat hyrs" style="grid-template-columns:repeat('+ys.length+',1fr)">'+ys.map(z=>'<span>'+String(z).slice(2)+'</span>').join('')+'</div><ol class="clist">'+l.map(([c,m],i)=>'<li><a class="clh" href="#club-'+esc(c)+'"><span class="cr">'+(i+1)+'</span><span class="badge">'+esc(CL(c).s)+'</span><span class="cn">'+esc(CL(c).n)+'</span><b class="ctot">'+m.t+'</b></a><div class="heat" style="grid-template-columns:repeat('+ys.length+',1fr)">'+ys.map(z=>{const n=m[z]||0;return '<span title="'+z+': '+n+'" class="'+(n/mx>.4?'dk':'')+'" style="--h:'+(n?(.15+.85*n/mx).toFixed(2):0)+'"><b>'+(n||'')+'</b></span>'}).join('')+'</div></li>').join('')+'</ol>'}
