@@ -810,7 +810,7 @@ V.colabora=()=>'<div class="wrap"><h1>Colaborá con Ampollados</h1><p class="lea
 /* campeones argentinos */
 let CP={y:'',v:'anio',g:'',c:'',mv:'clubes'};
 const carData=()=>{const camps=REGS.filter(r=>r.k=='Campeonato'&&r.ev.length).sort((a,b)=>b.y-a.y);const T=[];
-  for(const r of camps)for(const e of r.ev){if(e.fase&&!/^Final A/.test(e.fase))continue;const x=e.cr.filter(x=>x.p&&!(STCL[x.cl]||{}).ext&&!(STCL[x.cl]||{}).pais).sort((a,b)=>a.p-b.p)[0];if(!x)continue;T.push({r,e,x,y:r.y})}
+  for(const r of camps)for(const e of r.ev){if(e.fase&&!/^Final A/.test(e.fase))continue;if(/Intermedia/.test(e.x||''))continue;const x=e.cr.filter(x=>x.p&&!(STCL[x.cl]||{}).ext&&!(STCL[x.cl]||{}).pais).sort((a,b)=>a.p-b.p)[0];if(!x)continue;T.push({r,e,x,y:r.y})}
   return {camps,T,ys:[...new Set(camps.map(r=>r.y))]}};
 const bcode=b=>BOATS[b]&&!BOATS[b].nc?b:(BOATS[b]?BOATS[b].n.slice(0,3):b);
 const crewCox=x=>(crewL(x)||'')+(x.cox?' · tim. '+coxL(x):'');
@@ -831,7 +831,7 @@ V.campeones=()=>{const D=carData();if(!D.T.length)return '<div class="wrap"><h1>
     '<div class="carf">'+gt+(cats.length>1?'<div class="jumps">'+cats.map(c=>'<a href="#car-'+c.k+'" data-jump="car-'+c.k+'">'+esc(c.n)+'</a>').join('')+'</div>':'')+'</div>'+
     cats.map(c=>'<section class="csec" id="car-'+c.k+'"><h2>'+esc(c.n)+' <small>'+l.filter(v=>v.e.c==c.k).length+'</small></h2><div class="ccards">'+l.filter(v=>v.e.c==c.k).sort((a,b)=>EVORD(a.e)-EVORD(b.e)).map(champCard).join('')+'</div></section>').join('')}
   else if(CP.v=='medallero'){const C={},W={};
-    for(const r of D.camps)for(const e of r.ev){if(e.fase&&!/^Final A/.test(e.fase)||!scoring(e))continue;const pod=e.cr.filter(x=>x.p&&!(STCL[x.cl]||{}).ext&&!(STCL[x.cl]||{}).pais).sort((a,b)=>a.p-b.p).slice(0,3);
+    for(const r of D.camps)for(const e of r.ev){if(e.fase&&!/^Final A/.test(e.fase)||!scoring(e)||/Intermedia/.test(e.x||''))continue;const pod=e.cr.filter(x=>x.p&&!(STCL[x.cl]||{}).ext&&!(STCL[x.cl]||{}).pais).sort((a,b)=>a.p-b.p).slice(0,3);
       pod.forEach((x,i)=>{if(x.cl&&x.cl!='sd'){const c=C[x.cl]||(C[x.cl]={m:[0,0,0],ys:new Set()});c.m[i]++;c.ys.add(r.y)}if(x.np)return;for(const id of (x.ids||[])){if(!IDX.rw[id])continue;const w=W[id]||(W[id]={m:[0,0,0],ys:new Set()});w.m[i]++;w.ys.add(r.y)}})}
     const ord=(a,b)=>b[1].m[0]-a[1].m[0]||b[1].m[1]-a[1].m[1]||b[1].m[2]-a[1].m[2];const sub=CP.mv=='remeros'?'remeros':'clubes';
     const sw=tabs('cp','mv',sub,[['clubes','Clubes'],['remeros','Remeros']]);const th='<th class="n">'+md(1)+'</th><th class="n">'+md(2)+'</th><th class="n">'+md(3)+'</th><th class="n">Total</th>';const td=m=>'<td class="n on">'+m[0]+'</td><td class="n">'+m[1]+'</td><td class="n">'+m[2]+'</td><td class="n">'+(m[0]+m[1]+m[2])+'</td>';
