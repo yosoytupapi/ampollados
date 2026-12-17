@@ -22,6 +22,13 @@ def dec(s):
 _ew=Page.extract_words
 def ew(self,*a,**k):
     W=_ew(self,*a,**k)
+    dn=[i for i,w in enumerate(W) if w['text'].upper().startswith('DNI')]
+    drop=set()
+    for i in dn:
+        drop.add(i)
+        for j in range(i+1,min(i+3,len(W))):
+            if re.match(r'^[\d.:]+$',W[j]['text']) and abs(W[j]['top']-W[i]['top'])<3:drop.add(j)
+    W=[w for i,w in enumerate(W) if i not in drop]
     PU=[w for w in W if w['text'].startswith('Puesto') or w['text'].startswith('Tiempo')]
     for an in self.annots:
         t=dec(an.get('contents'))
@@ -40,14 +47,14 @@ def ew(self,*a,**k):
 Page.extract_words=ew
 sys.path.insert(0,'/home/claude/trav/py')
 from oldtrav import CODE
-CODE.update({'CRALBERDI':'cralb','CRALB':'cralb','CNET':'cnet','CRSN':'crsn','CNVC':'cnvc','CRSF':'crsf','CAAA':'caaa','RRC':'rrc','CNZ':'cnz','PRC':'prc','CBC':'cbc','CRR':'crr','ATLANTIS':'caaa','ATLANIS':'caaa','CRLM':'crlm','TBC':'tbc','BARC':'barc','CSF':'csf','CNH':'cnh','CCI':'cci','CRT':'crt','CRC':'crc','CRLP':'crlp'})
+CODE.update({'CRALBERDI':'cralb','CRALB':'cralb','CNET':'cnet','CRSN':'crsn','CNVC':'cnvc','CRSF':'crsf','CAAA':'caaa','RRC':'rrc','CNZ':'cnz','PRC':'prc','CBC':'cbc','CRR':'crr','ATLANTIS':'caaa','CPP':'cpp','ATLANIS':'caaa','CRLM':'crlm','TBC':'tbc','BARC':'barc','CSF':'csf','CNH':'cnh','CCI':'cci','CRT':'crt','CRC':'crc','CRLP':'crlp'})
 CLT={}
 def run(f):
     ev,bad=prog.parse_pdf(f)
     for e in ev:
         for x in e['cr']:
             CLT.setdefault(x['cl'],set()).add(x['clt'])
-            x['clt']=re.sub(r'\b(CANCHA|Cancha)\s*\d\b','',x['clt']).strip()
+            x['clt']=re.sub(r'\b(CANCHA|Cancha)\s*\d\b|\(Uy\.?\)','',x['clt']).strip()
             if not x['rw']:
                 t=x['clt'].split()
                 if t and re.sub(r'\W','',t[0]).upper() in CODE:
