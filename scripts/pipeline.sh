@@ -1,5 +1,6 @@
 set -e
 cd /home/claude/dedup
+python3 dist_trav.py >/dev/null
 python3 cleannames.py
 APPLY=1 python3 surnfix.py >/dev/null
 python3 scan.py >/dev/null
