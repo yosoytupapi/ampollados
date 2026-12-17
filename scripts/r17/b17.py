@@ -21,7 +21,7 @@ def norm(ev):
         cr=[]
         for x in e['cr']:
             if x['cl']=='lmbtpmc' or (not x['rw'] and re.fullmatch(r'c+',x['cl'])):continue
-            x['cl']={'crm':'crmer','bc':'bigornia','etrt':'tupa','ectrt':'tupa','actrt':'tupa','mt':'emrt','arc':'barc','rc':'prc','caa':'caaa','ca':'caaa','cvc':'cnvc','et':'tupa','csba':'csdba','cem':'mbigua','cemjrm':'mbigua','us':'usal','cc':'cbc','cr':'cmr','crfl':'cmr','cmrac':'cmr','mrbthc':'cmr','cmrimmv':'cmr'}.get(x['cl'],x['cl'])
+            x['cl']={'crm':'crmer','bc':'bigornia','etrt':'tupa','ectrt':'tupa','actrt':'tupa','mt':'emrt','arc':'barc','rc':'prc','caa':'caaa','ca':'caaa','cvc':'cnvc','et':'tupa','csba':'csdba','cem':'mbigua','cemjrm':'mbigua','us':'usal','cc':'cbc','bar':'barc','cprc':'prc','mcacr':'acr','cr':'cmr','crfl':'cmr','cmrac':'cmr','mrbthc':'cmr','cmrimmv':'cmr'}.get(x['cl'],x['cl'])
             o={'cl':x['cl'],'l':x.get('l',''),'t':x['t'],'p':x['p'],'rw':x['rw']}
             if x.get('cox'):o['cox']=x['cox']
             st=x.get('st') or ''

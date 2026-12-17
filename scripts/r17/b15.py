@@ -11,6 +11,8 @@ REG=[('cnvc-22marzo2015-oficial-resultados.pdf','oficial-cril-villa-constitucion
 ('crctes-16ago2015-promo-resultados.pdf','promocional-crc-2015','Regata Promocional Club de Regatas Corrientes','2015-08-16','Corrientes','Promocional'),
 ('CRSF-20SET2015-PROMO-MASTER.pdf','promocional-crsf-2015','Regata Promocional y Master CRSF','2015-09-20','Santa Fe','Promocional'),
 ('cnz-1nov2015-promo-resultados.pdf','promocional-cnz-2015','Regata Promocional CNZ','2015-11-01','Zárate, Buenos Aires','Promocional'),
+('prc-12abr2015-promo.pdf','promocional-prc-2015','Regata Promocional Paraná Rowing Club','2015-04-12','Paraná, Entre Ríos','Promocional'),
+('cci-promo-29mar2015-resultados.pdf','promocional-cci-2015','Regata Promocional CCI','2015-03-29','Tigre','Promocional'),
 ('cbc-28nov2015-promo-resultados.pdf','promocional-cbc-2015','Regata Promocional CBC','2015-11-28','Campana, Buenos Aires','Promocional')]
 ids=[]
 for f,id_,n,d,p,k in REG:
