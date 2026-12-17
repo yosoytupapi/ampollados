@@ -47,6 +47,7 @@ def run(f):
     for e in ev:
         for x in e['cr']:
             CLT.setdefault(x['cl'],set()).add(x['clt'])
+            x['clt']=re.sub(r'\b(CANCHA|Cancha)\s*\d\b','',x['clt']).strip()
             if not x['rw']:
                 t=x['clt'].split()
                 if t and re.sub(r'\W','',t[0]).upper() in CODE:
@@ -54,6 +55,12 @@ def run(f):
     ev=prog.cleanup(ev)
     for e in ev:
         for x in e['cr']:
+            st=x.get('st') or ''
+            mt=re.match(r'^(\d{1,2})\s*[´\'’:]\s*(\d{2})(?:[.,](\d+))?\s*["”]?$',st)
+            if mt and not x.get('t'):
+                x['t']=int(mt[1])*60+int(mt[2])+(int(mt[3])/10**len(mt[3]) if mt[3] else 0);x['st']=''
+            x['rw']=[re.sub(r'\s+(Atlantis\s*)?Handicap.*$','',r) for r in x['rw']]
+            x['rw']=[re.sub(r'\s*-?\s*(Á|A)rbitro.*$|\s*-?\s*Suplentes?.*$','',r,flags=re.I) for r in x['rw']]
             x['rw']=[re.sub(r'\s*>\s*\w+\s*',' ',re.sub(r'\s*"\s*',' ',r)).strip() for r in x['rw']]
             if x.get('cox'):x['cox']=re.sub(r'\s*"\s*',' ',x['cox']).strip()
     return ev,bad
