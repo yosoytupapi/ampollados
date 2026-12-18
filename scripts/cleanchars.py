@@ -1,6 +1,9 @@
 # Limpia caracteres basura en nombres (º ° "Promedio =") en todos los archivos de regatas
 import json,glob,re
+HOMO=str.maketrans({'а':'a','е':'e','о':'o','с':'c','р':'p','х':'x','л':'','Ä':'Á','ä':'á'})
+JUNK=re.compile(r'\b(Puesto:?|Árbitro:?|Arbitro:?|Copa:|Inicial|Preoficial|Masculino|Femenino)(?=\s|$)',re.I)
 def c(n):
+    n=n.translate(HOMO);n=JUNK.sub('',n)
     n=re.sub(r'[º°]','',n);n=re.sub(r'\bPromedio\s*=?\s*','',n,flags=re.I);n=n.replace('=','').replace('/',' ');n=re.sub(r'\bCateg\.?\s*\w\b','',n,flags=re.I)
     return re.sub(r'\s+',' ',n).strip()
 k=0
