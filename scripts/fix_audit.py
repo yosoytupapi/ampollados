@@ -9,6 +9,10 @@ QUITAR=[('campeonato-argentino-2019',{'c':'jun'},'Claudio Massaccesi'),('campeon
 ('campeonato-argentino-2012',{'c':'mas'},'Andres Fernandez'),('campeonato-argentino-2019',{'c':'s16'},'Ruben Dario Sosa'),
 ('promocional-crc-integracion-2014',{'c':'mas'},'Jorge Centurion')]
 for b in BASES:
+    p=b+'oficial-crit-2016-04.json'
+    if os.path.exists(p):
+        t=open(p).read();t2=t.replace('"M. Gil Diaz","De Vivar F.Baldonado"','"M. Gil Díaz de Vivar","F. Baldonado"')
+        if t2!=t:open(p,'w').write(t2);print('crit-2016 Gil Díaz de Vivar')
     for f in sorted({q[0] for q in QUITAR}|{'promocional-prc-2015'}):
         p=b+f+'.json'
         if not os.path.exists(p):continue
