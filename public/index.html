@@ -170,10 +170,11 @@ textarea{font:14px/1.5 ui-monospace,Menlo,monospace;width:100%;min-height:220px;
 .yr{display:grid;grid-template-columns:4em minmax(0,1fr) 3em;gap:10px;align-items:center;padding:4px 0}
 .yr div{height:18px;border-radius:4px;background:var(--cel)}
 .empty{text-align:center;padding:48px 16px;background:var(--panel);border-radius:12px}
-.circ{border-top:6px solid var(--cc)}.c-oficial{--cc:var(--water)}.c-promocional{--cc:var(--cel)}.c-travesia{--cc:#c98a2c}.c-internacional{--cc:#2f8a57}.c-coastal{--cc:#0f8b8d}
+.circ{border-top:6px solid var(--cc)}.c-oficial{--cc:var(--water)}.c-promocional{--cc:var(--cel)}
+.c-master{--cc:light-dark(#8a5a9e,#c79be0)}.c-travesia{--cc:#c98a2c}.c-internacional{--cc:#2f8a57}.c-coastal{--cc:#0f8b8d}
 .circ .tag{background:var(--cc);color:#fff;border-color:var(--cc)}.c-promocional .tag{color:var(--deep)}
 .chead{border-left:8px solid var(--cc);padding:4px 0 4px 18px;margin-bottom:8px}.chead p{margin:0;color:var(--mute);font-size:18px}
-.c-oficial .bar div,.c-promocional .bar div,.c-travesia .bar div,.c-internacional .bar div,.c-coastal .bar div{background:var(--cc)}
+.c-oficial .bar div,.c-master .bar div,.c-promocional .bar div,.c-travesia .bar div,.c-internacional .bar div,.c-coastal .bar div{background:var(--cc)}
 .ch{border-left:6px solid var(--cc);padding-left:12px}.cblock{margin-top:36px}
 </style>
 <nav class="bnav" aria-label="Secciones">
@@ -520,10 +521,10 @@ const PTS=[7,5,4,3,2,1];
 const CAMPEON={2023:'barc'};
 const TIPOS=['Oficial AARA','Campeonato','Interior','Internacional','Promocional','Travesía','Coastal'];
 const EVORD=e=>CATS.findIndex(c=>c.k==e.c)*100+BK.indexOf(e.b)*10+({M:0,F:1,X:2}[e.g]||0);
-const CIRC=[{k:'oficial',n:'Oficial',d:'Regatas oficiales de la AARA y el Campeonato Argentino, con finales y tiempos',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada final A.',vacio:''},{k:'promocional',n:'Promocional',d:'Regatas de escuela y desarrollo, de Sub 12 a Libre, corridas por series',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada serie.',vacio:''},{k:'travesia',n:'Travesía',d:'Pruebas de larga distancia, clasificadas por categoría de edad y sexo. Cada travesía se corre en un solo tipo de bote: X (de a 2) o F (de a 3)',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º de cada categoría.',vacio:'Acá van a estar las travesías: recorrido, distancia, la clasificación de cada categoría y la general por tiempo.'},{k:'coastal',n:'Coastal',d:'Beach sprint y coastal rowing: regatas cortas desde la playa y de mayor distancia en el mar o el río abierto',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada final.',vacio:'Todavía no hay resultados de coastal cargados. Cuando se publiquen los del Selectivo de Beach Sprint de Zárate o los de Mar del Plata, aparecen acá.'},{k:'internacional',n:'Internacional',d:'Mundiales, Sudamericanos y Juegos ODESUR, con los botes argentinos y sus rivales',pts:'Medallero por país: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada final A.',vacio:''}];
+const CIRC=[{k:'oficial',n:'Oficial',d:'Regatas oficiales de la AARA y el Campeonato Argentino, con finales y tiempos',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada final A.',vacio:''},{k:'promocional',n:'Promocional',d:'Regatas de escuela y desarrollo, de Sub 12 a Libre, corridas por series',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada serie.',vacio:''},{k:'master',n:'Master',d:'Pruebas Master de las regatas oficiales, promocionales y del Campeonato Argentino, por categoría de edad',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada final.',vacio:''},{k:'travesia',n:'Travesía',d:'Pruebas de larga distancia, clasificadas por categoría de edad y sexo. Cada travesía se corre en un solo tipo de bote: X (de a 2) o F (de a 3)',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º de cada categoría.',vacio:'Acá van a estar las travesías: recorrido, distancia, la clasificación de cada categoría y la general por tiempo.'},{k:'coastal',n:'Coastal',d:'Beach sprint y coastal rowing: regatas cortas desde la playa y de mayor distancia en el mar o el río abierto',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada final.',vacio:'Todavía no hay resultados de coastal cargados. Cuando se publiquen los del Selectivo de Beach Sprint de Zárate o los de Mar del Plata, aparecen acá.'},{k:'internacional',n:'Internacional',d:'Mundiales, Sudamericanos y Juegos ODESUR, con los botes argentinos y sus rivales',pts:'Medallero por país: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada final A.',vacio:''}];
 const CI=Object.fromEntries(CIRC.map(c=>[c.k,c]));
 const circ=r=>r.k=='Promocional'?'promocional':r.k=='Travesía'?'travesia':r.k=='Coastal'?'coastal':r.k=='Internacional'?'internacional':'oficial';
-const inCirc=(r,k)=>!k||circ(r)==k||(k=='coastal'&&!!r.co);
+const hc=(r,e)=>e&&e.c=='mas'&&(circ(r)=='oficial'||circ(r)=='promocional')?'master':circ(r); const inCirc=(r,k)=>!k||(k=='master'?circ(r)!='travesia'&&r.ev.some(e=>e.c=='mas'):circ(r)==k&&(k!='oficial'&&k!='promocional'||!r.ev.length||r.ev.some(e=>e.c!='mas')))||(k=='coastal'&&!!r.co);
 const scoring=e=>!e.fase||/^(Final A|Serie)/.test(e.fase);
 
 /* estado */
@@ -558,8 +559,8 @@ const build=()=>{
   document.getElementById('stats').innerHTML=[[REGS.filter(r=>r.ev.length).length,'regatas'],[evs.length,'pruebas'],[IDX.list.length,'remeros'],[allClubs().filter(c=>!(STCL[c.id]&&STCL[c.id].pais)).length,'clubes']].map(([n,l])=>'<div><b>'+n+'</b><span>'+l+'</span></div>').join('');
 };
 
-const clubPts=(y,g,k,rid)=>{const o={};for(const {r,e} of IDX.evs){if(y&&r.y!=y)continue;if(g&&e.g!=g)continue;if(k&&circ(r)!=k)continue;if(rid&&r.id!=rid)continue;for(const x of e.cr){const c=o[x.cl]||(o[x.cl]={...CL(x.cl),pt:0,m:[0,0,0],nb:0});c.pt+=x.pt;c.nb++;if(x.med)c.m[x.med-1]++}}return Object.values(o).sort((a,b)=>b.m[0]-a.m[0]||b.m[1]-a.m[1]||b.m[2]-a.m[2]||b.pt-a.pt)};
-const medals=(o,y,k)=>{const m=[0,0,0];for(const h of o.h)if(!h.cox&&h.x.med&&(!y||h.r.y==y)&&(!k||circ(h.r)==k))m[h.x.med-1]++;return m};
+const clubPts=(y,g,k,rid)=>{const o={};for(const {r,e} of IDX.evs){if(y&&r.y!=y)continue;if(g&&e.g!=g)continue;if(k&&hc(r,e)!=k)continue;if(rid&&r.id!=rid)continue;for(const x of e.cr){const c=o[x.cl]||(o[x.cl]={...CL(x.cl),pt:0,m:[0,0,0],nb:0});c.pt+=x.pt;c.nb++;if(x.med)c.m[x.med-1]++}}return Object.values(o).sort((a,b)=>b.m[0]-a.m[0]||b.m[1]-a.m[1]||b.m[2]-a.m[2]||b.pt-a.pt)};
+const medals=(o,y,k)=>{const m=[0,0,0];for(const h of o.h)if(!h.cox&&h.x.med&&(!y||h.r.y==y)&&(!k||hc(h.r,h.e)==k))m[h.x.med-1]++;return m};
 const evName=e=>(BOATS[e.b]?BOATS[e.b].n:e.b)+(BOATS[e.b]&&BOATS[e.b].nc?' ':' ('+e.b+') ')+catName(e.c)+' '+(G[e.g]||'')+(e.x?' · '+e.x:'');
 const crewL=x=>x.np?esc((x.rw||[]).join(', ')):x.ids.map(rl).join(', ');const coxL=x=>x.np?esc(x.cox||''):(rl(slug(x.cox)+'-'+(x.rcx||x.cl))||esc(x.cox||''));
 const FOR=c=>{const v=STCL[c];return !!(v&&(v.ext||(v.pais&&c!='arg')))};
@@ -585,7 +586,7 @@ const regInfo=r=>{if(r._i)return r._i;const cl=new Set(),rw=new Set(),pts={},m={
   const med=Object.entries(md3).sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]||b[1][2]-a[1][2]);
   return r._i={botes:b,clubes:cl.size,remeros:rw.size,rk,oros:m,med}};
 const rstat=(o,f={})=>{const s={o,pr:0,reg:new Set(),m:[0,0,0],pt:0,km:0,boats:new Set(),cox:0};
-  for(const h of o.h){if(f.y&&h.r.y!=f.y)continue;if(f.k&&circ(h.r)!=f.k)continue;if(f.c&&h.e.c!=f.c)continue;if(f.g&&h.e.g!=f.g)continue;
+  for(const h of o.h){if(f.y&&h.r.y!=f.y)continue;if(f.k&&hc(h.r,h.e)!=f.k)continue;if(f.c&&h.e.c!=f.c)continue;if(f.g&&h.e.g!=f.g)continue;
     s.pr++;s.reg.add(h.r.id);s.km+=evDist(h.r,h.e);if(h.cox){s.cox++;continue}if(h.x.med)s.m[h.x.med-1]++;s.pt+=h.x.pt;s.boats.add(h.e.b)}
   s.nreg=s.reg.size;s.med=s.m[0]+s.m[1]+s.m[2];return s};
 const medTxt=m=>md(1)+m[0]+' &nbsp;'+md(2)+m[1]+' &nbsp;'+md(3)+m[2];
@@ -717,19 +718,19 @@ const progress=o=>{const g={};for(const h of o.h){if(h.cox||h.x.t==null)continue
 const rivals=o=>{const m={};for(const h of o.h){if(h.cox)continue;for(const x of h.e.cr){if(x===h.x)continue;for(const id of x.ids){if(id==o.id||id[0]=='~')continue;const v=m[id]||(m[id]={id,n:0,w:0,l:0});v.n++;if(h.x.p&&x.p){if(h.x.p<x.p)v.w++;else if(h.x.p>x.p)v.l++}}}}
   return Object.values(m).filter(v=>v.n>1).sort((a,b)=>b.n-a.n||(b.w+b.l)-(a.w+a.l))};
 V.remero=id=>{const o=IDX.rw[id];if(!o)return V.buscar();const s=rstat(o);
-  const cs=CIRC.filter(c=>o.h.some(h=>circ(h.r)==c.k));if(RH.k&&!cs.some(c=>c.k==RH.k))RH.k='';
+  const cs=CIRC.filter(c=>o.h.some(h=>hc(h.r,h.e)==c.k));if(RH.k&&!cs.some(c=>c.k==RH.k))RH.k='';
   const mates=Object.entries(o.mate).sort((a,b)=>b[1]-a[1]).slice(0,10),rv=rivals(o).slice(0,8);
   const best=o.h.filter(h=>!h.cox&&h.x.med).sort((a,b)=>a.x.med-b.x.med||(circ(a.r)=='internacional'?-1:0)-(circ(b.r)=='internacional'?-1:0)||(hDate(a)<hDate(b)?1:-1)).slice(0,6);
-  const hs=o.h.filter(h=>!RH.k||circ(h.r)==RH.k);const byR=[];for(const h of hs.slice().reverse()){let g=byR.find(v=>v.r===h.r);if(!g)byR.push(g={r:h.r,l:[]});g.l.push(h)}
+  const hs=o.h.filter(h=>!RH.k||hc(h.r,h.e)==RH.k);const byR=[];for(const h of hs.slice().reverse()){let g=byR.find(v=>v.r===h.r);if(!g)byR.push(g={r:h.r,l:[]});g.l.push(h)}
   const first=o.h[0];const CH={};for(const h of o.h){const c=h.cox?(h.x.orcx||h.x.cl):((h.x.orc&&h.x.orc[h.k])||h.x.cl);const v=CH[c]||(CH[c]={c,a:h.r.y,b:h.r.y,n:0,ld:''});v.a=Math.min(v.a,h.r.y);v.b=Math.max(v.b,h.r.y);v.n++;if(h.r.d>v.ld)v.ld=h.r.d}
   const chs=Object.values(CH).filter((v,_,A)=>v.n>=2||A.length==1).sort((a,b)=>a.ld<b.ld?-1:1);const cur=chs.length?chs[chs.length-1].c:o.cl;
   const chl=chs.length>1?'<p class="mute small clh">Clubes: '+chs.map(v=>'<a href="#club-'+esc(v.c)+'">'+esc(CL(v.c).s)+'</a> '+(v.a==v.b?v.a:v.a+'–'+v.b)).join(' · ')+'</p>':'';
   return '<div class="wrap"><a class="back" href="#buscar">← Buscar</a><div class="phead"><div class="badge big">'+esc(ini(o.n))+'</div><div><h1>'+esc(o.n)+'</h1><p class="mute"><a href="#club-'+esc(cur)+'">'+esc(CL(cur).n)+'</a>'+(o.tim?' · timonel':' · '+esc(catName(o.c))+' '+esc((G[o.g]||'').toLowerCase()))+'</p>'+chl+'<p class="row"><a class="btn" href="#vs-'+esc(o.id)+'~">Comparar con otro remero</a></p></div></div>'+
   '<div class="tiles">'+[[s.nreg,s.nreg==1?'regata':'regatas'],[s.pr,s.pr==1?'prueba':'pruebas'],[s.m[0],md(1)+(s.m[0]==1?'oro':'oros')],[s.m[1],md(2)+(s.m[1]==1?'plata':'platas')],[s.m[2],md(3)+(s.m[2]==1?'bronce':'bronces')]].concat(s.km?[[kmf(s.km).split(' ')[0],kmf(s.km).split(' ')[1]+' remados']]:[]).map(([n,l])=>'<div class="tile"><b>'+n+'</b><span>'+l+'</span></div>').join('')+'</div>'+
   (first?'<p class="mute small">Primera regata cargada: '+esc(first.r.n)+', '+fd(first.r.d)+'.</p>':'')+
-  (best.length?sect('Sus mejores resultados','','<div class="grid bests">'+best.map(h=>'<a class="card circ c-'+circ(h.r)+'" href="#regata-'+esc(h.r.id)+'"><span class="medal m'+h.x.med+'">'+h.x.p+'º</span><span><b>'+esc(evName(h.e))+'</b><br><span class="mute small">'+esc(h.r.n)+' · '+fd(hDate(h))+(h.x.t!=null?' · '+fmt(h.x.t):'')+'</span></span></a>').join('')+'</div>'):'')+
+  (best.length?sect('Sus mejores resultados','','<div class="grid bests">'+best.map(h=>'<a class="card circ c-'+hc(h.r,h.e)+'" href="#regata-'+esc(h.r.id)+'"><span class="medal m'+h.x.med+'">'+h.x.p+'º</span><span><b>'+esc(evName(h.e))+'</b><br><span class="mute small">'+esc(h.r.n)+' · '+fd(hDate(h))+(h.x.t!=null?' · '+fmt(h.x.t):'')+'</span></span></a>').join('')+'</div>'):'')+
   (()=>{const p=progress(o);return p?sect('Cómo vienen sus tiempos','','<div class="grid charts">'+p+'</div>'):''})()+
-  '<div class="two">'+sect('Historial','',(cs.length>1?tabs('rh','k',RH.k,[['','Todo',o.h.length],...cs.map(c=>[c.k,c.n,o.h.filter(h=>circ(h.r)==c.k).length])]):'')+'<div class="list">'+byR.map(g=>'<div class="card circ hreg c-'+circ(g.r)+'"><div class="row"><a href="#regata-'+esc(g.r.id)+'"><b>'+esc(g.r.n)+'</b></a><span class="mute small">'+fdr(g.r)+'</span></div><table><tbody>'+g.l.map(h=>'<tr><td>'+esc(evName(h.e))+(h.e.fase?' <span class="mute">· '+esc(h.e.fase)+'</span>':'')+(h.cox?' <span class="cox">(timonel)</span>':'')+'</td><td class="n">'+pos(h.x)+'</td><td class="n">'+fmt(h.x.t)+'</td></tr>').join('')+'</tbody></table></div>').join('')+'</div>')+
+  '<div class="two">'+sect('Historial','',(cs.length>1?tabs('rh','k',RH.k,[['','Todo',o.h.length],...cs.map(c=>[c.k,c.n,o.h.filter(h=>hc(h.r,h.e)==c.k).length])]):'')+'<div class="list">'+byR.map(g=>'<div class="card circ hreg c-'+circ(g.r)+'"><div class="row"><a href="#regata-'+esc(g.r.id)+'"><b>'+esc(g.r.n)+'</b></a><span class="mute small">'+fdr(g.r)+'</span></div><table><tbody>'+g.l.map(h=>'<tr><td>'+esc(evName(h.e))+(h.e.fase?' <span class="mute">· '+esc(h.e.fase)+'</span>':'')+(h.cox?' <span class="cox">(timonel)</span>':'')+'</td><td class="n">'+pos(h.x)+'</td><td class="n">'+fmt(h.x.t)+'</td></tr>').join('')+'</tbody></table></div>').join('')+'</div>')+
   '<aside>'+sect('Remó con','',mates.length?'<div class="chips">'+mates.map(([m,n])=>'<a href="#remero-'+esc(m)+'">'+esc(IDX.rw[m].n)+' <b>'+n+'</b></a>').join('')+'</div><p class="mute small">El número es cuántas veces compartieron bote.</p>':'<p class="mute">Todavía no compartió bote.</p>')+
   (rv.length?sect('Sus rivales','','<div class="rivs">'+rv.map(v=>'<a href="#vs-'+esc(o.id)+'~'+esc(v.id)+'"><span><b>'+esc(IDX.rw[v.id].n)+'</b><br><span class="mute small">'+esc(CL(IDX.rw[v.id].cl).s)+' · '+pl(v.n,'cruce','cruces')+'</span></span><span class="rec"><b class="w">'+v.w+'</b>–<b class="l">'+v.l+'</b></span></a>').join('')+'</div><p class="mute small">Ganados y perdidos cada vez que corrieron la misma prueba. Tocá uno para ver el cara a cara.</p>'):'')+
   '<button class="sec shr" data-share="remero">Compartir perfil</button></aside></div></div>'};
@@ -859,7 +860,7 @@ V.campeones=()=>{const D=carData();if(!D.T.length)return '<div class="wrap"><h1>
 
 /* clubes */
 let CQ='';
-const clubGrid=()=>{const q=norm(CQ);const rk=clubPts(SEASON,null,CC.k).filter(c=>!isPais(c.id));const nr={};for(const o of IDX.list){if(o.h.some(h=>h.r.y==SEASON&&circ(h.r)==CC.k))nr[o.cl]=(nr[o.cl]||0)+1}
+const clubGrid=()=>{const q=norm(CQ);const rk=clubPts(SEASON,null,CC.k).filter(c=>!isPais(c.id));const nr={};for(const o of IDX.list){if(o.h.some(h=>h.r.y==SEASON&&hc(h.r,h.e)==CC.k))nr[o.cl]=(nr[o.cl]||0)+1}
   const l=rk.filter(c=>!q||norm(c.n+' '+c.s).includes(q));
   return l.length?'<div class="grid">'+l.map(c=>'<a class="card club" href="#club-'+esc(c.id)+'"><div class="row"><div class="badge">'+esc(c.s)+'</div><div><b>'+esc(c.n)+'</b><br><span class="mute small">'+(c.pt?(rk.indexOf(c)+1)+'º · '+c.pt+' pts':'sin puntos')+' · '+pl(nr[c.id]||0,'remero','remeros')+'</span></div></div><p class="small" style="margin:8px 0 0">'+medTxt(c.m)+'</p></a>').join('')+'</div>':'<p class="mute">'+(rk.length?'Ningún club coincide.':esc(CI[CC.k].vacio||'Sin resultados en este circuito.'))+'</p>'};
 V.clubes=()=>{if(CC.k=='internacional')CC.k='oficial';return '<div class="wrap"><h1>Clubes</h1><p class="mute">Ordenados por puntos del circuito '+CI[CC.k].n.toLowerCase()+' '+SEASON+'. Entrá a uno para ver su plantel, sus figuras y sus resultados.</p>'+seasons('clubes')+tabs('cc','k',CC.k,CIRC.filter(c=>c.k!='internacional').map(c=>[c.k,c.n]))+'<div class="row" style="margin:12px 0 20px"><input id="cq" type="search" placeholder="Filtrar por nombre o sigla" aria-label="Filtrar clubes" value="'+esc(CQ)+'" style="max-width:420px"><a class="btn sec" href="#vsc-">Comparar dos clubes</a></div><div id="cg">'+clubGrid()+'</div></div>'};
@@ -867,12 +868,12 @@ V.club=id=>{const c=CL(id);const pais=isPais(id);
   const regs=REGS.filter(r=>r.ev.some(e=>e.cr.some(x=>x.cl==id))).reverse();
   const perReg=r=>{let pt=0,m=[0,0,0],n=0;for(const e of r.ev)for(const x of e.cr)if(x.cl==id){pt+=x.pt;n++;if(x.med)m[x.med-1]++}return {r,pt,m,n}};
   const rs=IDX.list.filter(r=>r.cl==id&&r.h.some(h=>h.r.y==SEASON));
-  const cs=CIRC.filter(k=>regs.some(r=>r.y==SEASON&&circ(r)==k.k));const ck=cs.some(k=>k.k==CC.k)?CC.k:(cs[0]?cs[0].k:'oficial');
-  const rsk=rs.filter(r=>r.h.some(h=>h.r.y==SEASON&&circ(h.r)==ck));
+  const cs=CIRC.filter(k=>regs.some(r=>r.y==SEASON&&inCirc(r,k.k)));const ck=cs.some(k=>k.k==CC.k)?CC.k:(cs[0]?cs[0].k:'oficial');
+  const rsk=rs.filter(r=>r.h.some(h=>h.r.y==SEASON&&hc(h.r,h.e)==ck));
   const all=clubPts(SEASON,null,ck).filter(x=>pais||!isPais(x.id)),gi=all.findIndex(x=>x.id==id),me=all[gi]||{pt:0,m:[0,0,0],nb:0};
   const figs=rs.filter(r=>!r.tim).map(r=>rstat(r,{y:SEASON,k:ck})).filter(s=>s.med).sort((a,b)=>b.m[0]-a.m[0]||b.med-a.med).slice(0,8);
-  const block=k=>{const rk=clubPts(SEASON,null,k.k),i=rk.findIndex(x=>x.id==id),m=rk[i];const rr=regs.filter(r=>r.y==SEASON&&circ(r)==k.k).map(perReg);
-    const wins=IDX.evs.filter(({r,e})=>r.y==SEASON&&circ(r)==k.k&&e.cr.some(x=>x.cl==id&&x.med==1));
+  const block=k=>{const rk=clubPts(SEASON,null,k.k),i=rk.findIndex(x=>x.id==id),m=rk[i];const rr=regs.filter(r=>r.y==SEASON&&inCirc(r,k.k)).map(perReg);
+    const wins=IDX.evs.filter(({r,e})=>r.y==SEASON&&hc(r,e)==k.k&&e.cr.some(x=>x.cl==id&&x.med==1));
     return '<details class="evd circ c-'+k.k+'"'+(k.k==ck?' open':'')+'><summary><span class="evn">'+(m?(i+1)+'º':'–')+'</span><span class="evt"><b>'+k.n+'</b><small>'+pl(rr.length,'regata','regatas')+'</small><span class="win">'+(m?medTxt(m.m):'')+'</span></span></summary><div>'+
     '<div class="scroll"><table><thead><tr><th>Regata</th><th class="n">Botes</th><th class="n">'+md(1)+'</th><th class="n">'+md(2)+'</th><th class="n">'+md(3)+'</th><th class="n pts">Pts</th></tr></thead><tbody>'+rr.map(h=>'<tr><td><a href="#regata-'+esc(h.r.id)+'">'+esc(h.r.n)+'</a> <span class="mute small">'+fdr(h.r)+'</span></td><td class="n">'+h.n+'</td><td class="n">'+h.m[0]+'</td><td class="n">'+h.m[1]+'</td><td class="n">'+h.m[2]+'</td><td class="n pts">'+h.pt+'</td></tr>').join('')+'</tbody></table></div>'+
     (wins.length?'<h3 style="margin-top:16px">Primeros puestos</h3><div class="scroll"><table class="stack"><thead><tr><th>Prueba</th><th>Tripulación</th><th class="n">Tiempo</th></tr></thead><tbody>'+wins.map(({r,e})=>{const x=e.cr.find(x=>x.cl==id&&x.med==1);return '<tr><td><a href="#regata-'+esc(r.id)+'">'+esc(evName(e))+'</a><br><span class="mute small">'+esc(r.n)+'</span></td><td class="crew">'+(crewL(x)||'')+'</td><td class="n">'+fmt(x.t)+'</td></tr>'}).join('')+'</tbody></table></div>':'')+'</div></details>'};
