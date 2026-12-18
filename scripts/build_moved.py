@@ -44,7 +44,9 @@ for c in cur:
 for i,name in oldids.items():
     if i in cur or i in M:continue
     cl=i[len(slug(name))+1:];cn,_=fix(name)
-    for cand in (fin(A,cl,cn),):
+    CM={'etrt':'tupa','csba':'csdba','crm':'crmer','lcr':'crl','crcdia':'crcon','crpl':'crlp','escnaval':'enm','etr':'raggio','n2124':'cn2124','cslv':'csalv','crcol':'colonia'}
+    if cl in CM:cl=CM[cl]
+    for cand in (fin(A,cl,cn),slug(cn)+'-'+cl):
         if cand in cur:M[i]=cand;n+=1;break
     else:
         t=set(slug(cn).split('-'))
