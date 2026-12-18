@@ -2,7 +2,7 @@
 import json,glob
 F={
 "Gustavo Cnsi Dsc Nores de Ezcurra":["Gustavo Nores de Ezcurra"],"Gustavo Cnsi Nores Ezcurra":["Gustavo Nores de Ezcurra"],
-"Segundo Erramouspe Saravia Iñaki Echagüe":["Segundo Erramouspe Saravia","Iñaki Echagüe"],
+"Segundo Erramouspe Saravia Iñaki Echagüe":["Segundo Echagüe","Iñaki Erramouspe Saravia"],"Segundo Erramouspe Saravia":["Iñaki Erramouspe Saravia"],"Iñaki Echagüe":["Segundo Echagüe"],
 "Ebarc Rodriguez Traverso":[],"Alicia Viviana Acr Ratou":["Alicia Viviana Ratou"],"Marisa Norma Acr Chiapero":["Marisa Norma Chiapero"],
 "Gustavo Norberto Prc Cbc Bragan":["Gustavo Norberto Bragan"],"Mar elo Adrián : Korn lau":["Marcelo Adrián Kornblau"],"Ma elo Ad ian : Ko n lau":["Marcelo Adrián Kornblau"],
 "He to Chaskiel e g":["Héctor Chaskielberg"],"Flo en ia : Bend i h":["Florencia Bendrich"],"Ni olas Eze uiel Bend i h":["Nicolás Ezequiel Bendrich"],
