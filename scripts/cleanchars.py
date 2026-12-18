@@ -1,7 +1,7 @@
 # Limpia caracteres basura en nombres (º ° "Promedio =") en todos los archivos de regatas
 import json,glob,re
 def c(n):
-    n=re.sub(r'[º°]','',n);n=re.sub(r'\bPromedio\s*=?\s*','',n,flags=re.I);n=n.replace('=','')
+    n=re.sub(r'[º°]','',n);n=re.sub(r'\bPromedio\s*=?\s*','',n,flags=re.I);n=n.replace('=','').replace('/',' ');n=re.sub(r'\bCateg\.?\s*\w\b','',n,flags=re.I)
     return re.sub(r'\s+',' ',n).strip()
 k=0
 for base in ('/home/claude/ampollados/public/data/','/home/claude/paladas/data/'):
