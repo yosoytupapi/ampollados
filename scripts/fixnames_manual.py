@@ -1,6 +1,7 @@
 # Nombres de varias personas pegadas o con basura del PDF, corregidos a mano (idempotente)
 import json,glob
 F={
+"Felicity Dixon":["Felicitas Lourdes Dickson"],
 "Mat Gil D":["Matías Gil Díaz de Vivar"],"Vivar M Gil Diaz De":["Matías Gil Díaz de Vivar"],"Vivar M. Gil Diaz De":["Matías Gil Díaz de Vivar"],
 "Gustavo Cnsi Dsc Nores de Ezcurra":["Gustavo Nores de Ezcurra"],"Gustavo Cnsi Nores Ezcurra":["Gustavo Nores de Ezcurra"],
 "Segundo Erramouspe Saravia Iñaki Echagüe":["Segundo Echagüe","Iñaki Erramouspe Saravia"],"Segundo Erramouspe Saravia":["Iñaki Erramouspe Saravia"],"Iñaki Echagüe":["Segundo Echagüe"],
