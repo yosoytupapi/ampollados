@@ -112,6 +112,8 @@
   <url><loc>https://ampollados.com.ar/page/resultados</loc></url>
   <url><loc>https://ampollados.com.ar/page/seleccion</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/aniversario-acr-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/cabecera-de-rio-tbc-2011</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/cabecera-de-rio-tbc-2012</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/cabecera-de-rio-tbc-2013</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/cabecera-de-rio-tbc-2014</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/cabecera-de-rio-tbc-2015</loc></url>
@@ -591,6 +593,7 @@
   <url><loc>https://ampollados.com.ar/remeros/-cra</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/a-copa-pablo-crb</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/a-de-moya-crr</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/a-santiago-raleigh-barc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/a-senna-caaa</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/a-stergar-rca</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/aaron-hale-pna</loc></url>
@@ -2535,6 +2538,7 @@
   <url><loc>https://ampollados.com.ar/remeros/cristina-yenmi-cci</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cristobal-eujanian-crt</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cristobal-gonzalez-cra</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/cristobal-marcucci-barc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cristobal-stange-crt</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cristophersen-dolores-nrc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/cruzate-williams-csf</loc></url>
@@ -4229,6 +4233,7 @@
   <url><loc>https://ampollados.com.ar/remeros/gaston-gomez-enriquez-crc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/gaston-goni-canosa-crlm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/gaston-gonzalez-crsn</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/gaston-hon-tbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/gaston-humberto-manucci-cnp</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/gaston-larcade-barc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/gaston-laureano-olmos-crsn</loc></url>
@@ -4246,7 +4251,6 @@
   <url><loc>https://ampollados.com.ar/remeros/gaston-urena-cmr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/gaston-vaucourbil-cci</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/gaston-vuarant-cnma</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/gaton-hon-tbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/gauna-selena-crlp</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/gean-franco-dal-bo-cbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/gean-franco-lrc</loc></url>
@@ -8320,6 +8324,7 @@
   <url><loc>https://ampollados.com.ar/remeros/monte-bustamante-crlm</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/montea-fernandez-rca</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/monteferrante-cralb</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/montenegro-federico-rca</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/montserrat-gardey-morell-rca</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/mor-kielmanowich-cnh</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/mora-caterina-cherniak-barc</loc></url>
@@ -8541,6 +8546,7 @@
   <url><loc>https://ampollados.com.ar/remeros/nicolas-di-pascua-crl</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/nicolas-diaz-acr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/nicolas-diaz-bobillo-cra</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/nicolas-dorbert-cre</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/nicolas-elias-paolinelli-cnz</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/nicolas-esponda-crsn</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/nicolas-esteban-crosta-sd</loc></url>
@@ -9003,6 +9009,7 @@
   <url><loc>https://ampollados.com.ar/remeros/patricio-nicolas-contreras-crab</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/patricio-nicolas-sotelo-senio-crc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/patricio-o-reilly-tomkinson-rca</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/patricio-oertly-tbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/patricio-pacheco-crr</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/patricio-peralta-cnmp</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/patricio-rojas-crlm</loc></url>
@@ -9838,7 +9845,7 @@
   <url><loc>https://ampollados.com.ar/remeros/santiago-tur-cnmp</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/santiago-turri-nrc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/santiago-ulchak-rca</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/santiago-valle-barc</loc></url>
+  <url><loc>https://ampollados.com.ar/remeros/santiago-valle-releigh-barc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/santiago-vega-nrc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/santiago-yacussi-crlp</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/santino-bizzarri-acr</loc></url>
