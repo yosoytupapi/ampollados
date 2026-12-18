@@ -22,8 +22,8 @@ for b in BASES:
                         if x.get('rc') and i<len(x['rc']):x['rc'].pop(i)
                         ch+=1
             if f=='promocional-prc-2015':
-                # Paseo de damas con remeras master cargado como Sub 16
-                if str(e['n'])=='7' and e['b']=='paseo' and e['c']=='s16' and e['g']=='F':e['c']='mas';ch+=1
+                # Paseo de damas abierto (Sub 16 y master juntas): va como Libre
+                if str(e['n'])=='7' and e['b']=='paseo' and e['c'] in('s16','mas') and e['g']=='F':e['c']='lib';ch+=1
                 # bote master femenino del PRC metido en el 4x Sub 16 varones
                 if str(e['n'])=='22' and e['b']=='4x' and e['c']=='s16':
                     n0=len(e['cr']);e['cr']=[x for x in e['cr'] if not ('Vanesa Sanchez' in x['rw'] and x['cl']=='prc')];ch+=n0-len(e['cr'])
