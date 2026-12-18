@@ -8,7 +8,18 @@ QUITAR=[('campeonato-argentino-2019',{'c':'jun'},'Claudio Massaccesi'),('campeon
 ('campeonato-argentino-2011',{'c':'mas'},'Mariano Rodriguez'),('campeonato-argentino-2012',{'c':'mas'},'Mariano Rodriguez'),
 ('campeonato-argentino-2012',{'c':'mas'},'Andres Fernandez'),('campeonato-argentino-2019',{'c':'s16'},'Ruben Dario Sosa'),
 ('promocional-crc-integracion-2014',{'c':'mas'},'Jorge Centurion')]
+CAR18={'F':{'Luchiapuig':'Josefina Luchia Puig','Amador':'Catalina Amador','Lopezleon':'Alexia Lopez Leon'},'M':{'Luchiapuig':'Agustin Luchia Puig'}}
 for b in BASES:
+    p=b+'campeonato-argentino-2018.json'
+    if os.path.exists(p):
+        d=json.load(open(p));k=0
+        for e in d['ev']:
+            for x in e['cr']:
+                if x['cl']!='barc':continue
+                m=CAR18.get(e.get('g'),{})
+                nw=[m.get(r,r) for r in x['rw']]
+                if nw!=x['rw']:x['rw']=nw;k+=1
+        if k:json.dump(d,open(p,'w'),ensure_ascii=False,separators=(',',':'));print('car2018 luchia',k)
     p=b+'oficial-crit-2016-04.json'
     if os.path.exists(p):
         t=open(p).read();t2=t.replace('"M. Gil Diaz","De Vivar F.Baldonado"','"M. Gil Díaz de Vivar","F. Baldonado"')
