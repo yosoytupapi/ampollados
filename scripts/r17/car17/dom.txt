@@ -1,0 +1,211 @@
+#43|FA|MENM4x
+Club Mendoza de Regatas|1|Facundo Tersoglio;Hernán Herrera;Martin Cadile;Pedro Maximino Costantini
+Buenos Aires Rowing Club|2|Agustin Luchia Puig;Iñaki Erramouspe Saravia;Facundo Argentino Miguens;Lucas Julián Richter
+Club Regatas Rosario|3|Valentino Tomás Aranda;Nicolas Barrovecchio;Maximo Pacheco;Rodrigo Gimenez
+#44|FA|MENF2-
+Club de Regatas La Marina|2|Martina Neiff;Magali Fritz
+Buenos Aires Rowing Club|1|Manuela Aredes;Olivia Peralta Martinez
+#45|FA|MENF1x
+Club Canottieri Italiani|1|Maria Martina Geminiani
+Club Regatas San Nicolás|2|Nazarena Pisani
+Club San Fernando|3|Lucia Embrioni
+#46|FA|MENF4x
+Club Mendoza de Regatas|2|Anabella Lucía Mendoza;Ana Luz Vallerín;Camila Graziotin;Agustina Berchessi
+Club de Remeros Mercedes|1|Emiliana Goro;Zoe Danaé Acosta Vassella;Ynella Aires Alzugaray;Macarena Bonilla
+Club Náutico Zárate|3|María Luján Barreto;Wanda Anahí Fajardo;Micaela Florencia Hughes;Sabrina Candela García
+#47|FA|MENM2-
+Montevideo Rowing Club|2|Lukas Agustín Rodriguez Figueredo;Martín Nicolás Zocalo Aguirre
+Club de Regatas La Plata||Diego León Cichello;Mateo Canceliere
+Club de Regatas La Marina||Federico Alejandro Steck;Tomás Avila
+Club Náutico Zárate|3|Franco Miguel Decillo;Mario Gabriel Roggi
+Campana Boat Club|1|Lionel Erba;Felipe Modarelli
+#48|FA|CADF2x
+Club de Remo Canottieri Italiano|2|Natalia Loreto Muñoz Ruminot;Constanza Javiera Bustos Artigas
+Tigre Boat Club|1|Rocío Florencia Rojas;Mora Rodriguez Larreta
+#49|FA A,B|MASM1x
+Club de Regatas La Marina||Benjamin Bolfson
+Club Náutico Villa Constitución|3|Federico Mansilla
+Club Nacional de Regatas|2|Diego Penyy
+Club Náutico Villa Constitución||Juan Carlos Massei
+Club de Regatas Concordia|1|Emanuel Leonardo Moretti
+#49|FA C|MASM1x
+Rowing Club Argentino|1|Gabriel Gricolo
+Club de Regatas America|2|Pablo Ernesto Pasman
+Club de Remo Canottieri Italiano|3|Christian Rondanelli Lacrampe
+#49|FA D|MASM1x
+Club de Regatas America|1|Osvaldo Sebastián González
+Club Deportivo de Puerto Sajonia|3|Ricardo Ramiro Alonso
+Club San Fernando|2|Pablo Geyer
+#49|FA E|MASM1x
+Club Suizo De Buenos Aires||Jorge Daniel Garcia
+Club Regatas Rosario||Jorge Gabriel Furiasse
+Buenos Aires Rowing Club|3|Hugo Carlos Montagnani
+Tigre Boat Club|2|Alejandro Cesar Gianazza
+Club de Regatas La Plata|1|Ricardo Ezequiel Cipriano
+Club de Regatas La Marina||Jorge Domingo Fernandez
+#49|FA F,I|MASM1x
+Club Mendoza de Regatas|1|Guillermo Sánchez Peña
+Club Nacional de Regatas|2|Gustavo Siutto
+#49|FA G|MASM1x
+Club de Regatas La Plata|2|Guillermo Alberto Isaac
+Club Regatas Rosario||David Stevens
+Club Colonia Rowing|3|Walter Mendiguebel
+Rowing Club Argentino|1|Enrique Arturo Peralta
+Parana Rowing Club||Hugo Mario Castoldi
+#50|FA B,C,F|MASF2x
+Rosario Rowing Club|3|Natalia Verónica Maino;María Verónica Paván
+Parana Rowing Club|1|Diana Hilda Troncoso;Vanesa Sánchez
+Club de Regatas La Marina||Ana Elena Bonzi;Miriam Adriana Galicer
+Club de Remo Teutonia|2|Maria Florencia Tatangeli;Carolina Galoppo
+#51|FA|ASM1x
+Club de Regatas Corrientes|1|Alejandro Magno Vera
+Club de Regatas La Plata|3|Braian Marsiglia
+Club de Regatas La Marina|2|Carlos Vysocki
+#52|FA|JM1x
+Club Colonia Rowing|1|Martín González Volkmann
+Buenos Aires Rowing Club|2|Peter Dickson
+Club San Fernando|3|Franco Dal Farra
+#53|FA|LM4x
+Tigre Boat Club||Juan Andres Miguel Campassi;Agustín Campassi;Marco Pagnanelli;Santiago Poodts
+Club Mendoza de Regatas|2|Carlo Lauro;Iñaki Mañanet;Enzo Zanghi;Ignacio Perez Burgos
+Club de Regatas La Marina|1|Franco Agustín Ruiz;Facundo Forneris;Federico Casado;Alejandro Matias Colomino
+Club de Actividades Acuaticas Atlantis|3|Armando Pezzente;Guido Avalle;Luis Agustín Doeyo;Ignacio Pezzente
+Club Náutico Zárate||Santiago Ramos;Pablo Emmanuel Conte;Elías Ezequiel Pirez;Marcos Eduardo Cabrera
+#54|FA|JF2-
+Club Náutico Zárate|3|Camila Villavicencio Alberro;Brisa Juliana Galop
+Buenos Aires Rowing Club|1|Manuela Aredes;Olivia Peralta Martinez
+Club de Remeros Mercedes|2|Juliana Etchevarne;Macarena Bonilla
+#55|FA|BM2-
+Campana Boat Club|1|Rubén Dario Geuna;Joel Alejandro Romero
+Club de Regatas La Marina|2|Mariano Ayala;Valentin Martinez
+#56|FA|INTM4x
+Prefectura Naval Argentina|2|Facundo Emanuel Cardozo;Federico Moisés Dal Molin;Pablo Leonel Cabral;Oscar Gustavo Hesler
+Club Regatas Rosario|1|Hernán Quinteros;Claudio Furnari;Federico Alarcón;Juan Rodrigo Goset
+#58|FA A,B|MASX2x
+Campana Boat Club|2|Daniela Elizabeth Bustos;Norberto Pablo Canteros
+Club Náutico El Timón|1|María Agustina Banchero;Juan Exequiel Segura
+#58|FA C|MASX2x
+Club de Remo Teutonia||Hector David Delliera;Viviana Atanes
+Club Náutico Hacoaj|2|Javier Geiler;María Paula Rompani
+Asociación Cordobesa De Remo|1|Claudia Elizabeth Nieva;Santiago Luis Martin
+Club San Fernando|3|Emilse Freire;Pablo Geyer
+Club San Fernando||Fernando Ricardo Ortiz;María Verónica Chequin
+#58|FA D|MASX2x
+Club Regatas San Nicolás|1|Verónica María del Valle Rodriguez;Mario Orlando Cicerchia
+Tigre Boat Club|3|Elizabeth Jodos Posse;Diego Martín Iridoy
+Club De Remeros Escandinavos|2|Niels Jorge Scherling;Patricia Diaz
+#58|FA E,F,G|MASX2x
+Club de Regatas Corrientes|1|Elba Angela Tarrago;Omar Teodoro Ferrari
+Parana Rowing Club||Hugo Mario Castoldi;Viviana Silvia Aguilar
+Rosario Rowing Club||Nerina Valeria Sosa;Alfredo Nestor Epstein
+Tigre Boat Club||Ana Elena Bonzi;José Luis Caggianessa
+Buenos Aires Rowing Club||Renato Ernesto Correa Luna;Adriana González
+Club de Regatas La Marina|2|Claudio Massaccesi;Carmen Liliana Bardi
+#59|FA|JM4x
+Club Náutico Zárate|1|Martín Agustín García;Víctor Agustín Gutiérrez;Franco Calvo;Lautaro Barrios
+Club de Remeros Mercedes|2|Nahuel Menéndez Mieres;Francisco Rodríguez Campanella;Alvaro Santiago Silva Chichizola;Felipe Klüber Ferreira
+Club Mendoza de Regatas|3|Juan Galdames;Martín Virdo;Facundo Moyano;Tomas Herrera
+#61|FA|INTM2-
+Club Regatas Rosario|3|Federico Alarcón;Juan Rodrigo Goset
+Club de Regatas La Marina|1|Ezequiel Fernando Giannini;Renzo Agrizio
+Rosario Rowing Club|2|Marcelo Geremia;Angel Baschini
+Club de Regatas La Plata||Germán Deluca;Agustín Fresneda
+#62|FA|INTF1x
+Rowing Club Argentino|1|Andrea Cecilia Bisignano
+Club Náutico Ensenada|2|Merlina Johana Pierini
+Asociacion Civil Tupa Remo y Triatlón|3|Rocío Clarisa Spahn
+Club de Regatas Santa Fe||Camila Pascua
+#63|FA|BF2-
+Club Mendoza de Regatas|1|María Sol Nadal;Griselda Carretero Peiretti
+Club Regatas Rosario|2|Caterina Bodetto;Agustina Jijón
+Tigre Boat Club|3|Vanina Cesario;Giuliana Marina López Kristelevicius
+#64|FA|BLM2-
+Club Canottieri Italiani|2|Alan Acevedo;Julian Daniel Bogao
+Club Náutico Zárate|3|Santiago Ramos;Elías Ezequiel Pirez
+Club Náutico Hacoaj||Alan Barmaymon;Franco De Beer
+Club de Regatas La Marina||Yago Rodriguez Dialaima;Federico Casado
+Club Mendoza de Regatas|1|Iñaki Mañanet;Franco Lattuca
+#66|FA C,E|MASF4x
+Club San Fernando|1|Clarisa Ofelia Melman;Miryam Graciela Hauf;Elba Angela Tarrago;Alejandra Isabel Lora
+Rosario Rowing Club|3|Fabiana Sandra Iriarte;María Verónica Paván;Natalia Verónica Maino;Nerina Valeria Sosa
+Parana Rowing Club|2|Mariana Natalia Lorenzon;Viviana Silvia Aguilar;Diana Hilda Troncoso;Vanesa Sánchez
+#68|FA|LF1x
+Clube de Regatas do Flamengo||Caroline de Carvalho Corado
+Club Canottieri Italiani||Paula Carolina Ruiz
+Tigre Boat Club|1|Lucila Andrea Damario
+Club San Fernando|2|Martina Antonella Melgar
+Club de Remeros Mercedes||Sabrina Diaz
+Club Náutico Hacoaj|3|Karina Verónica Wilvers
+#69|FA|BM4x
+Tigre Boat Club|1|Alan Enzo Weil;Marco Pagnanelli;Santiago Poodts;Axel Haack
+Club Náutico Zárate|3|Pablo Ventura;Kevin Alexis Castrellón;Abraham Rodriguez;Martín Andrés Garcia
+Club de Actividades Acuaticas Atlantis||Tomás Pidre;Agustín Matías Scenna;Brian Mauricio Calderón;Emiliano Soria
+Club Regatas Rosario|2|Franco Moretti;Matías Bodetto;David Miguel Gordo;Federico Pacheco
+#70|FA|BLM1x
+Club de Regatas La Marina|1|Facundo Forneris
+Montevideo Rowing Club|2|Bruno Cetraro Berriolo
+Club de Remeros Mercedes|3|Alvaro Santiago Silva Chichizola
+#71|FA|JM2-
+Club Náutico Zárate|1|Lautaro Barrios;Franco Calvo
+Club de Remeros Mercedes|2|Nahuel Menéndez Mieres;Francisco Rodríguez Campanella
+#72|FA|LM2-
+Club de Regatas La Marina||Franco Agustín Ruiz;Federico Casado
+Club Canottieri Italiani|1|David Fernando Alcaraz Ferreira;Pablo Lizondo
+Club San Fernando|2|Juan Manuel Azurmendi;Frederick Alexander Bruckner
+Club Colonia Rowing||Leandro Joaquín Rodas Correa;Matías Capdevila
+Club Mendoza de Regatas|3|Alejandro Varisco Mansur;Carlo Lauro
+#73|FA|F2-
+Club de Remo Teutonia|2|Sonia Baluzzo Chiaruzzo;Oriana Belén Ruiz
+Club Náutico Zárate|1|Evelyn Maricel Silvestro;Melisa Lorena Antunez
+#74|FA|M1x
+Club Náutico Zárate|1|Nicolás Agustín Silvestro
+Club de Regatas La Marina|2|Joaquin Iwan
+Club de Actividades Acuaticas Atlantis|3|Cristian Alberto Rosso
+#75|FA|M2-
+Club de Regatas La Plata|1|Agustín Díaz;Martín Lasserre
+Campana Boat Club||Rubén Dario Geuna;Joel Alejandro Romero
+Club San Fernando|2|Remo Francisco José Lanzoni;Iván Germán Carino
+#76|FA B,C,D,F|MASX4x
+Club de Remo Teutonia|2|Carolina Galoppo;Maria Florencia Tatangeli;Jeronimo Manuel Laserna;Alberto Carnier Nunes da Silva
+Tigre Boat Club||Gabriel Juan Bottazzini;Elizabeth Jodos Posse;Mercedes Landa;Eduardo Maqueira
+Club Remeros Alberdi|3|Claudia Elizabeth Nieva;Fabiana Sandra Iriarte;Luciano Bonaccorsi;Pablo Daniel Alarcón
+Club San Fernando|1|Clarisa Ofelia Melman;Alejandra Isabel Lora;Enrique Arturo Peralta;Mario Norberto Prado
+#77|FA B|MASM4x
+Campana Boat Club|2|Cristian Ariel Figueroa;Martiniano Carlos Andrés Guerra;Marcelo Fernando Kury;Josué Andrés Viera Veneziani
+Club Mendoza de Regatas|3|Federico Corcull;Carlos Daniel Moyano;Martín Alejandro Rosta;Andrés Cusimano
+Buenos Aires Rowing Club||Santiago De Agostini;Andrés Deandrea;Ignacio Agustín Colonna;Patricio César Tardieu
+Campana Boat Club|1|Gustavo Arenaza;Norberto Pablo Canteros;Juan Pablo Debello;Damián Díaz
+#77|FA C|MASM4x
+Tigre Boat Club||Maximiliano Paglione;Marcelo Freije;Diego Martín Iridoy;Jorge Alejandro Zwanck
+Club De Remeros Escandinavos|3|Gustavo Manuel Pérez;Niels Jorge Scherling;Adrián Eduardo Mangiante;Nicolás Alejandro Dolberg
+Club de Regatas Concordia|2|Santiago Luis Martin;Guillermo Dario Busch;Emanuel Leonardo Moretti;Jose Luis Nalivaiko
+Tigre Boat Club|1|José Luis Caggianessa;Alejandro Cesar Gianazza;Rubén Atilio Ensunza;Pablo Ernesto Pasman
+#77|FA D,H|MASM4x
+Parana Rowing Club||Marcelo Itharte;Ricardo Andres Alvarez;Gustavo Oscar Calderón;Diego Marcelo San Martin
+Club de Regatas La Marina|2|Guillermo Massaccesi;Claudio Massaccesi;Mariano Martin Apolloni;Javier Pedro Alvarez
+Club Regatas Rosario|1|Andrés Jorge Fernández Madero;Nestor Bodetto;Carlos Jorge Maknis;Omar Teodoro Ferrari
+Club Nacional de Regatas||Daniel Botti;Gerardo Maquiel;Andrés Elola;Fabrizio Maneiro
+Club Deportivo de Puerto Sajonia|3|Rubén Darío Sosa Marín;Luis Anselmo Torres Núñez;Ricardo Ramiro Alonso;Andrés Retamal Pérez
+Club Canottieri Italiani||Donato Papeo;Jorge Occhiuzzo;Victor Ernesto Ingrassia;Adolfo Belliard
+#79|FA|INTM1x
+Club de Actividades Acuaticas Atlantis|1|Erik Germán Calderón
+Club Mendoza de Regatas|2|Nahuel Salido
+Club de Actividades Acuaticas Atlantis|3|Bautista Franco
+#80|FA|F4x
+Club de Remo Teutonia|3|Clara Montaña;Juana Ferrario;Sonia Baluzzo Chiaruzzo;Oriana Belén Ruiz
+Club Náutico Zárate|2|Sofia Antonela Conte;Evelyn Maricel Silvestro;Rocio Soledad Galop;Melisa Lorena Antunez
+Tigre Boat Club|1|Vanina Cesario;Giuliana Marina López Kristelevicius;Milka Kraljev;Lucila Andrea Damario
+Club San Fernando||María Paula Berón;Antonia Geraci;Martina Antonella Melgar;Manuela Messina
+#81|FA|F8+
+Club Náutico Zárate|2|Camila Villavicencio Alberro;Sofia Antonela Conte;Micaela Florencia Hughes;Rocio Soledad Galop;Brisa Juliana Galop;Sabrina Candela García;Evelyn Maricel Silvestro;Melisa Lorena Antunez|Candelaria Ulchak
+Club Mendoza de Regatas|1|Victoria Gili;Agustina Berchessi;Veronica Quagliariello;Lucia Julian Bidot;Guadalupe Palacio;Laura Galdames;María Sol Nadal;Griselda Carretero Peiretti|Joel Infante
+Club de Remeros Mercedes|3|Josefina Jamen;Emiliana Goro;Alejandra Curbelo;Juliana Etchevarne;Zoe Danaé Acosta Vassella;Macarena Bonilla;Ynella Aires Alzugaray;Sabrina Diaz
+#83|FA|M8+
+Club San Fernando|1|Joaquin Riveros;Nicolás Orellana;Marcos César Morales Sarmiento;Victor Sebastian Claus;Federico Agustin Godoy;Rodrigo Hernán Murillo;Iván Germán Carino;Remo Francisco José Lanzoni|Antonella Joana Lupo
+Club de Regatas La Marina|2|Martín Tomás Bonini;Walter Damián Navarro;Lucas Matias Bustos;Rodrigo Ezequiel Ruiz;Joaquin Iwan;Alejandro Matias Colomino;Franco Agustín Ruiz;Facundo Forneris|Agustina Mariana Lanfranco
+Club de Regatas La Marina|3|Renzo Agrizio;Ezequiel Fernando Giannini;Valentino Balzarini Jara;Santiago Martinez Gaitero;Mariano Ayala;Tomas Alberto Lucotti;Federico Casado;Lucas Reynoso|Valentino Pasqualini
+#84|FA|MASF8+
+Club San Fernando|1|Carmen Liliana Bardi;Adriana González;Clarisa Ofelia Melman;Elba Angela Tarrago;Cecilia Cohen;Miryam Graciela Hauf;Martina Isabela De Agostini;Alejandra Isabel Lora|Hernán Eduardo Galdeano
+Tigre Boat Club|2|María Paula Rompani;Fabiana Sandra Iriarte;Elizabeth Jodos Posse;Mercedes Landa;María Estela Luna;Ana Elena Bonzi;Daniela Elizabeth Bustos;María Verónica Chequin|Eduardo Maqueira
+Club Canottieri Italiani|3|Verónica Schwartz;Paula Tobar;Miriam Adriana Galicer;Patricia Andrea Mazzoni;Cecilia Diaz;Ximena Ruiz Cugat;Silvana Raquel Vago;Claudia Elizabeth Nieva|Nerina Valeria Sosa
+Club de Remo Teutonia||Carolina Galoppo;Maria Florencia Tatangeli;Viviana Atanes;Carolina Logan;Andrea Viviana Luján;Maria Esquivel;Patricia Diaz;Myriam Mumbach Coste|Mirta Graciela Romano
