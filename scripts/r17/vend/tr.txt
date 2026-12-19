@@ -1,0 +1,86 @@
+#1|4-|jun|M|
+crt|2|Franco Civetta;Cristobal Eujanian;Facundo Paulukis;Ramiro Romano
+cmr|1|Juan Galdames;Martin Virdo;Lucas Gallardo;Tomas Herrera
+sausalito|3|Carlos Valle Valdebenito;Esteban Muñoz Pastene;Vicente Marchant Martinez;Sebastian Martinez Cañas
+#2|1x|lib|M|Final B
+cmr|2|Emir Ayub
+titanium|None|Bernardo Guerrero
+crb|1|Diderik Lamuniere
+inger|3|Eric Cárdenas Morales
+#3|1x|lib|M|Final A
+crlm|1|Joaquin Iwan
+crt|3|Osvaldo Juan Ariel Suárez
+crt|2|Francisco Jonás Esteras
+bigornia|4|Andres Laesprella
+#4|2-|lib|M|
+crci|2|Marcelo Medina;Felipe Inostroza
+cmr|1|Pablo Mahnic;Diego Gallina
+barc|3|Francisco Artagaveytia;Tomas Van Gelderen
+#5|1x|lib|F|
+cmr|3|Maria Sol Nadal
+crt|1|Oriana Ruiz
+bigornia|2|Ilen Carballo
+llacolen|4|Fátima Sánchez Venegas
+#6|1x|jun|M|
+sausalito|4|Daniel Poo Venegas
+cmr|2|Tomas Herrera
+sausalito|3|Leonardo Bereño Paredes
+sanpedro|1|Francisco Hernández
+#7|2x|lib|M|
+cmr|4|Enzo Zanghi;Ignacio Perez Burgos
+crt|1|Francisco Jonás Esteras;Osvaldo Juan Ariel Suárez
+bigornia|2|Lucas Carballo;Andrés Laesprella
+titanium|3|Bernardo Guerrero;Anibal Aravena
+#8|2-|jun|M|
+sausalito|2|Marcelo Poo Venegas;Martin Carrasco Aguilera
+cmr|1|Lucas Gallardo;Martin Virdo
+inger|3|Rogelio Urra Garrido;Cristóbal Hernández Carrillo
+#9|4x|jun|F|
+sausalito|2|Josefa Miranda Macher;Sophia Miranda Macher;Valentina Moya Bellido;Carla Beretta Galdamez
+aleman|1|Paulina Ilabaca;Isidora Ferrero;Claudia Allen;Barbara Gonzalez
+llacolen|3|Dana Meissburger Flores;Trinidad Sánchez Venegas;Belen Pujol Cifuentes;Daniela Herrera Leal
+#10|4-|lib|M|
+cmr|1|Nelson Martinez Hodde;Diego Gallina;Pablo Mahnic;Carlo Lauro
+crci|2|Marcelo Medina;Felipe Inostroza;Juan Schnaidt;Tomas Ward
+crlm|3|Pablo Aguirre;Julian Coombes;Joaquin Iwan;Santiago Martinez Gaitero
+#11|2x|lib|F|
+cmr|2|Maria Sol Nadal;Michelle Etchebaster
+aleman|3|Paulina Ilabaca;Barbara Gonzalez
+crt|1|Oriana Belén Ruiz;Sonia Baluzzo Chiaruzzo
+crci|4|Katherine Retamal;Isidora Vivanco
+#12|1x|jun|F|
+llacolen|4|Fátima Sánchez Venegas
+sausalito|1|Isidora Neimeyer W
+crb|2|Lucia Embrioni
+cmr|3|Griselda Carretero Peiretti
+#13|2x|jun|M|
+sausalito|4|Leonardo Bereño Paredes;Daniel Poo Venegas
+cmr|1|Facundo Moyano;Mauro Lopresti
+inger|2|Alonso Poblete Araneda;Cristóbal Hernández Carrillo
+crb|3|Franco Dal Farra;Juan Nehuen Huenchual
+#14|2x|jun|F|
+bigornia|3|Aldana Giménez;Lucia Morales
+barc|2|Manuela Aredes;Olivia Peralta Martinez
+crmiramar|1|Daniela Alvarez;Paula Sepulveda
+cnh|4|Valentina Martínez;Martina Laborde
+#15|8+|jun|M|
+sausalito|3|Leonardo Bereño Paredes;Daniel Poo Venegas;Marcelo Poo Venegas;Martin Carrasco Aguilera;Carlos Valle Valdebenito;Esteban Muñoz Pastene;Vicente Marchant Martinez;Sebastian Martinez Cañas
+cmr|1|Maximino Costantini;Martin Virdo;Juan Galdames;Juan Manuel Luján Cornejo;Facundo Moyano;Mauro Lopresti;Tomas Herrera;Lucas Gallardo|Gabriel Martín López
+biobio|2|Aurelio Mosciatti;Felipe Medel;Nicolas Carrasco;Nicolas Beltran;Leonardo Herrera;Alonso Villablanca;Agustin Donoso;Jose Bravo|Bruno Bertoni
+#16|2x|nov|F|
+escnavalchile|None|Catalina Verdejo;Joseline Ortega
+cmr|1|Victoria Gili;Lucia Julian Bidot
+crlm|2|Carolina Morh;Carla Ferreyra
+#17|8+|lib|M|Final B
+escnavalchile|1|Thomas Wilckens Lost;José Marin Normabuena;Elias Muñoz Donoso;Nicolas Moreno Aldunate;Matias Cerda Villanueva;José Davila Gonzalez;Felipe Martinez Solari;Diego Neira Fernandez|Joseline Ortega Gonzalez
+inger|2|Alonso Poblete Araneda;Cristóbal Hernández Carrillo;Rogelio Urra Garrido;Maximiliano Devcic Melo;Joel Macias Fernández;Felipe Fonseca Peña;Eric Cárdenas Morales;Mauricio Matamala|Javier Concha Maurelia
+enm|3|Bruno Ojeda;Pedro Pascual;Santiago Lopez;Nicolas Siderakis;Marcos Pujol;Emanuel Palma;Fernando Trevisan;Jorge Opazo|Juan Navarro
+#18|2x|nov|M|
+sanpedro|4|Thomas Valenzuela;Matias Valenzuela
+bigornia|1|Franco Rey;Facundo Gómez
+cmr|2|Juan Salem;Gaspar Viciana
+cnh|3|Valentín Coombes;Lucas Groszmann
+#19|8+|lib|M|Final A
+crci|2|Marcelo Medina;Felipe Inostroza;Pablo Puentes;Tomas Ward;Joaquin Faundez;Juan Schnaidt;Sebastian Ascencio;Pablo Ruiz|Claudia Gacitua
+cmr|1|Alejandro Varisco Mansur;Iñaki Mañanet;Nicolai Fernandez;Diego Gallina;Nelson Martinez Hodde;Gonzalo Buso;Pablo Mahnic;Carlo Lauro|Joel Infante
+crlm|3|Pablo Aguirre;Ezequiel Fernando Giannini;Julian Coombes;Santiago Martinez Gaitero;Joaquin Iwan;Alejandro Matias Colomino;Lucas Matias Bustos;Diego Gracia|Carla Ferreyra
