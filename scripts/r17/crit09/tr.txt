@@ -1,0 +1,189 @@
+#1|Single Menor Masculino|1x|men|M
+crlm|4|ROSALES
+prc|3|CALDERON
+crt|1|CIVETTA
+crsn|2|CLAVERINI
+crsn|5|MULLER
+rrc|6|GALEANO
+#2|Cuatro Sin Menor Masculino|4-|men|M
+cnz|1|ROGGI/DECILLO/GARCÍA/FAJARDO
+barc|2|MIGUENS/LUCHIA PUIG/ERRAMOUSPE SARAVIA/BARATTI
+#3|Doble par Menor Femenino|2x|men|F
+acr|2|PESQUEIRA/RONDOT
+cnz|1|HUGHES/GARCÍA
+#4|Single Menor Femenino|1x|men|F
+rca|3|CARRIZO
+caaa|2|MAITEU DALL'ORSO NOVAS
+cci|1|GEMINIANI
+cnh|4|LABORDE
+#5|Doble par Menor Masculino|2x|men|M
+cnz|2|FAJARDO/SILVA
+crr|1|PACHECO/GIMENEZ
+crlp|4|CICHELLO/CANCELIERE
+crsn|5|CARIGNANI/BRANDT
+crt|3|BUCHMÜLLER/BORTOLUSSI
+rrc|6|IGARZABAL/RODRIGUEZ
+#7|Single Junior Masculino|1x|jun|M
+caaa|5|MANTOVANO
+crr|1|PACHECO
+csf|2|DAL FARRA
+tbc|4|PAGNANELLI
+barc|3|DICKSON
+tupa|6|SANCHIS
+#8|Single Junior Femenino|1x|jun|F
+crsn|1|PISANI
+cnz|2|GALOP
+#9|Single Master Femenino|1x|mas|F
+rrc|1|SOSA
+crlm|2|ROMPANI
+#10|Single Master Masculino|1x|mas|M|Serie 1
+cnh|2|GEILER
+crcon|1|NALIVAIKO
+crsf|3|ROSATI
+#10|Single Master Masculino|1x|mas|M|Serie 2
+rca|1|PERALTA
+crlp|3|CIPRIANO
+crr|4|FURIASSE
+tbc|2|GIANAZZA
+rca|5|FARAONE
+#13|Single Cadete Femenino|1x|s14|F
+crt|1|MONTAÑA
+crlm|2|NEIFF
+#14|Doble par Master Femenino|2x|mas|F
+barc|3|GONZÁLEZ/JODOS POSSE
+rrc|2|PAVAN/MAINO
+crt|1|GALOPPO/TATANGELI
+#16|Doble par Junior Masculino|2x|jun|M
+crsf|3|GONZALEZ NATALI/LURASCHI
+crt|2|PETTINARI VISIR/EUJANIAN
+prc|5|MOREYRA/MUÑOZ
+cralb|4|CORONEL/COCERES
+caaa|1|SCENNA/PIDRE
+bigornia|6|ALVAREZ/GIMENEZ
+#17|Single Inicial Femenino|1x|ini|F
+cnh|3|MAZUR
+rrc|1|FERRERO
+crsf|2|LEONHARDT
+#18|Single Intermedia Masculino|1x|int|M
+barc|2|VAN GELDEREN
+cnh|6|GOLBERG
+csf|4|BRIZUELA
+crsf|5|TRUCCO
+crsn|1|DE SANTIS
+crt|3|FREITAS
+#19|Doble par Junior Femenino|2x|jun|F
+cralb|4|CORONEL/LA MANNA
+cnh|6|MARTÍNEZ ARDILA/BALLARINO
+crt|3|MONTAÑA/FERRARIO
+cnz|1|VILLAVICENCIO ALBERRO/SILVESTRO
+bigornia|2|GIMENEZ/JULIÁN
+acr|5|CASAZZA DURÁN/PEREZ
+#20|Cuatro Con Intermedia Masculino|4+|int|M
+crr|2|QUINTEROS/GOSET/FURNARI/ALARCÓN/ORTIZ
+crlm|1|BUSTOS/RODRIGUEZ RAMOS/AGRIZIO/GIANNINI/LANFRANCO
+#21|Cuatro Sin Junior Masculino|4-|jun|M
+cnz|1|GARCÍA/GUTIÉRREZ/BARRIOS/CALVO
+crt|2|CAPURRO/EUJANIAN/PETTINARI VISIR/CIVETTA
+#22|Single Inicial Masculino|1x|ini|M
+crsf|3|ALTAMIRANO
+crsf|1|TRUCHET
+cnh|2|PEREZ
+#23|Single Sub 23 Peso Ligero Masculino|1x|bl|M
+crlm|1|FORNERIS
+crsf|4|BUSSO
+cnz|3|CASTRELLÓN
+barc|2|DICKSON
+#24|Single Sub 23 Peso Ligero Femenino|1x|bl|F
+cnz|1|SILVESTRO
+#26|Doble par Master Mixto|2x|mas|X
+tbc|1|JODOS POSSE/GIANAZZA
+crt|3|ATANES/DELLIERA
+cnh|2|GEILER/ROMPANI
+#28|Single Cadete Masculino|1x|s14|M
+barc|3|AREDES
+cnz|2|ARLETTAZ LOPEZ
+crt|4|FIERRO
+crlp|5|PIERRINI
+crr|1|PACHECO
+#29|Single Sub 23 Masculino|1x|b|M
+cnz|3|GARCIA
+csf|2|RIVEROS
+crr|1|PACHECO
+#30|Doble par Sub 23 Peso Ligero Masculino|2x|bl|M
+cnz|3|BUTUZ/RAMOS
+crlm|2|COOMBES/STECK
+tbc|1|NAVARRO/POODTS
+#31|Single Intermedia Femenino|1x|int|F
+tupa|2|SPAHN
+cnh|5|LABORDE
+crlp|3|FRANGUL
+crsf|4|PASCUA
+rca|1|BISIGNANO
+#32|Single Sub 23 Femenino|1x|b|F
+csf|1|GERACI
+#35|Doble par Sub 23 Masculino|2x|b|M
+caaa|2|CALDERÓN/SORIA
+barc|3|ARTAGAVEYTIA/GIL DÍAZ DE VIVAR
+cnz|1|CALVO/BARRIOS
+#37|Doble par Cadete Masculino|2x|s14|M
+cnz|1|PONCE/ARLETTAZ LOPEZ
+cci|3|PUNTILLO/PEREZ
+barc|2|AREDES/BLACKER
+#34|Doble par Intermedia Masculino|2x|int|M
+bigornia|3|CARBALLO/RAY
+caaa|5|CALDERÓN/FRANCO
+cralb|2|DOTTA/DE MOYA
+barc|1|RAFFO/VAN GELDEREN
+crr|4|ALARCÓN/GOSET
+#38|Cuatro Sin Master Masculino|4-|mas|M
+barc|1|DE AGOSTINI/CAIMI VIDAL/DE FRANCESCO/DE LA VEGA
+#39|Doble par Sub 23 Femenino|2x|b|F
+cralb|2|ROBLES/MURO
+tbc|1|LÓPEZ KRISTELEVICIUS/CESARIO
+crr|3|BODETTO/JIJÓN
+#36|Doble par Master Masculino|2x|mas|M|Serie 1
+rca|2|GRICOLO/SELTMAN
+csf|3|ENSUNZA/CAGGIANESSA
+barc|1|DEANDREA/COLONNA
+crt|4|LASERNA/DELLIERA
+#40|Cuatro Sin Sub 23 Masculino|4-|b|M
+crr|2|SGUASSERO/GORDO/MORETTI/GAUTO
+cnz|1|VENTURA/GUTIÉRREZ/RODRIGUEZ/GARCIA
+#36|Doble par Master Masculino|2x|mas|M|Serie 2
+crlp|1|BOSNIC/ISAAC
+#45|Single Senior Femenino|1x|sen|F
+tbc|2|DAMARIO
+crt|4|RUIZ
+cnz|3|ANTUNEZ
+cralb|5|DOTTA
+crr|6|MONETTI
+cnh|1|WILVERS
+#42|Single Peso Ligero Masculino|1x|l|M
+cnz|2|CABRERA
+tbc|3|CAMPASSI
+caaa|5|PEZZENTE
+caaa|1|AVALLE
+prc|4|ALFARO
+caaa|6|LAVARELLO
+#44|Single Senior Masculino|1x|sen|M
+cralb|1|LINGENFELDER
+csf|5|GODOY
+bigornia|4|LAESPRELLA
+tbc|2|ORSARIA
+csf|3|CARINO
+#48|Doble par Peso Ligero Masculino|2x|l|M
+crlp|3|LOCINO/VALENZUELA
+tbc|2|PAGNANELLI/POODTS
+caaa|1|DOEYO/PEZZENTE
+#49|Cuatro Sin Senior Femenino|4-|sen|F
+cnz|1|CONTE/HUGHES/GALOP/GARCÍA
+#50|Doble par Senior Masculino|2x|sen|M
+crlp|1|SANCHEZ/LASSERRE
+crt|3|GROH/SCHOO
+crr|2|GORDO/PACHECO
+#51|Doble par Senior Femenino|2x|sen|F
+cnz|3|GALOP/ANTUNEZ
+crt|1|BALUZZO CHIARUZZO/RUIZ
+tbc|2|LÓPEZ KRISTELEVICIUS/DAMARIO
+#52|Cuatro Sin Senior Masculino|4-|sen|M
+crlm|1|BUSTOS/RUIZ/CASADO/RUIZ
