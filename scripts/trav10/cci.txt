@@ -1,0 +1,44 @@
+M30|05:06:07,20|Krenek,Carlos,crlm|Goñi Canosa,Gast*,crlm|Morales,Marcos,crt
+M50|05:09:13,26|Bronca,Marcelo,rca|Trnka,Daniel,rca|Vons,Guillermo,rca
+M30|05:13:31,96|Leguizamon,Mauri*,cra|Gracia,Diego,crlm|Guarnieri,Alexis,rca
+M20|05:14:23,34|Senderovsky,Adr*,cnh|Krupnik,Enrique,cnh|Krupnik,David,cnh
+M30|05:18:58,81|Vieyra,Josue,cbc|Bragan,Gustavo,nrc|Kury,Marcelo,nrc
+M30|05:23:42,78|Kenny,Bernardo,rca|Larroy,Federico,rca|Baraldo,Adrian,rca
+M20|05:30:18,10|Moldavsky,Nicola*,tbc|-,Erhart Del Campo,tbc|Selvaggi,Sergio,tbc
+M40|05:31:10,18|Amatrian,Fernand*,crsn|Bachella,Julian,crsn|Cicerchia,Mario,crsn
+M55|05:35:35,45|Costa,Daniel,cra|Frasson,Atilio,cra|Horvath,Eduardo,cra
+M55|05:38:11,53|Magrini,Edgardo,cra|Martin,Hugo,cra|Delichoti,Olga,cra
+M55|05:41:43,25|Tiszler,Angel,cnh|Szylder,Daniel,cnh|Dizencielsky,Carlos,cnh
+F40|05:42:52,23|Elias,Silvina,crlm|Bottini,Daniela,crlm|Navas,Juan,crlm
+M40|05:45:35,33|Larcade,Gaston,barc|Lleonart,Sebastian,barc|D'Auro,Maximiliano,barc
+M40|05:47:37,23|Perez Moreno,Ca*,barc|Benedit,Javier,barc|Schoo,Enrique,barc
+M50|05:49:12,97|Carcagno,Carlos,nrc|Jovenich,Luis,nrc|Liberman,Marcelo,nrc
+M40|05:50:03,69|Finelli,Javier,cre|Scherling,Niels,cre|Dolberg,Nicolas,cre
+M20|05:52:16,17|Sfeir,Leonardo,rca|Kennel,Facundo,rca|Wilvers,Karina,rca
+M60|05:52:38,71|Bini,Angel,rca|Casafuz,Armando,rca|Giacometti,Jose Mar*,rca
+M40|05:55:50,59|Rossi,Andres,barc|Calvi,Pablo,barc|Araoz,Luis,barc
+M55|05:56:33,95|Ingrassia,Victor,cci|Esquivel,María,cci|Correa Luna,Renato,barc
+M60|05:56:41,30|Carrere,Miguel,crlm|Olcese,Juan Manuel,crlm|Bustamante,Juan An*,crlm
+F30|05:58:27,81|Filadoro,Marisa,cra|Marchionini,Carla,cra|Sapir,Melina,cra
+F40|06:00:02,37|Halabi,Marcelo,cnh|Mazur,Tamara,cnh|Galicer,Miriam,cnh
+M60|06:01:19,51|Schoo,Carlos,barc|Fumagalli,Luis Mar*,barc|De Lusarreta,Eduar*,barc
+M20|06:05:29,13|D'Angelo,Santiago,cci|Romero,Patricio A,cci|Castell,Hernan,cnaval
+M30|06:05:55,29|Silveyra,Miguel,barc|Vittone,Andres,barc|Lahitou,Juan Pablo,barc
+M50|06:15:13,46|Gloger,Guillermo,crt|Gasparro,Guiller*,crt|Saullo,Eugenio,crt
+F30|06:16:24,23|Cuellar,Zyndy,cra|Komel,Daniela,cra|Benincasa,Luis,cra
+M40|06:21:24,23|Barbieri,Mariano,tbc|Garcia,Alberto,tbc|Piskulich,Erica,tbc
+M40|06:26:32,53|Tricio,Alejandro,lcr|Tobal,Sergio,lcr|Chanes,Alejandro,cra
+F30|06:31:34,22|Rodriguez,Celest*,rca|Noriega,Mercedes,rca|Fernandez,Santiago,rca
+M55|06:35:48,72|Iotti,Daniel,cra|Persico,Juan Carl*,cra|Yan,Wina,cra
+M55|06:39:57,02|Gradin,Mariano,barc|Hug,Alejandro,barc|Aredes,Lisandro,barc
+M55|06:43:29,07|Casal,Eduardo,cra|Laborde,Juan Carl*,cra|Musella,Carlos,cra
+M65|06:45:13,05|Blumencranz,Ber*,cnh|Blumencranz,Simo*,cnh|Arroyo,Daniel,cral
+F40|06:47:00,32|Reynes Abregu,La*,crlm|Cortes,Leticia,crlm|Lema,Eduardo Luis,crlm
+M60|06:57:37,16|Lamarque,Gilbert*,barc|Bellovard,Guiller*,barc|Picozzi,Roberto,barc
+M70|07:06:14,54|Bigi,Cesar,cci|Figari,Juan,cci|Cicco,Juan,cci
+M60|07:09:26,34|-,Gomez Fuentealba,cci|Olivera,Eduardo,cci|Traverso,Gabriel,barc
+F50|07:15:07,86|Frutos,Mariana,barc|Browne,Mariana,barc|Madero,Rafael,barc
+F55|07:27:08,74|Lusarreta,Lilia*,barc|Highton,Leonor D*,barc|Ruiz Panelo,Ma. Susa*,barc
+M55|07:34:10,14|Micelli,Carlos Ho*,crlm|Winokur,Jorge Al*,crlm|Gonzalez,Pablo,crlm
+F40|07:53:07,35|Gasso,Maria Jose,barc|Garriga,Andrea,barc|Willemyns,Margarit*,barc
+M55|07:56:08,22|Rollandi,Ricardo,cci|Porta,Gonzalo,cci|Kosluk,Anatolio,cci
