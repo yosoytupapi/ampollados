@@ -1,0 +1,76 @@
+#1|2-|sen|M|Peso ligero|2000
+cmr|1|Juan Cruz Nadal;Francisco Zanghi
+barc|2|Agustín Molina;Matias Fernandez Madero
+#3|1x|lib|M||1000
+cmr|1|Diego Gallina
+tbc|2|Juan Campassi
+bigornia|3|Matias Gonzales
+#4|4-|lib|M||1000
+cmr|1|Gonzalo Buso;Alejandro Varisco;Agustin Radero;Norberto Paez
+barc|2|Matias Fernandez Madero;Agustin Molina;Nicolas Emina;Jorge Barbosa
+#5|1x|lib|F|Serie 1|1000
+barc|1|Stefania Beraldo
+cmr|2|Verónica Quagliariello
+#7|1x|lib|F|Serie 2|1000
+cmr|1|Yazmin Fernandez
+barc|2|Debora Lince
+#8|2x|lib|M||1000
+cmr|1|Gonzalo Buso;Santiago Buso
+bigornia|2|Mario Villagra;German Villagra
+#9|1x|jun|M||1000
+cmr|1|Hugo Ojeda
+barc|2|Agustin Molina
+bigornia|3|Federico Murua
+#10|2-|lib|M|Serie 1|1000
+cmr|1|Agustin Radero;Norberto Paez
+barc|2|Nicolas Emina;Jorge Barbosa
+#11|2-|lib|M|Serie 2|1000
+tbc|1|Joaquín Iwan;Diego López
+crlm|2|Martin Bonini;Diego Gracia
+#12|8+|jun|M||1000
+cmr|1|Leandro Nobile;Franco Dell Angola;Nicolas Sosa;Pablo Petruk;Francisco Zanghi;Juan Cruz Nadal;Emiliano Iervolino;Hugo Ojeda|Juan Francisco Pascual
+crlm|2|Guido Serman;Maximiliano Malvicino;Pablo Szendrowski;Diego Ballesteros;Maximiliano Farias;Emiliano Perez Pace;Julian Perez Pace;Franco Bonini|Antonella D'Accorso
+#13|2x|lib|F||1000
+cmr|1|Karen Rivero;Veronica Quagliariello
+barc|2|Stefanie Beraldo;Andrea Christodoulou
+#14|8+|lib|M||1000
+cmr|1|Diego Gallina;Alejandro Varisco;Gonzalo Buso;Matias Di Lorenzo;Agustín Radero;Santiago Buso;Francisco Zanghi;Norberto Paez|Juan Francisco Pascual
+crlm|2|Martin Bonini;Diego Gracia;Alejandro Colomino;Diego Ballesteros;Pablo Farias;Diego Candiga;Martin Sosa;Fabricio Casado|Antonella D'Accorso
+#101|1x|men|M|Encuentro master y menores|1000
+cmr|1|Franco Dell Angola
+cmr|2|Leandro Nobile
+#104|1x|mas|M|Cat. H|1000
+crlp|1|Oscar Cid de la Paz
+mrc|2|Oscar Tavarez
+#105|2x|men|M|Encuentro master y menores|1000
+cmr|1|Pablo Petruk;Nicolas Sosa
+barc|2|Rodrigo Ardiles Reibel;Pablo Van Gelderen
+#106|1x|mas|M|Cat. E+F|1000
+cmr|1|Guillermo Sanchez Peña
+barc|2|Hernan Galdeano
+crc|3|Mario Bajac
+#108|1x|men|F|Encuentro master y menores|1000
+nrc|1|Cecilia Leonardi
+cmr|2|Laura Galdames
+cmr|3|Michelle Etchebaster
+bigornia|4|Sofia Moya
+#109|2x|mas|M|Cat. A+B|1000
+nrc|1|Gustavo Bragan;Mario Giuse
+barc|2|Maximiliano Costantini;Gastón Larcade
+#110|2x|mas|M|Cat. C+D|1000
+barc|1|Hernan Galdeano;Agustin Rocha
+csdba|2|Luis Grimoldi;Jorge Garcia
+#111|2x|men|M|Encuentro master y menores|1000
+cmr|1|Francisco Pascual;Franco Sotile
+cmr|2|Jorge Jalaf;Rodrigo Gili
+cmr|3|Walter Bucolo;Renzo Gutiérrez
+#112|2-|mas|M||1000
+cmr|1|Marcelo Berchessi;Enrique Tersoglio
+cmr|2|Cesar Gumilla;Arturo Castillo
+#113|1x|mas|M|Cat. B+C|1000
+sausalito|1|Luis Opazo
+barc|2|Agustin Rocha
+#115|2x|men|F|Encuentro master y menores|1000
+cmr|1|Lucia Ramirez;Virginia Favaro
+nrc|2|Cecilia Leonardi;Giuliana Spala
+cmr|3|Laura Galdames;Michelle Etchebaster
