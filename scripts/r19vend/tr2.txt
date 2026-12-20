@@ -1,0 +1,73 @@
+#101|4-|jun|M||Final
+cmr|1|Gabriel López;Joaquín Kemelmajer;Franco Zufía;Bruno Martínez
+cnh|2|Mateo Violini;Nicolás Tiago Belfiore;Santino Menin;Agustín Pastorino Fernández
+crlima|3|César Enrique Cipriani Robles;Ignacio Garavito Villacorta;Franco Nicolás Van Oordt López;Vincenzo Giurfa Sanguineti
+#102|1x|lib|M||Final B
+nrc|1|Martín Rodríguez
+crha|2|Santiago Vega
+cmr|3|Federico Minto
+bigornia|4|Franco Rey
+#103|1x|lib|M||Final A
+crci|1|Carlos Munnier González
+#104|2-|lib|M||Final
+cmr|1|Franco Latuca;Martín Virdo
+crci|2|Nicolás Andrés Pérez Medina;Germán Ignacio Otárola Badilla
+#105|1x|lib|F||Final
+crlima|1|Pamela Noya Reyes
+cmr|2|María Sol Nadal
+bigornia|3|Ilen Carvallo
+cnh|4|Daniela Alejandra Freisz
+#106|1x|jun|M||Final
+cmr|1|Martín Cadile
+crlm|2|Tomás Rosales
+crlima|3|Vincenzo Giurfa Sanguineti
+cnh|4|Joaquín Cosiansi
+#107|2x|lib|M||Final
+cmr|1|Carlo Lauro;Tomás Herrera
+bigornia|2|Andrés Laesprella;Lucas Carvallo
+#108|2-|jun|M||Final
+cmr|1|Hernán Herrera;Franco Civetta|;cmr,crt
+#109|4x|jun|F||Final
+cmr|1|Camila Graziotin;Victoria Pettina;Ana Vallerin;Agustina Berchessi
+tbc|2|Sofía Bueno;Iara Spitznagel;Victoria Castro;Rocío Rojas
+#110|4-|lib|M||Final
+cmr|1|Ariel Sánchez;Gaspar Viciana;Iñaki Mañanet;Martín Virdo
+crci|2|Germán Ignacio Otárola Badilla;Joaquín Ignacio Faúndez Valdés;Tomás Ignacio Ward Oyarzún;Kevin Carlos Peña Solar
+crlm|3|Mariano Ayala;Julián Coombes;Valentín Coombes;Federico Casado
+#111|2x|lib|F||Final
+crlima|1|Pamela Noya Reyes;María José Brigneti Sandoval
+cmr|2|Guadalupe Palacio;Griselda Carretero
+crci|3|María Belén Sanhueza Ulloa;Isidora Paulina Ferrera Cordero
+#112|1x|jun|F||Final
+crlm|1|Martina Neif
+crlima|2|Salema Schroth Brake
+nrc|3|Julieta Britos
+tbc|4|Rocío Rojas
+#113|2x|jun|M||Final
+crlm|1|Tomás Rosales;Federico Steck
+cmr|2|Hernán Herrera;Facundo Tersoglio
+crlima|3|Lucas Salmón Hernández;Joaquín Carpio-Rivero
+cnh|4|Joaquín Cosiansi;Thomas Goldman
+#114|2x|jun|F||Final
+cmr|1|Camila Graziotin;Agustina Berchessi
+barc|2|Olivia Peralta Martínez;Maia Kormer
+crlima|3|Salema Schroth Brake;Michela Salsi Velasco
+crvalpo|4|Paz Vargas;Sofía Carrasco
+#115|8+|jun|M||Final
+cmr|1|Bruno Martínez;Franco Zufía;Joaquín Kemelmajer;Hernán Herrera;Facundo Tersoglio;Martín Mansilla;Augusto Cuello;Gabriel López
+crci|2|Luca Antonio Visintini Silva;Roberto Ignacio Toloza Olivares;Bastián Andrés Casas Pezo;Esteban Alonso Zúñiga Arriagada;Alonso Alejandro Oyarzún Acevedo;Agustín Antonio Muñoz Cisternas;Daniel Isaac Puentes Castillo;José Manuel Sáez Montoya
+#116|2x|nov|F||Final
+cmr|1|Carla Latuca;Anabella Mendoza
+barc|2|Catalina Amador;Alexia López León
+crha|3|Melina Hoox;Sofía Bordomas
+#117|8+|lib|F||Final
+cmr|1|Griselda Carretero;María Sol Nadal;Laura Galdame;Guadalupe Palacio;Camila Graziotin;Victoria Gilli;Ana Vallerin;Agustina Berchessi
+cnh|2|Daniela Alejandra Freisz;Martina Neif;Valentina Garat;Ilen Carvallo;Olivia Peralta Martínez;Maia Kormer;Pamela Noya Reyes;María José Brigneti Sandoval|Lola Maia;cnh,crlm,crlm,bigornia,barc,barc,crlima,crlima
+#118|2x|nov|M||Final
+cnh|1|Mauro Marquez Tissera;Rubén Pérez
+cmr|2|Matías Aguilar;Mariano Giménez
+nrc|3|Patricio Araya;Alan Machado
+crci|4|Vicente Araya Duarte;Joaquín García Rivera
+#119|8+|lib|M||Final A
+cmr|1|Hernán Herrera;Iñaki Mañanet;Ariel Sánchez;Diego Gallina;Pablo Mahnic;Martín Virdo;Tomás Herrera;Carlo Lauro|Joel Infante
+crci|2|Joaquín Ignacio Faúndez Valdés;Kevin Carlos Peña Solar;Christian Alejandro Rondanelli Lacrampe;René Philippe Thibaut Quezada;Carlos Roberto Munnier González;Tomás Ignacio Ward Oyarzún;Nicolás Andrés Pérez Medina;Germán Ignacio Otárola Badilla

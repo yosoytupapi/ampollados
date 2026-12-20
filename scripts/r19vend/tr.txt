@@ -6,7 +6,7 @@ crha|1|Tiago Bazán
 crlm|2|Marco Hammar
 crci|3|Horacio Ruiz García
 #2|2x|mas|M||Serie 1
-crci|1|Christian Rondanelli;Patricio Lagos
+crci|1|Christian Alejandro Rondanelli Lacrampe;Patricio Lagos
 cmr|2|Enrique Ureña;Ricardo González
 barc|3|Juan Byrnes;Eduardo Tardieu
 #2|2x|mas|M||Serie 2
@@ -32,7 +32,7 @@ cmr|1|Sergio Pedernera;Marcelo Berchessi
 crt|2|Jan Stickforth;Peter Friebe
 #8|2x|men|M|Cat. A|Serie 1
 cmr|1|Facundo Tersoglio;Martín Mansilla
-crci|2|Luca Visintini;Alonso Oyarzún
+crci|2|Luca Antonio Visintini Silva;Alonso Alejandro Oyarzún Acevedo
 tbc|3|Luciano Ayala;Alex Cardozo
 #8|2x|men|M|Cat. A|Serie 2
 barc|1|Mateo Wingord;Gonzalo Martínez
@@ -41,9 +41,9 @@ crlm|3|Alan Sayago;Tomás Sanromán
 #8|2x|men|M|Cat. A|Serie 3
 crlm|1|Gastón Regolta;Federico Steck
 crlima|2|Lucas Salmón;Johann Klauss Kroll
-crci|3|Vicente Araya;Joaquín García
+crci|3|Vicente Araya Duarte;Joaquín García Rivera
 #9|4x|mas|M||
-crci|1|Andrés Retamal;Christian Rondanelli;Pablo Latorre;Oscar Cárcamo
+crci|1|Andrés Retamal;Christian Alejandro Rondanelli Lacrampe;Pablo Latorre;Oscar Cárcamo
 cmr|2|Oscar Fernández;Carlos Peralta;Enrique Ureña;Jorge Castro
 #10|4x|men|F|Cat. A|
 crlm|1|Martina Neif;Valentina Garat;Josefina Becú;Alexia León López
@@ -56,7 +56,7 @@ crlm|1|Santiago Rosales;Agustín Gullini
 crha|2|Agustín Beccalúa;Tiago Bazán
 #13|4x|men|M|Cat. A|Serie 1
 cmr|1|Facundo Tersoglio;Martín Mansilla;Augusto Cuello;Lautaro Cappa
-crci|2|Roberto Tolosa;Bastián Casas;Daniel Puentes;Agustín Muñoz
+crci|2|Roberto Ignacio Toloza Olivares;Bastián Andrés Casas Pezo;Daniel Isaac Puentes Castillo;Agustín Antonio Muñoz Cisternas
 #13|4x|men|M|Cat. A|Serie 2
 barc|1|Mateo Wingord;Wenceslao Blacker;Juan Saravia;Gonzalo Martínez
 nrc|2|Matías Dalzone;Patricio Araya;Rodrigo Rosas;Alan Machado
@@ -82,7 +82,7 @@ crci|3|Eugenio Saralegui
 cmr|1|Facundo Tersoglio;Martín Mansilla;Augusto Cuello;Lautaro Cappa;Santiago López;Gastón Bardini;Facundo Lecomte;Bruno Duca
 tbc|2|Pedro Domínguez;Simón Bellver;Pedro Luján;Nahuel De Marinis;Luciano Ayala;Alex Cardozo;Simón Bueno;Jalil Racig|Bernardo Paita
 #18|8+|men|M|Cat. A|Serie 2
-crci|1|Agustín Muñoz;Daniel Puentes;Joaquín García;Vicente Araya;Roberto Tolosa;Bastián Casas;Luca Visintini;Alonso Oyarzún
+crci|1|Agustín Antonio Muñoz Cisternas;Daniel Isaac Puentes Castillo;Joaquín García Rivera;Vicente Araya Duarte;Roberto Ignacio Toloza Olivares;Bastián Andrés Casas Pezo;Luca Antonio Visintini Silva;Alonso Alejandro Oyarzún Acevedo
 crlm|2|Marco Hammar;Agustín Gullini;Santiago Rosales;Alan Sayago;Tomás Pérez;Luciano Prudente;Juan Espinosa;Marcos Godoy|Josefina Becú
 #19|2x|men|F|Cat. A|Serie 1
 cmr|1|Ana Vallerin;Victoria Pettina
@@ -94,7 +94,7 @@ tbc|3|Iara Spitznagel;Victoria Castro
 crha|4|Camila Rodríguez;Sofía Bordomas
 #20|8+|mas|M||Serie 1
 cmr|1|Carlos Moyano;Maximiliano Costantini;Horacio Bertone;Lorenzo Nieva;Enrique Tersoglio;Lucas Lecour;Sergio Pedernera;Adrián Rubia
-crci|2|Andrés Retamal;Patricio Lagos;Christian Rondanelli;Juan Arru;Pablo Latorre;Francisco Orellana;Oscar Cárcamo;Aníbal Vargas
+crci|2|Andrés Retamal;Patricio Lagos;Christian Alejandro Rondanelli Lacrampe;Juan Arru;Pablo Latorre;Francisco Orellana;Oscar Cárcamo;Aníbal Vargas
 #22|8+|mas|M||Serie 2
 cmr|1|Ricardo Llopart;Enrique Ureña;Oscar Fernández;Federico Kahr;Pablo Mahnic;Jorge Castro;Rubén Favaro;Néstor Rodríguez
-crci|2|Andrés Retamal;Patricio Lagos;Christian Rondanelli;Eugenio Saralegui;Pablo Latorre;Juan Arru;Oscar Cárcamo;Alberto Innocenti
+crci|2|Andrés Retamal;Patricio Lagos;Christian Alejandro Rondanelli Lacrampe;Eugenio Saralegui;Pablo Latorre;Juan Arru;Oscar Cárcamo;Alberto Innocenti
