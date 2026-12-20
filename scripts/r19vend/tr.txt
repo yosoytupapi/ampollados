@@ -1,0 +1,100 @@
+#1|1x|men|M|Cat. B|Serie 1
+nrc|1|Alan Machado
+cmr|2|Santiago López
+#1|1x|men|M|Cat. B|Serie 2
+crha|1|Tiago Bazán
+crlm|2|Marco Hammar
+crci|3|Horacio Ruiz García
+#2|2x|mas|M||Serie 1
+crci|1|Christian Rondanelli;Patricio Lagos
+cmr|2|Enrique Ureña;Ricardo González
+barc|3|Juan Byrnes;Eduardo Tardieu
+#2|2x|mas|M||Serie 2
+rca|1|José Luis Caggianessa;Enrique Peralta
+crci|2|Andrés Retamal;Alberto Innocenti
+crt|3|Claudio Kroscht;Peter Friebe
+#3|4-|mas|M|Cat. +55|
+cmr|1|Ricardo Llopart;Néstor Rodríguez;Sergio Pedernera;Marcelo Berchessi
+cmr|2|Adrián Rubia;Martín Rosta;Carlos Moyano;Enrique Tersoglio
+#4|2x|men|F|Cat. B|Serie 1
+barc|1|Catalina Deandrea;Ana Gil
+crpm|2|Renata Barría;Aylin Antiñanco
+crci|3|Florencia Astorga;Laura Reyes
+#5|1x|mas|M|Cat. -55|Serie 1
+rca|1|José Luis Caggianessa
+crci|2|Pablo Latorre
+#5|1x|mas|M|Cat. -55|Serie 2
+crmiramar|1|Francisco Orellana
+crci|2|Aníbal Vargas
+mauchos|3|Roger Moraes
+#6|2-|mas|M|Cat. +55|
+cmr|1|Sergio Pedernera;Marcelo Berchessi
+crt|2|Jan Stickforth;Peter Friebe
+#8|2x|men|M|Cat. A|Serie 1
+cmr|1|Facundo Tersoglio;Martín Mansilla
+crci|2|Luca Visintini;Alonso Oyarzún
+tbc|3|Luciano Ayala;Alex Cardozo
+#8|2x|men|M|Cat. A|Serie 2
+barc|1|Mateo Wingord;Gonzalo Martínez
+crha|2|Emanuel Sánchez;Tomás Cepeda
+crlm|3|Alan Sayago;Tomás Sanromán
+#8|2x|men|M|Cat. A|Serie 3
+crlm|1|Gastón Regolta;Federico Steck
+crlima|2|Lucas Salmón;Johann Klauss Kroll
+crci|3|Vicente Araya;Joaquín García
+#9|4x|mas|M||
+crci|1|Andrés Retamal;Christian Rondanelli;Pablo Latorre;Oscar Cárcamo
+cmr|2|Oscar Fernández;Carlos Peralta;Enrique Ureña;Jorge Castro
+#10|4x|men|F|Cat. A|
+crlm|1|Martina Neif;Valentina Garat;Josefina Becú;Alexia León López
+mauchos|3|Javiera Abarca;Ignacia Ávila;Isidora Rodríguez;María Muñoz
+#12|2x|men|M|Cat. B|Serie 1
+crci|2|Horacio Ruiz García;Mateo Visintini
+tbc|3|Bernardo Paita;Simón Bueno
+#12|2x|men|M|Cat. B|Serie 2
+crlm|1|Santiago Rosales;Agustín Gullini
+crha|2|Agustín Beccalúa;Tiago Bazán
+#13|4x|men|M|Cat. A|Serie 1
+cmr|1|Facundo Tersoglio;Martín Mansilla;Augusto Cuello;Lautaro Cappa
+crci|2|Roberto Tolosa;Bastián Casas;Daniel Puentes;Agustín Muñoz
+#13|4x|men|M|Cat. A|Serie 2
+barc|1|Mateo Wingord;Wenceslao Blacker;Juan Saravia;Gonzalo Martínez
+nrc|2|Matías Dalzone;Patricio Araya;Rodrigo Rosas;Alan Machado
+tbc|3|Pedro Domínguez;Simón Bellver;Pedro Luján;Nahuel De Marinis
+#13|4x|men|M|Cat. A|Serie 3
+crha|1|Mateo Linares;Tomás Cepeda;Juan Drumel;Emanuel Sánchez
+crlm|2|Marcos Godoy;Laureano González;Juan Espinosa;Luciano Prudente
+#15|2-|mas|M|Cat. -55|
+cmr|1|Adrián Rubia;Martín Rosta
+cmr|2|Nicolás González;Andrés Cusimano
+#16|1x|men|F|Cat. B|Serie 1
+bigornia|1|Antonella Aranda
+crci|3|Florencia Astorga
+mauchos|4|Paz Bueno
+#16|1x|men|F|Cat. B|Serie 2
+crci|1|Laura Reyes
+crha|2|Violeta Funes
+#17|1x|mas|M|Cat. +55|
+rca|1|Enrique Peralta
+crci|2|Andrés Retamal
+crci|3|Eugenio Saralegui
+#18|8+|men|M|Cat. A|Serie 1
+cmr|1|Facundo Tersoglio;Martín Mansilla;Augusto Cuello;Lautaro Cappa;Santiago López;Gastón Bardini;Facundo Lecomte;Bruno Duca
+tbc|2|Pedro Domínguez;Simón Bellver;Pedro Luján;Nahuel De Marinis;Luciano Ayala;Alex Cardozo;Simón Bueno;Jalil Racig|Bernardo Paita
+#18|8+|men|M|Cat. A|Serie 2
+crci|1|Agustín Muñoz;Daniel Puentes;Joaquín García;Vicente Araya;Roberto Tolosa;Bastián Casas;Luca Visintini;Alonso Oyarzún
+crlm|2|Marco Hammar;Agustín Gullini;Santiago Rosales;Alan Sayago;Tomás Pérez;Luciano Prudente;Juan Espinosa;Marcos Godoy|Josefina Becú
+#19|2x|men|F|Cat. A|Serie 1
+cmr|1|Ana Vallerin;Victoria Pettina
+mauchos|2|Jasem Fuentes;Belén Veliz
+#19|2x|men|F|Cat. A|Serie 2
+crlm|1|Valentina Garat;Josefina Becú
+crci|2|Carmen Durdos;Daniela Araoz
+tbc|3|Iara Spitznagel;Victoria Castro
+crha|4|Camila Rodríguez;Sofía Bordomas
+#20|8+|mas|M||Serie 1
+cmr|1|Carlos Moyano;Maximiliano Costantini;Horacio Bertone;Lorenzo Nieva;Enrique Tersoglio;Lucas Lecour;Sergio Pedernera;Adrián Rubia
+crci|2|Andrés Retamal;Patricio Lagos;Christian Rondanelli;Juan Arru;Pablo Latorre;Francisco Orellana;Oscar Cárcamo;Aníbal Vargas
+#22|8+|mas|M||Serie 2
+cmr|1|Ricardo Llopart;Enrique Ureña;Oscar Fernández;Federico Kahr;Pablo Mahnic;Jorge Castro;Rubén Favaro;Néstor Rodríguez
+crci|2|Andrés Retamal;Patricio Lagos;Christian Rondanelli;Eugenio Saralegui;Pablo Latorre;Juan Arru;Oscar Cárcamo;Alberto Innocenti
