@@ -90,7 +90,7 @@ nav a:hover{background:#ffffff1c}nav a.on{background:#fff;color:#0F3B3A}
 .stats span{font-size:13px;color:#C7D6D2}
 .hero svg{display:block;width:100%;height:auto;max-height:46vh}
 </style>
-<section class="hero" id="hero">
+<section class="hero" id="hero" style="display:none">
 <div class="lanes" aria-hidden="true"><span style="top:12%"><i>1</i></span><span style="top:27%"><i>2</i></span><span style="top:42%"><i>3</i></span><span style="top:57%"><i>4</i></span><span style="top:72%"><i>5</i></span><span style="top:87%"><i>6</i></span></div>
 <div class="txt">
 <div class="hl">
@@ -1109,7 +1109,7 @@ const api=async(path,o={})=>{const r=await fetch('/api/'+path,{method:o.method||
 const gsiLoad=()=>new Promise(res=>{if(window.google&&google.accounts)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=res;s.onerror=res;document.head.appendChild(s)});
 const loginBox=async el=>{if(!el)return;if(YO){el.innerHTML='<span>Comentás como <b>'+esc(YO.nombre)+'</b>.</span><button class="sec" data-salir>Salir</button>';return}
   if(!GCID){el.innerHTML='<span>Los comentarios se habilitan en cuanto terminemos de configurar el login con Google.</span>';return}
-  el.innerHTML='<span>Entrá con tu cuenta de Google para comentar.</span><div id="gbtn"></div>';await gsiLoad();if(!window.google||!google.accounts)return;
+  el.innerHTML='<span>Entrá con tu cuenta de Google'+(/escribir/.test(location.pathname)?'.':' para comentar.')+'</span><div id="gbtn"></div>';await gsiLoad();if(!window.google||!google.accounts)return;
   google.accounts.id.initialize({client_id:GCID,callback:async r=>{TOK=r.credential;try{YO=await api('yo');if(!YO)throw 0;sessionStorage.ampTok=JSON.stringify({t:TOK,yo:YO,exp:Date.now()+50*60e3});render()}catch(e){TOK=null;YO=null}}});
   google.accounts.id.renderButton(document.getElementById('gbtn'),{theme:'outline',size:'large',text:'signin_with',locale:'es'})};
 document.addEventListener('click',e=>{if(e.target.closest('[data-salir]')){TOK=null;YO=null;delete sessionStorage.ampTok;try{google.accounts.id.disableAutoSelect()}catch(_){}render()}});
