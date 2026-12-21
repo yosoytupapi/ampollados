@@ -639,7 +639,7 @@ const today=(()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMont
 const CATS=[{k:'s12',n:'Sub 12'},{k:'s14',n:'Sub 14'},{k:'s16',n:'Sub 16'},{k:'s18',n:'Sub 18'},{k:'men',n:'Menores'},{k:'jun',n:'Junior'},{k:'nov',n:'Novicios'},{k:'b',n:'Sub 23'},{k:'lib',n:'Libre'},{k:'sen',n:'Senior'},{k:'mas',n:'Master'},{k:'pr',n:'Remo adaptado'}];
 const CA=Object.fromEntries(CATS.map(c=>[c.k,c]));
 const G={M:'Varones',F:'Mujeres',X:'Mixto'};
-const BOATS={'paseo':{n:'Paseo',s:1,nc:1},'x':{n:'Bote X',s:2,nc:1},'f':{n:'Bote F',s:3,nc:1},'1x':{n:'Single',s:1},'c1x':{n:'Single coastal',s:1,nc:1},'c2x':{n:'Doble coastal',s:2,nc:1},'c4x+':{n:'Cuádruple coastal con timonel',s:4,nc:1},'apolo':{n:'Single Apolo',s:1,nc:1},'2x+':{n:'Doble par con timonel',s:2},'2x':{n:'Doble par',s:2},'2-':{n:'Dos sin timonel',s:2},'4x':{n:'Cuádruple par',s:4},'4-':{n:'Cuatro sin timonel',s:4},'4+':{n:'Cuatro con timonel',s:4},'8+':{n:'Ocho',s:8}};
+const BOATS={'paseo':{n:'Paseo',s:1,nc:1},'x':{n:'Bote X',s:2,nc:1},'f':{n:'Bote F',s:3,nc:1},'1x':{n:'Single',s:1},'c1x':{n:'Single coastal',s:1,nc:1},'c2x':{n:'Doble coastal',s:2,nc:1},'c4x+':{n:'Cuádruple coastal con timonel',s:4,nc:1},'apolo':{n:'Single Apolo',s:1,nc:1},'2x+':{n:'Doble par con timonel',s:2},'2+':{n:'Dos con timonel',s:2},'2x':{n:'Doble par',s:2},'2-':{n:'Dos sin timonel',s:2},'4x':{n:'Cuádruple par',s:4},'4-':{n:'Cuatro sin timonel',s:4},'4+':{n:'Cuatro con timonel',s:4},'8+':{n:'Ocho',s:8}};
 const BK=Object.keys(BOATS);
 const PTS=[7,5,4,3,2,1];
 // Campeón de la general del CAR según la AARA, cuando no coincide con el conteo de títulos de la web
