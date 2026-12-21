@@ -1,7 +1,7 @@
 # Unifica clubes duplicados (idempotente)
 import json,glob,os
-MAP={'etrt':'tupa','csba':'csdba','crm':'crmer','lcr':'crl','crcdia':'crcon','crpl':'crlp','escnaval':'enm','etr':'raggio','n2124':'cn2124','cslv':'csalv','crcol':'colonia'}
-NAMES={'crb':{'s':'CRB','n':'Club de Regatas Bariloche'},'raggio':{'s':'Raggio','n':'Escuelas Técnicas Raggio'}}
+MAP={'etrt':'tupa','csba':'csdba','crm':'crmer','lcr':'crl','crcdia':'crcon','crpl':'crlp','escnaval':'enm','etr':'raggio','n2124':'cn2124','cslv':'csalv','crcol':'colonia','tba':'tbc','crmur':'crmuru','ccr':'colonia','?':'barc'}
+NAMES={'crb':{'s':'CRB','n':'Club de Regatas Bariloche'},'raggio':{'s':'Raggio','n':'Escuelas Técnicas Raggio'},'cn':{'s':'CN','n':'Centro Naval'},'emrt':{'s':'EMRT','n':'Escuela Municipal de Remo de Tigre'},'cril':{'s':'CRIL','n':'Comisión Internacional de Remo del Litoral'}}
 k=0
 for base in ('/home/claude/ampollados/public/data/','/home/claude/paladas/data/','/home/claude/rcar/out/'):
     for f in glob.glob(base+'*.json'):
