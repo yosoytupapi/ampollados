@@ -188,7 +188,7 @@ for k,v in M.items():
         if crs:n+=1;evs.append({'n':n,**base,'fase':'Final A','cr':crs});stats['podio']+=1
     if pan:add('juegos-panamericanos-'+str(y),'Juegos Panamericanos '+str(y),date,venue,evs,'Wikipedia (Rowing at the '+str(y)+' Pan American Games) y sus páginas por prueba')
     else:add('juegos-odesur-'+str(y),'Juegos Suramericanos ODESUR '+str(y),date,venue,evs,'Wikipedia (Rowing at the '+str(y)+' South American Games)')
-FIXN={'Augusin Matias':'Agustín Matías Scenna','Sergio Abel Fernández':'Sergio Fernandez Gonzalez','Elina de Lourdes Urbano':'Elina Urbano','Joel Ajejandro':'Joel Alejandro Romero','Caludio Aguilla':'Claudio Aguilla','Natalia Pablo Rossi':'Natalio Pablo Rossi'}
+FIXN={'Augusin Matias':'Agustín Matías Scenna','Sergio Abel Fernández':'Sergio Fernandez Gonzalez','Elina de Lourdes Urbano':'Elina Urbano','Joel Ajejandro':'Joel Alejandro Romero','Caludio Aguilla':'Claudio Aguilla','Natalia Pablo Rossi':'Natalio Pablo Rossi','Marcos César Morales':'Marcos César Morales Sarmiento','Gustavo Pacheco':'Gustavo Pacheco Maestre'}
 for c in COMP:
     for e in c['ev']:
         for x in e['cr']:
