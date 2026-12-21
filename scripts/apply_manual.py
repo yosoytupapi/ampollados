@@ -2,6 +2,7 @@
 import json,glob,sys
 RULES=[  # (club, nombre en datos, condicion, nombre correcto)
  ('barc','Pedro Dickson',lambda e:True,'Peter Dickson'),
+ ('arg','Rodrigo Enriquez',lambda e:e.get('_r','')>'' and not e.get('_r','').endswith('1992'),'Rodrigo Enriquez Andresson'),  # el de 1992 es el padre
  ('arg','Pedro Dickson',lambda e:True,'Peter Dickson'),
  ('arg','Felicity Dickson',lambda e:True,'Felicitas Lourdes Dickson'),
  ('barc','Dickson',lambda e:e.get('g') in ('M','X'),'Peter Dickson'),
