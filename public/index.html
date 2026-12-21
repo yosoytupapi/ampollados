@@ -507,7 +507,7 @@ main :is(p,.fixbox) > a{text-decoration:underline}
 .slast{list-style:none;margin:0;padding:0}.slast li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.slast li a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}.slast li a:hover b{text-decoration:underline}.slast li>span{white-space:nowrap;font-size:14px}
 .sml.one{grid-template-columns:1fr}.sml li{align-items:flex-start}.sml li>.m{margin-top:.5em;flex:none}
 .mgrp{border-bottom:1px solid var(--line);padding:4px 0}.mgrp summary{cursor:pointer;padding:12px 16px;font-size:17px;list-style:revert}.mgrp[open] summary{margin-bottom:6px}.mgrp summary b{margin-right:12px}.mgrp .cutw,.mgrp>.sml{padding:0 16px 8px}
-.cutw:not(.open) tbody tr:nth-child(n+11),.cutw:not(.open) ol>li:nth-child(n+11){display:none}
+.cutw:not(.open) tbody tr:nth-child(n+11),.cutw:not(.open) .evdl>details:nth-child(n+11),.cutw:not(.open) ol>li:nth-child(n+11){display:none}
 .moreb{display:block;width:100%;margin:10px 0 4px;background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:700}.moreb:hover{border-color:var(--cel);background:var(--panel)}
 /* perfil v3 */
 .rdate{margin:10px 0 0;color:#C7D6D2;font-size:15px}.pband .cst{padding-bottom:24px}
@@ -929,7 +929,7 @@ const winLine=x=>x?'<span class="win">'+md(1)+'<b>'+esc(isPais(x.cl)?CL(x.cl).n:
 const rfMatch=(x)=>{const q=norm(RF.q);if(!q)return false;return norm((x.rw||[]).join(' ')+' '+(x.cox||'')+' '+CL(x.cl).n+' '+CL(x.cl).s).includes(q)};
 const regList=r=>{const ev=r.ev.filter(e=>(!RF.c||e.c==RF.c)&&(!RF.g||e.g==RF.g)&&(!RF.cl||e.cr.some(x=>x.cl==RF.cl))&&(!RF.q||e.cr.some(rfMatch)));
   const hl=RF.q?rfMatch:(RF.cl?x=>x.cl==RF.cl:null);const open=!!(RF.q||RF.cl);
-  return '<p class="mute small" id="evc">'+pl(ev.length,'prueba','pruebas')+(open?' · se marcan los botes que coinciden':'')+'</p>'+(ev.length?ev.map(e=>'<details class="evd"'+(open?' open':'')+'><summary><span class="evn">'+esc(e.n||e.id)+'</span><span class="evt"><b>'+esc(evName(e))+'</b><small>'+esc([dist(e.m||r.m),e.fase,e.hora?(e.dia?e.dia+' ':'')+e.hora+' h':'',pl(e.cr.length,'bote','botes')].filter(Boolean).join(' · '))+'</small>'+winLine(winOf(e))+'</span></summary><div class="scroll">'+crewTable(e,hl)+'</div></details>').join(''):'<p class="mute">No hay pruebas con esos filtros.</p>')};
+  return '<p class="mute small" id="evc">'+pl(ev.length,'prueba','pruebas')+(open?' · se marcan los botes que coinciden':'')+'</p>'+(ev.length?(h=>open?h:cutw('<div class="evdl">'+h+'</div>',ev.length))(ev.map(e=>'<details class="evd"'+(open?' open':'')+'><summary><span class="evn">'+esc(e.n||e.id)+'</span><span class="evt"><b>'+esc(evName(e))+'</b><small>'+esc([dist(e.m||r.m),e.fase,e.hora?(e.dia?e.dia+' ':'')+e.hora+' h':'',pl(e.cr.length,'bote','botes')].filter(Boolean).join(' · '))+'</small>'+winLine(winOf(e))+'</span></summary><div class="scroll">'+crewTable(e,hl)+'</div></details>').join('')):'<p class="mute">No hay pruebas con esos filtros.</p>')};
 const sel=(id,lab,opts,v,all='Todas')=>'<label for="'+id+'">'+lab+'<select id="'+id+'"><option value="">'+all+'</option>'+opts.map(([k,n])=>'<option value="'+esc(k)+'"'+(k==v?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>';
 V.regata=id=>{const r=REGS.find(x=>x.id==id);if(!r)return V.resultados();const c=CI[circ(r)],I=regInfo(r);
   const RF2=regFinals(r);if(RF2&&FIN>=RF2.length)FIN=0;
@@ -1192,7 +1192,7 @@ V.club=id=>{const c=CL(id);const pais=isPais(id);
     '<nav class="ptabs" aria-label="Secciones del club">'+(pais?'':'<span class="favw">'+favBtn('c:'+id)+'</span>')+ptab('Plantel '+SEASON,'c-pl')+(pais?'':ptab('Llegadas y salidas','c-mv'))+ptab('Medallero','c-md')+ptab('Por circuito','c-ci')+'</nav></section>'+
   '<div class="wrap" style="margin-top:20px">'+seasons('club-'+id)+'</div>'+
   '<div class="wrap pgrid" style="margin-top:4px"><div class="pcol">'+
-   '<section class="box" id="c-pl"><h2>Plantel '+SEASON+'</h2><p class="mute small" style="margin-top:-6px">Quienes corrieron para '+esc(c.s)+' este año, ordenados por medallas.</p>'+(pls.length?'<div class="scroll"><table class="ptbl">'+thd+'<tbody>'+pls.slice(0,15).map(prow).join('')+'</tbody></table></div>'+(pls.length>15?'<details class="more"><summary>Ver los '+pls.length+' remeros</summary><div class="scroll"><table class="ptbl">'+thd+'<tbody>'+pls.slice(15).map(prow).join('')+'</tbody></table></div></details>':''):'<p class="mute">Sin remeros en '+SEASON+'.</p>')+
+   '<section class="box" id="c-pl"><h2>Plantel '+SEASON+'</h2><p class="mute small" style="margin-top:-6px">Quienes corrieron para '+esc(c.s)+' este año, ordenados por medallas.</p>'+(pls.length?'<div class="scroll"><table class="ptbl nocut">'+thd+'<tbody>'+pls.slice(0,15).map(prow).join('')+'</tbody></table></div>'+(pls.length>15?'<details class="more"><summary>Ver los '+pls.length+' remeros</summary><div class="scroll"><table class="ptbl nocut">'+thd+'<tbody>'+pls.slice(15).map(prow).join('')+'</tbody></table></div></details>':''):'<p class="mute">Sin remeros en '+SEASON+'.</p>')+
    (tims.length?'<p class="small" style="margin-top:14px"><b>Timoneles:</b> '+tims.map(r=>'<a href="#remero-'+esc(r.id)+'">'+esc(r.n)+'</a>').join(', ')+'</p>':'')+'</section>'+
    (figs.length?'<section class="box"><h2>Sus figuras en '+CI[ck].n.toLowerCase()+'</h2><ol class="toplist">'+figs.map((s,i)=>'<li><a href="#remero-'+esc(s.o.id)+'"><span class="pos">'+(i+1)+'</span><span class="av">'+esc(ini(s.o.n))+'</span><span><b>'+esc(s.o.n)+'</b><br><span class="mute">'+esc(catName(s.o.c))+'</span></span><span class="md">'+medTxt(s.m)+'</span></a></li>').join('')+'</ol></section>':'')+
    '<section class="box" id="c-ci"><h2>Por circuito</h2>'+(cs.length>1?tabs('cc','k',ck,cs.map(k=>[k.k,k.n])):'')+(cs.map(block).join('')||'<p class="mute">Sin regatas en '+SEASON+'.</p>')+'</section>'+
@@ -1287,6 +1287,7 @@ let SELC=null;const selData=()=>{if(SELC)return SELC;
 let SELY=0;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sy]');if(!b)return;e.preventDefault();SELY=+b.dataset.sy;render()});
 const selRes=g=>g.fp==null?'<span class="mute">'+esc(g.e.fase||'')+(g.x.st?' '+esc(g.x.st):'')+'</span>':(g.med?md(g.med):'')+'<b>'+g.fp+'.º</b>'+(g.e.fase&&g.e.fase!='Final A'?' <span class="mute small">('+esc(g.e.fase)+', '+g.x.p+'.º)</span>':'');
+const autoCut=root=>{for(const t of root.querySelectorAll('table')){const tb=t.tBodies[0];if(!tb||tb.rows.length<=12||t.closest('.cutw,details.evd,.nocut'))continue;const w0=t.parentElement.classList.contains('scroll')?t.parentElement:t;const w=document.createElement('div');w.className='cutw';w0.replaceWith(w);w.appendChild(w0);const n=tb.rows.length-10;const b=document.createElement('button');b.className='moreb';b.dataset.more=n;b.setAttribute('aria-expanded','false');b.textContent='Mostrar '+n+' más';w.appendChild(b)}};
 const cutw=(html,n)=>n>10?'<div class="cutw">'+html+'<button class="moreb" data-more="'+(n-10)+'" aria-expanded="false">Mostrar '+(n-10)+' más</button></div>':html;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-more]');if(!b)return;e.preventDefault();const w=b.closest('.cutw');const o=w.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Mostrar menos':'Mostrar '+b.dataset.more+' más';if(!o)w.scrollIntoView({block:'nearest'})});
 let SELV='res';
@@ -1422,7 +1423,7 @@ const NAVSEC={regata:'resultados',remero:'buscar',club:'clubes',vs:'rankings',vs
 const render=()=>{if(!IDX)return;
   const h=HH().slice(1);const m=h.match(/^(regata|remero|club|vsc|vs|nota|escribir)-(.*)$/);let view,arg;
   if(m){view=m[1];arg=m[2]}else if(ALIAS[h]){const a=ALIAS[h];view=a[0];if(a[0]=='resultados')RZ.k=a[1];if(a[0]=='rankings')RK.t=a[1]}else view=V[h]?h:'inicio';
-  main.innerHTML=V[view](arg)+fixBox(view,arg);fixLinks(main);
+  main.innerHTML=V[view](arg)+fixBox(view,arg);fixLinks(main);autoCut(main);
   for(const t of main.querySelectorAll('.tabs,.seas')){if(t.scrollWidth>t.clientWidth+4){t.classList.add('ov');const on=t.querySelector('.on');if(on)t.scrollLeft=Math.max(0,on.offsetLeft-t.clientWidth/2+on.offsetWidth/2);const upd=()=>t.classList.toggle('end',t.scrollLeft+t.clientWidth>=t.scrollWidth-4);t.addEventListener('scroll',upd,{passive:true});upd()}}
   hero.style.display='none';
   const sec=NAVSEC[view]||view;
