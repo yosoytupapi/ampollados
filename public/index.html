@@ -602,7 +602,7 @@ footer{border-top:3px solid var(--water)}
 <footer class="band">
 <div class="wrap">
 <div><b style="font:700 condensed 24px Archivo,sans-serif;color:#fff">Ampollados</b><br>Resultados de remo de Argentina.<br><a class="figl" href="https://www.instagram.com/ampollados.ar/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span>Seguinos en Instagram · @ampollados.ar</span></a></div>
-<div>Resultados oficiales: Asociación Argentina de Remeros Aficionados (AARA) y clubes organizadores.<br>¿Tenés resultados, archivos o ves un error? <a href="#colabora" style="color:#fff;text-decoration:underline">Colaborá</a> · <a href="mailto:contacto@ampollados.com.ar" style="color:#fff">contacto@ampollados.com.ar</a></div>
+<div>Resultados oficiales: Asociación Argentina de Remeros Aficionados (AARA) y clubes organizadores.<br>¿Tenés resultados, archivos o ves un error? <a href="#colabora" style="color:#fff;text-decoration:underline">Colaborá</a> · <a href="mailto:contacto@ampollados.com.ar" style="color:#fff">contacto@ampollados.com.ar</a> · <a href="/privacidad" style="color:#fff">Privacidad</a></div>
 </div>
 </footer>
 
@@ -1103,7 +1103,7 @@ V.club=id=>{const c=CL(id);const pais=isPais(id);
    '<button class="sec shr" data-share="club">Compartir club</button></aside></div>'};
 
 /* ---------- blog ---------- */
-const GCID='';if(GCID)document.getElementById('navblog').hidden=false;
+const GCID='950095181509-jh5mrofop1em3tbl2tls50f0lbvm3vub.apps.googleusercontent.com';if(GCID)document.getElementById('navblog').hidden=false;
 let TOK=null,YO=null;try{const t=JSON.parse(sessionStorage.ampTok||'null');if(t&&t.exp>Date.now()){TOK=t.t;YO=t.yo}}catch(e){}
 const api=async(path,o={})=>{const r=await fetch('/api/'+path,{method:o.method||'GET',headers:{'content-type':'application/json',...(TOK?{authorization:'Bearer '+TOK}:{})},body:o.body?JSON.stringify(o.body):undefined});let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&j.error)||'No se pudo conectar. Probá de nuevo.');return j};
 const gsiLoad=()=>new Promise(res=>{if(window.google&&google.accounts)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=res;s.onerror=res;document.head.appendChild(s)});
@@ -1154,6 +1154,24 @@ document.addEventListener('submit',async e=>{const f=e.target.closest('#ned');if
 document.addEventListener('click',async e=>{if(e.target.closest('[data-prev]')){const p=document.getElementById('nprev');p.innerHTML='<h2>Vista previa</h2>'+mdr(document.querySelector('#ned [name=cuerpo]').value);fixLinks(p);return}
   const d=e.target.closest('[data-delnota]');if(d){if(!confirm('¿Borrar la nota y sus comentarios? No se puede deshacer.'))return;try{await api('notas/'+encodeURIComponent(d.dataset.delnota),{method:'DELETE'});NAV('#blog')}catch(err){document.getElementById('nedr').textContent=err.message}}});
 
+V.privacidad=()=>'<div class="wrap nwrap"><h1>Privacidad</h1><div class="nbody">'+mdr(`Ampollados es un sitio de resultados de remo argentino. Esta página explica qué datos usamos y para qué.
+
+## Resultados y perfiles
+Los perfiles de remeros y clubes se arman con resultados públicos de regatas: nombre, club, categoría, puesto y tiempo. Si querés corregir o quitar un dato tuyo, escribinos a contacto@ampollados.com.ar.
+
+## Comentarios en el blog
+Para comentar entrás con tu cuenta de Google. Google nos pasa tu nombre, tu foto de perfil y tu mail. Tu nombre y tu foto se muestran junto a tus comentarios. Tu mail no se publica ni se comparte, y solo lo usamos para reconocer a los editores del blog. No guardamos tu contraseña ni accedemos a ningún otro dato de tu cuenta.
+
+Podés borrar tus comentarios cuando quieras. Si querés que borremos todo lo que publicaste, escribinos y lo hacemos.
+
+## Seguir remeros y clubes
+Los remeros y clubes que seguís se guardan solo en tu navegador. No los vemos ni los guardamos en nuestros servidores.
+
+## Estadísticas
+Usamos Google Analytics para saber cuántas personas visitan el sitio y qué páginas miran. No lo usamos para publicidad.
+
+## Contacto
+Por cualquier consulta sobre tus datos: contacto@ampollados.com.ar.`)+'</div></div>';
 V.seleccion=()=>{const ints=REGS.filter(r=>circ(r)=='internacional'&&r.y==SEASON);
   const mm=[0,0,0];for(const r of ints)for(const e of r.ev)for(const x of e.cr)if(x.cl=='arg'&&x.med)mm[x.med-1]++;
   const fig={};for(const r of ints)for(const e of r.ev)for(const x of e.cr)if(x.cl=='arg')for(const i of x.ids){const f=fig[i]||(fig[i]={id:i,m:[0,0,0],n:0});f.n++;if(x.med)f.m[x.med-1]++}

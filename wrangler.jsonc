@@ -3,6 +3,8 @@
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "keep_vars": true,
+  "vars": { "GOOGLE_CLIENT_ID": "950095181509-jh5mrofop1em3tbl2tls50f0lbvm3vub.apps.googleusercontent.com" },
+  "d1_databases": [ { "binding": "DB", "database_name": "ampollados-blog", "database_id": "443a4370-5a9a-4981-aa4b-432e5d8ab37a" } ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
