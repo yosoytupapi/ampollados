@@ -981,7 +981,15 @@ const rivals=o=>{const m={};for(const h of o.h){if(h.cox)continue;for(const x of
   return Object.values(m).filter(v=>v.n>1).sort((a,b)=>b.n-a.n||(b.w+b.l)-(a.w+a.l))};
 const VB={oficial:6,promocional:3,master:3,travesia:2,coastal:2,internacional:12};
 const hpts=h=>{if(h.cox)return 0;const k=hc(h.r,h.e);const b=k=='oficial'&&h.r.k=='Campeonato'?10:(VB[k]||2);const p=h.x.p;return b*(p==1?(h.x.a3?.5:1):p==2?.7:p==3?.5:p?.2:0)};
-const ptsY=o=>{if(o._py)return o._py;const m={};for(const h of o.h)m[h.r.y]=(m[h.r.y]||0)+hpts(h);return o._py=m};
+const SELP={jjoo:40,mun:30,jjpp:30,pan:25,cdm:20,m23:20,pre:15,nol:15,odesur:15,m19:15,jjoj:15,sud:10,otr:8};
+const selPts=(T,p)=>!p?0:T*(p==1?1:p==2?.7:p==3?.5:p<=6?.3:p<=12?.1:0);
+const ptsY=o=>{if(o._py)return o._py;const m={},conv=new Set,best={};
+  for(const h of o.h){const y=h.r.y;
+    if(circ(h.r)=='internacional'&&h.x.cl=='arg'&&!h.cox){const T=SELP[selType(h.r)];if(!conv.has(h.r.id)){conv.add(h.r.id);m[y]=(m[y]||0)+.4*T}
+      const fp=finPos(h.e,h.x),k=h.r.id+'|'+evName(h.e);if(fp&&(!best[k]||fp<best[k][1]))best[k]=[y,fp,T];continue}
+    m[y]=(m[y]||0)+(circ(h.r)=='internacional'?(h.cox?0:6*(h.x.p==1?1:h.x.p==2?.7:h.x.p==3?.5:h.x.p?.2:0)):hpts(h))}
+  for(const [y,fp,T] of Object.values(best))m[y]=(m[y]||0)+selPts(T,fp);
+  return o._py=m};
 const valY=(o,y)=>{const m=ptsY(o);return Math.round((m[y]||0)+.5*(m[y-1]||0))};
 let VR=null;const valRank=y=>{if(VR&&VR.y==y&&VR.I===IDX)return VR;const L=IDX.list.filter(o=>!o.tim).map(o=>[valY(o,y),o.id]).filter(v=>v[0]>0).sort((a,b)=>b[0]-a[0]);const pos={};L.forEach((v,i)=>pos[v[1]]=i+1);return VR={y,pos,n:L.length,L,I:IDX}};
 const valChart=(o,ys)=>{const W=760,H=250,L=40,R=20,T=30,B=46,y0=ys[0],y1=ys[ys.length-1],sp=Math.max(1,y1-y0);
@@ -1073,7 +1081,7 @@ V.buscar=()=>{const top=IDX.list.filter(o=>!o.tim).map(o=>rstat(o,{y:SEASON})).f
 const RKT=[['valoracion','Valoración'],['remeros','Remeros'],['clubes','Clubes'],['records','Récords'],['curiosidades','Curiosidades']];
 V.rankings=()=>{const t=RK.t,Y=HIST?0:SEASON;let body='';
   if(t=='valoracion'){const y=Y||IDX.ys[0];const L=IDX.list.filter(o=>!o.tim&&(!RK.g||o.g==RK.g)).map(o=>({o,v:valY(o,y),d:valY(o,y)-valY(o,y-1),m:rstat(o,{y}).m})).filter(v=>v.v>0).sort((a,b)=>b.v-a.v).slice(0,100);
-    body='<p class="mute">Los remeros más valorados de '+y+'. La valoración suma puntos por cada resultado de la temporada y la mitad de la anterior: más por un Campeonato Argentino o una oficial que por una promocional, y más por un oro que por un cuarto puesto.</p>'+tabs('rk','g',RK.g,[['','Todos'],['M','Varones'],['F','Mujeres']])+'<div class="scroll"><table class="rank vtab"><thead><tr><th>#</th><th>Remero</th><th class="n">Oros '+y+'</th><th class="n">Valoración</th><th class="n">vs '+(y-1)+'</th></tr></thead><tbody>'+L.map((v,i)=>'<tr><td class="pos">'+(i+1)+'</td><td><a href="#remero-'+esc(v.o.id)+'"><b>'+esc(v.o.n)+'</b></a><br><span class="mute small">'+esc(CL(v.o.cl).s)+', '+esc(catName(v.o.c))+'</span></td><td class="n">'+v.m[0]+'</td><td class="n vv">'+v.v+'</td><td class="n '+(v.d>0?'up2':'mute')+'">'+(v.d>0?'+':'')+v.d+'</td></tr>').join('')+'</tbody></table></div>'}
+    body='<p class="mute">Los remeros más valorados de '+y+'. La valoración suma puntos por cada resultado de la temporada y la mitad de la anterior: más por un Campeonato Argentino o una oficial que por una promocional, y más por un oro que por un cuarto puesto. Estar en el seleccionado suma por cada convocatoria, y los resultados con la selección valen según el torneo: unos Juegos Olímpicos o un Mundial pesan más que un Sudamericano.</p>'+tabs('rk','g',RK.g,[['','Todos'],['M','Varones'],['F','Mujeres']])+'<div class="scroll"><table class="rank vtab"><thead><tr><th>#</th><th>Remero</th><th class="n">Oros '+y+'</th><th class="n">Valoración</th><th class="n">vs '+(y-1)+'</th></tr></thead><tbody>'+L.map((v,i)=>'<tr><td class="pos">'+(i+1)+'</td><td><a href="#remero-'+esc(v.o.id)+'"><b>'+esc(v.o.n)+'</b></a><br><span class="mute small">'+esc(CL(v.o.cl).s)+', '+esc(catName(v.o.c))+'</span></td><td class="n">'+v.m[0]+'</td><td class="n vv">'+v.v+'</td><td class="n '+(v.d>0?'up2':'mute')+'">'+(v.d>0?'+':'')+v.d+'</td></tr>').join('')+'</tbody></table></div>'}
   else if(t=='remeros'){const k=RK.k||null;const rows=IDX.list.filter(o=>!o.tim).map(o=>rstat(o,{y:Y,k,c:RK.c||null,g:RK.g||null})).filter(s=>s.pr);
     const key={oro:s=>s.m[0]*1e6+s.m[1]*1e3+s.m[2],med:s=>s.med*1e6+s.m[0]*1e3+s.m[1],pt:s=>s.pt*1e3+s.m[0],reg:s=>s.nreg*1e3+s.pr}[RK.m];
     const l=rows.filter(s=>RK.m=='reg'||s.pt||s.med).sort((a,b)=>key(b)-key(a)).slice(0,50);
