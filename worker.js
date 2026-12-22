@@ -5,7 +5,7 @@ import { blogApi } from './blog-api.js';
 let META = null;
 let MV = null;
 const loadMeta = async (env, url) => { if (!META) { try { META = await (await env.ASSETS.fetch(new Request(url.origin + '/meta.json'))).json(); } catch (e) { META = {}; } } };
-const PAGES = new Set(['', 'resultados', 'campeones', 'rankings', 'clubes', 'seleccion', 'colabora']);
+const PAGES = new Set(['', 'resultados', 'campeones', 'rankings', 'clubes', 'seleccion', 'colabora', 'faltan']);
 // Remeros unificados por correcciones: URL vieja -> nueva
 const MOVED={'/remeros/pedro-dickson-barc':'/remeros/peter-dickson-barc'};
 export default {
