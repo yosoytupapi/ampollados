@@ -1,0 +1,52 @@
+{
+"id": "juegos-olimpicos-1988",
+"n": "Juegos Olímpicos 1988 (Seúl, Corea del Sur)",
+"d": "1988-09-25",
+"d2": "1988-09-25",
+"p": "Seúl, Corea del Sur",
+"k": "Internacional",
+"m": 2000,
+"fuente": "Olympedia (Argentina in Rowing): puesto final de cada bote argentino",
+"ev": [
+{
+"n": 1,
+"b": "2-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Repechaje 3",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Claudio Águila",
+"Daniel Scuri"
+],
+"p": 4
+}
+]
+},
+{
+"n": 2,
+"b": "4x",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Rubén D'Andrilli",
+"Marcelo Fernández",
+"Sergio Fernández",
+"Claudio Guindón"
+],
+"p": 12
+}
+]
+}
+]
+}

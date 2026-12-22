@@ -1,0 +1,109 @@
+{
+"id": "juegos-olimpicos-1964",
+"n": "Juegos Olímpicos 1964 (Tokio, Japón)",
+"d": "1964-10-15",
+"d2": "1964-10-15",
+"p": "Tokio, Japón",
+"k": "Internacional",
+"m": 2000,
+"fuente": "Olympedia (Argentina in Rowing): puesto final de cada bote argentino",
+"ev": [
+{
+"n": 1,
+"b": "1x",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Alberto Demiddi"
+],
+"p": 4
+}
+]
+},
+{
+"n": 2,
+"b": "2x",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Juan Carlos Gómez",
+"José María Robledo"
+],
+"p": 12
+}
+]
+},
+{
+"n": 3,
+"b": "2-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Eliminatoria",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Carlos Montaldo",
+"Ricardo Durán"
+],
+"st": "No largó"
+}
+]
+},
+{
+"n": 4,
+"b": "2+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Eliminatoria",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Natalio Pablo Rossi",
+"Pedro Juan Lier"
+],
+"cox": "Óscar Rompani",
+"st": "No largó"
+}
+]
+},
+{
+"n": 5,
+"b": "4-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Semifinal 2",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Juan Francisco Zanassi",
+"Atilio Ensunza",
+"Jorge Meana",
+"Juan Alberto Iannuzzi"
+],
+"p": 4
+}
+]
+}
+]
+}

@@ -1,0 +1,38 @@
+{
+"id": "juegos-olimpicos-1924",
+"n": "Juegos Olímpicos 1924 (París, Francia)",
+"d": "1924-07-17",
+"d2": "1924-07-17",
+"p": "París, Francia",
+"k": "Internacional",
+"m": 2000,
+"fuente": "Olympedia (Argentina in Rowing): puesto final de cada bote argentino",
+"ev": [
+{
+"n": 1,
+"b": "8+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Semifinal 1",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Julio Alles",
+"Alberto Anderson",
+"Francisco Borgonovo",
+"Tomás Cerruti",
+"Federico Lecot",
+"David Nolting",
+"Carlos Serantes",
+"Armando Trabucco"
+],
+"cox": "Miguel Madero",
+"p": 2
+}
+]
+}
+]
+}

@@ -1,0 +1,70 @@
+{
+"id": "juegos-olimpicos-1984",
+"n": "Juegos Olímpicos 1984 (Los Ángeles, Estados Unidos)",
+"d": "1984-08-05",
+"d2": "1984-08-05",
+"p": "Los Ángeles, Estados Unidos",
+"k": "Internacional",
+"m": 2000,
+"fuente": "Olympedia (Argentina in Rowing): puesto final de cada bote argentino",
+"ev": [
+{
+"n": 1,
+"b": "1x",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Ricardo Daniel Ibarra"
+],
+"p": 5
+}
+]
+},
+{
+"n": 2,
+"b": "2-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Rubén D'Andrilli",
+"Claudio Guindón"
+],
+"p": 10
+}
+]
+},
+{
+"n": 3,
+"b": "4x",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Federico Lungwitz",
+"Óscar Bonini",
+"Omar Ferrari",
+"Gustavo Calderón"
+],
+"p": 10
+}
+]
+}
+]
+}

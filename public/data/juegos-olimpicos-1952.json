@@ -1,0 +1,72 @@
+{
+"id": "juegos-olimpicos-1952",
+"n": "Juegos Olímpicos 1952 (Helsinki, Finlandia)",
+"d": "1952-07-23",
+"d2": "1952-07-23",
+"p": "Helsinki, Finlandia",
+"k": "Internacional",
+"m": 2000,
+"fuente": "Olympedia (Argentina in Rowing): puesto final de cada bote argentino",
+"ev": [
+{
+"n": 1,
+"b": "2x",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Tranquilo Capozzo",
+"Eduardo Guerrero"
+],
+"p": 1
+}
+]
+},
+{
+"n": 2,
+"b": "2-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Semifinal 2",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Alberto Madero",
+"Óscar Almirón"
+],
+"p": 2
+}
+]
+},
+{
+"n": 3,
+"b": "4+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Semifinal 2",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Juan Ecker",
+"Roberto Suárez",
+"Alfredo Czerner",
+"Jorge Schneider"
+],
+"cox": "Jorge Arripe",
+"p": 3
+}
+]
+}
+]
+}

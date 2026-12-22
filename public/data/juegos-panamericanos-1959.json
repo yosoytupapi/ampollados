@@ -1,0 +1,121 @@
+{
+"id": "juegos-panamericanos-1959",
+"n": "Juegos Panamericanos 1959 (Chicago, Estados Unidos)",
+"d": "1959-08-30",
+"d2": "1959-08-30",
+"p": "Chicago, Estados Unidos",
+"k": "Internacional",
+"m": 2000,
+"parcial": 1,
+"fuente": "Wikipedia (List of Pan American Games medalists in rowing): solo los podios argentinos",
+"ev": [
+{
+"n": 1,
+"b": "2-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Carlos Castillo",
+"Julio Citta"
+],
+"p": 3
+}
+]
+},
+{
+"n": 2,
+"b": "2+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Ricardo González",
+"Jorge Somlay"
+],
+"cox": "Osvaldo Cavagnaro",
+"p": 2
+}
+]
+},
+{
+"n": 3,
+"b": "4-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Juan Huber",
+"Pablo Ferrero",
+"Héctor Moni",
+"Mario Maire"
+],
+"p": 2
+}
+]
+},
+{
+"n": 4,
+"b": "4+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Pedro Juan Lier",
+"Roberto Parsoglio",
+"Oscar Rompani",
+"Jorge Somlay"
+],
+"cox": "Osvaldo Cavagnaro",
+"p": 2
+}
+]
+},
+{
+"n": 5,
+"b": "8+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Pablo Ferrero",
+"Ricardo González",
+"Juan Huber",
+"Pedro Juan Lier",
+"Mario Maire",
+"Héctor Moni",
+"Roberto Parsoglio",
+"Jorge Somlay"
+],
+"cox": "Osvaldo Cavagnaro",
+"p": 3
+}
+]
+}
+]
+}

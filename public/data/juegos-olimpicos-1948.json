@@ -1,0 +1,157 @@
+{
+"id": "juegos-olimpicos-1948",
+"n": "Juegos Olímpicos 1948 (Londres, Gran Bretaña)",
+"d": "1948-08-09",
+"d2": "1948-08-09",
+"p": "Londres, Gran Bretaña",
+"k": "Internacional",
+"m": 2000,
+"fuente": "Olympedia (Argentina in Rowing): puesto final de cada bote argentino",
+"ev": [
+{
+"n": 1,
+"b": "1x",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Semifinal 1",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Tranquilo Capozzo"
+],
+"p": 2
+}
+]
+},
+{
+"n": 2,
+"b": "2x",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Repechaje 1",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Ángel Malvicino",
+"Teodoro Nölting"
+],
+"p": 3
+}
+]
+},
+{
+"n": 3,
+"b": "2-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Repechaje 2",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Óscar Moreno",
+"Carlos Sambuceti"
+],
+"p": 3
+}
+]
+},
+{
+"n": 4,
+"b": "2+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Semifinal 2",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Pedro Towers",
+"Ramón Porcel de Peralta"
+],
+"cox": "Juan Parker",
+"p": 2
+}
+]
+},
+{
+"n": 5,
+"b": "4-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Repechaje 1",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Julio Curatella",
+"Alberto Madero",
+"Óscar Zolezzi",
+"Óscar Almirón"
+],
+"p": 2
+}
+]
+},
+{
+"n": 6,
+"b": "4+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Repechaje 4",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Carlos Semino",
+"Carlos Crosta",
+"Adolfo Yedro",
+"Ítalo Sartori"
+],
+"cox": "Ricardo Boneo",
+"p": 2
+}
+]
+},
+{
+"n": 7,
+"b": "8+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Repechaje 1",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Luis Pecchenino",
+"Juan Ángel Aichino",
+"Rubén Cabral",
+"Cristian Bove",
+"Enrique Lingenfelder",
+"Carlos Amado Köhli",
+"Pascual Batista",
+"Mario Güerci"
+],
+"cox": "Manuel Fernández",
+"p": 2
+}
+]
+}
+]
+}

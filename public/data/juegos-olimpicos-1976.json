@@ -1,0 +1,73 @@
+{
+"id": "juegos-olimpicos-1976",
+"n": "Juegos Olímpicos 1976 (Montreal, Canadá)",
+"d": "1976-07-25",
+"d2": "1976-07-25",
+"p": "Montreal, Canadá",
+"k": "Internacional",
+"m": 2000,
+"fuente": "Olympedia (Argentina in Rowing): puesto final de cada bote argentino",
+"ev": [
+{
+"n": 1,
+"b": "1x",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Ricardo Daniel Ibarra"
+],
+"p": 6
+}
+]
+},
+{
+"n": 2,
+"b": "4-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Repechaje 1",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Jorge Molina",
+"Marcelo Gismondi",
+"Juan Tuma",
+"Carlos Denari"
+],
+"p": 6
+}
+]
+},
+{
+"n": 3,
+"b": "4+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Repechaje 1",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Hugo Aberastegui",
+"Gerardo Constantini",
+"Ignacio Ruiz",
+"Raúl Tettamanti"
+],
+"cox": "Jorge Segurado",
+"p": 4
+}
+]
+}
+]
+}

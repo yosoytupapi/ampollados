@@ -1,0 +1,79 @@
+{
+"id": "juegos-panamericanos-1975",
+"n": "Juegos Panamericanos 1975 (Ciudad de México, México)",
+"d": "1975-10-20",
+"d2": "1975-10-20",
+"p": "Ciudad de México, México",
+"k": "Internacional",
+"m": 2000,
+"parcial": 1,
+"fuente": "Wikipedia (List of Pan American Games medalists in rowing): solo los podios argentinos",
+"ev": [
+{
+"n": 1,
+"b": "2-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Jorge Molina",
+"Juan Tuma"
+],
+"p": 2
+}
+]
+},
+{
+"n": 2,
+"b": "4-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"José Czcy",
+"Osvaldo Quiroga",
+"Carlos Denari",
+"Pablo Velázquez"
+],
+"p": 2
+}
+]
+},
+{
+"n": 3,
+"b": "8+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Gerardo Constantini",
+"Miguel Castro",
+"Ricardo Rodríguez",
+"Guillermo Pedernera",
+"José Pechechino",
+"Hugo Aberastegui",
+"Gustavo Lindfelder",
+"Raúl Tettamanti"
+],
+"cox": "Jorge Segurado",
+"p": 3
+}
+]
+}
+]
+}

@@ -1,0 +1,72 @@
+{
+"id": "juegos-olimpicos-1968",
+"n": "Juegos Olímpicos 1968 (Ciudad de México, México)",
+"d": "1968-10-19",
+"d2": "1968-10-19",
+"p": "Ciudad de México, México",
+"k": "Internacional",
+"m": 2000,
+"fuente": "Olympedia (Argentina in Rowing): puesto final de cada bote argentino",
+"ev": [
+{
+"n": 1,
+"b": "1x",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Alberto Demiddi"
+],
+"p": 3
+}
+]
+},
+{
+"n": 2,
+"b": "2+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Rostislav Peterka",
+"Diego Nedelcu"
+],
+"cox": "Carlos Otero",
+"p": 11
+}
+]
+},
+{
+"n": 3,
+"b": "4+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Hugo Aberastegui",
+"José María Robledo",
+"Juan Carlos Gómez",
+"Guillermo Segurado"
+],
+"cox": "Rolando Locatelli",
+"p": 8
+}
+]
+}
+]
+}

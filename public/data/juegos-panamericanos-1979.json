@@ -1,0 +1,33 @@
+{
+"id": "juegos-panamericanos-1979",
+"n": "Juegos Panamericanos 1979 (San Juan, Puerto Rico)",
+"d": "1979-07-10",
+"d2": "1979-07-10",
+"p": "San Juan, Puerto Rico",
+"k": "Internacional",
+"m": 2000,
+"parcial": 1,
+"fuente": "Wikipedia (List of Pan American Games medalists in rowing): solo los podios argentinos",
+"ev": [
+{
+"n": 1,
+"b": "2+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Alfredo Pereyra",
+"Jorge Pereyra"
+],
+"cox": "Victor Yuri",
+"p": 2
+}
+]
+}
+]
+}

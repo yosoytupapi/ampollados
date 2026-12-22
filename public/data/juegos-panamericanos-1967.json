@@ -1,0 +1,74 @@
+{
+"id": "juegos-panamericanos-1967",
+"n": "Juegos Panamericanos 1967 (Winnipeg, Canadá)",
+"d": "1967-08-01",
+"d2": "1967-08-01",
+"p": "Winnipeg, Canadá",
+"k": "Internacional",
+"m": 2000,
+"parcial": 1,
+"fuente": "Wikipedia (List of Pan American Games medalists in rowing): solo los podios argentinos",
+"ev": [
+{
+"n": 1,
+"b": "2x",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Alberto Dulce",
+"Héctor Ferreira"
+],
+"p": 3
+}
+]
+},
+{
+"n": 2,
+"b": "2+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Vicente Dean",
+"Rafael Gabbs"
+],
+"cox": "Aldo Pravia",
+"p": 2
+}
+]
+},
+{
+"n": 3,
+"b": "4+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Hugo Aberastegui",
+"Guillermo Segurado",
+"Juan Carlos Gómez",
+"José María Robledo"
+],
+"cox": "Rolando Locatelli",
+"p": 2
+}
+]
+}
+]
+}

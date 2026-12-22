@@ -1,0 +1,38 @@
+{
+"id": "juegos-olimpicos-1928",
+"n": "Juegos Olímpicos 1928 (Ámsterdam, Países Bajos)",
+"d": "1928-08-10",
+"d2": "1928-08-10",
+"p": "Ámsterdam, Países Bajos",
+"k": "Internacional",
+"m": 2000,
+"fuente": "Olympedia (Argentina in Rowing): puesto final de cada bote argentino",
+"ev": [
+{
+"n": 1,
+"b": "8+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Repechaje 1",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Ernesto Black",
+"Pedro Brisé",
+"Armin Meyer",
+"Lázaro Iturrieta",
+"Federico Probst",
+"Leonel Sutton",
+"Irving Bond",
+"Gustavo Lanusse"
+],
+"cox": "Alberto Errecalde",
+"p": 2
+}
+]
+}
+]
+}

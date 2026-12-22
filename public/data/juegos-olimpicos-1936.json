@@ -1,0 +1,49 @@
+{
+"id": "juegos-olimpicos-1936",
+"n": "Juegos Olímpicos 1936 (Berlín, Alemania)",
+"d": "1936-08-14",
+"d2": "1936-08-14",
+"p": "Berlín, Alemania",
+"k": "Internacional",
+"m": 2000,
+"fuente": "Olympedia (Argentina in Rowing): puesto final de cada bote argentino",
+"ev": [
+{
+"n": 1,
+"b": "1x",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Antonio Giorgio"
+],
+"p": 6
+}
+]
+},
+{
+"n": 2,
+"b": "2-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Horacio Podestá",
+"Julio Curatella"
+],
+"p": 3
+}
+]
+}
+]
+}

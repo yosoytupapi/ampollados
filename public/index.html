@@ -17,8 +17,8 @@
 <meta property="og:site_name" content="Ampollados">
 <meta property="og:title" content="Ampollados · Resultados del remo argentino">
 <meta property="og:description" content="Buscá a cualquier remero o club y mirá su historial, sus medallas y con quién remó.">
-<meta property="og:image" content="https://ampollados.com.ar/og.png">
-<meta property="og:image:secure_url" content="https://ampollados.com.ar/og.png">
+<meta property="og:image" content="https://ampollados.com.ar/og.png?v=2">
+<meta property="og:image:secure_url" content="https://ampollados.com.ar/og.png?v=2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -57,6 +57,10 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:
 .rkbody .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .faltan .fd{white-space:nowrap;width:120px}.faltan .ft{text-align:right;white-space:nowrap}.faltan .fdm{display:none}@media(max-width:600px){.faltan .fd{display:none}.faltan .fdm{display:inline}}
 .pfoto{float:right;width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.85);margin:0 0 12px 20px}.psos{margin:6px 0 0;font-size:14px}.psos a{color:#A9C8C2;text-decoration:underline}@media(max-width:600px){.pfoto{width:84px;height:84px;margin-left:12px}}
+.cal .cfd{white-space:nowrap;width:140px;color:var(--mute);font-size:14px}.cal .calst{text-align:right;white-space:nowrap}.cal .cfm{display:none}.calm{margin:22px 0 6px;font-size:18px}@media(max-width:600px){.cal .cfd{display:none}.cal .cfm{display:inline}}
+@media(max-width:1380px){#nav a{padding:10px 9px}}
+.prev td{vertical-align:top}.prev td:first-child{width:28%}.prev .pvt{margin:0 0 4px}.prev .pvm{white-space:nowrap;margin-left:4px}.prev td:nth-child(2){width:32%}@media(max-width:600px){.prev thead{display:none}.prev tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.prev td{display:block;width:auto!important;padding:2px 0!important;border:0!important}.prev td:nth-child(2)::before{content:'Defiende: ';color:var(--mute);font-size:13px}.prev td:nth-child(3)::before{content:'Más podios: ';color:var(--mute);font-size:13px;display:block}}
+.ctem{box-shadow:inset 0 -6px 0 var(--tb),inset 0 -12px 0 var(--ta)}.ctem .cbadge{background:var(--ta);color:var(--tb);box-shadow:0 0 0 3px var(--tb)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -70,13 +74,13 @@ header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;color:#C7D6D2;min-height:44px;display:flex;align-items:center}
 nav a:hover{background:#ffffff1c}nav a.on{background:#fff;color:#0F3B3A}
-@media(max-width:1180px){nav a{padding:10px 8px;font-size:15px}}
+@media(max-width:1180px){nav a{padding:10px 6px;font-size:14px}}
 .note{background:var(--cel);color:var(--deep);font-weight:500;font-size:14px;padding:6px max(5vw,16px);text-align:center}
 </style>
 <header>
 <div class="wrap">
 <a class="logo" href="#inicio"><svg class="mark" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="cm"><path d="M-.9-19.5L-1.1-38.6Q-1.1-40 .3-40.4L6.6-42.3Q8.1-42.7 8.2-41.2L8.6-24.6Q8.6-23.4 7.6-22.8L1.6-19.2Q.3-18.5-.9-19.5Z"/></clipPath><g id="om"><path d="M0-20V38" stroke="#fff" stroke-width="5.04" stroke-linecap="round"/><path d="M0-20V38" stroke="#111" stroke-width="3.08" stroke-linecap="round"/><rect x="-2.2" y="21.5" width="4.4" height="3.2" rx=".7" fill="#22b14c" stroke="#fff" stroke-width=".7"/><rect x="-2" y="30" width="4" height="10" rx="1.8" fill="#f7871f" stroke="#fff" stroke-width=".7"/><g clip-path="url(#cm)"><g><rect x="-12" y="-48" width="30" height="14.5" fill="#6cace4"/><rect x="-12" y="-33.5" width="30" height="6" fill="#fff"/><rect x="-12" y="-27.5" width="30" height="16" fill="#6cace4"/></g></g><circle cx="3.5" cy="-30.5" r="1.6" fill="#f6b40e"/><path d="M-.9-19.5L-1.1-38.6Q-1.1-40 .3-40.4L6.6-42.3Q8.1-42.7 8.2-41.2L8.6-24.6Q8.6-23.4 7.6-22.8L1.6-19.2Q.3-18.5-.9-19.5Z" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></g></defs><use href="#om" transform="translate(24 24) rotate(-33) scale(-.62 .62) translate(0 -1)"/><use href="#om" transform="translate(24 24) rotate(33) scale(.62) translate(0 -1)"/></svg>Ampollados</a>
-<nav id="nav" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#resultados">Resultados</a><a href="#rankings">Rankings</a><a href="#campeones">Campeones</a><a href="#clubes">Clubes</a><a href="#seleccion">Seleccionado</a><a href="#blog" id="navblog" hidden>Blog</a><a href="#cargar" id="navc" hidden>Cargar</a></nav><a class="hig" href="https://www.instagram.com/ampollados.ar/" target="_blank" rel="noopener" aria-label="Ampollados en Instagram (@ampollados.ar)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a><a class="hsearch" href="#buscar" aria-label="Buscar remero, club o regata"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Buscar</span></a>
+<nav id="nav" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#resultados">Resultados</a><a href="#calendario">Calendario</a><a href="#rankings">Rankings</a><a href="#campeones">Campeones</a><a href="#clubes">Clubes</a><a href="#seleccion">Seleccionado</a><a href="#blog" id="navblog" hidden>Blog</a><a href="#cargar" id="navc" hidden>Cargar</a></nav><a class="hig" href="https://www.instagram.com/ampollados.ar/" target="_blank" rel="noopener" aria-label="Ampollados en Instagram (@ampollados.ar)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a><a class="hsearch" href="#buscar" aria-label="Buscar remero, club o regata"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Buscar</span></a>
 </div>
 <div class="note" id="note">Cargando resultados…</div>
 <div id="lane" aria-hidden="true" style="height:6px;background:repeating-linear-gradient(90deg,var(--cel) 0 40px,#fff 40px 80px)"></div>
@@ -747,6 +751,7 @@ const rstat=(o,f={})=>{const s={o,pr:0,reg:new Set(),m:[0,0,0],pt:0,km:0,boats:n
     s.pr++;s.reg.add(h.r.id);s.km+=evDist(h.r,h.e);if(h.cox){s.cox++;continue}if(h.x.med)s.m[h.x.med-1]++;s.pt+=h.x.pt;s.boats.add(h.e.b)}
   s.nreg=s.reg.size;s.med=s.m[0]+s.m[1]+s.m[2];return s};
 const medTxt=m=>md(1)+m[0]+' &nbsp;'+md(2)+m[1]+' &nbsp;'+md(3)+m[2];
+const band=(k,t)=>'<section class="pband"><div class="pin"><div class="pmain"><p class="pclub">'+k+'</p><h1>'+t+'</h1></div></div><div style="height:24px"></div></section><div class="wrap" style="margin-top:20px">';
 const tabs=(ns,key,cur,opts)=>'<div class="tabs" role="tablist">'+opts.map(([v,n,c])=>'<a href="'+esc(HH())+'" role="tab" aria-selected="'+(String(cur)==String(v))+'" class="'+(String(cur)==String(v)?'on':'')+(CI[v]?' cdot c-'+v:'')+'" data-f="'+ns+':'+key+':'+esc(v)+'">'+esc(n)+(c!=null?' <small>'+c+'</small>':'')+'</a>').join('')+'</div>';
 const sect=(t,more,body,id)=>'<section class="sect"'+(id?' id="'+id+'"':'')+'><div class="hd"><h2>'+t+'</h2>'+(more||'')+'</div>'+body+'</section>';
 const winOf=e=>e.cr.find(x=>x.p==1)||null;
@@ -932,7 +937,7 @@ V.resultados=()=>{if(!REGS.length)return emptyState();const k=RZ.k;const ys=REGS
   const regs=ys.filter(r=>inCirc(r,k)).slice().reverse();const c=CI[k];
   let html='',mm=-1;for(const r of regs){const m=+r.d.slice(5,7);if(m!=mm){html+='<h3 class="month">'+['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][m-1]+'</h3>';mm=m}html+=regRow(r)}
   const rk=clubPts(SEASON,null,k||'oficial').filter(x=>x.pt>0&&(k=='internacional'||!isPais(x.id))).slice(0,10),mx=rk[0]?rk[0].pt:1;
-  return '<div class="wrap"><h1>Resultados '+SEASON+'</h1>'+seasons('resultados')+tabs('rz','k',k,[['','Todas',ys.length],...CIRC.map(x=>[x.k,x.n,ys.filter(r=>inCirc(r,x.k)).length])])+
+  return band('Todas las regatas, año por año','Resultados '+SEASON)+seasons('resultados')+tabs('rz','k',k,[['','Todas',ys.length],...CIRC.map(x=>[x.k,x.n,ys.filter(r=>inCirc(r,x.k)).length])])+
   (c?'<p class="chead c-'+k+'">'+esc(c.d)+'.</p>':'<p class="mute">Todas las regatas cargadas, de la más reciente a la más vieja. Tocá una para ver sus pruebas.</p>')+
   '<div class="two"><div class="list">'+(html||'<div class="empty"><p>'+esc(c&&c.vacio||'No hay regatas en '+SEASON+'.')+'</p></div>')+'</div><aside>'+
   '<div class="sticky"><h3>'+(k=='internacional'?'Medallero por país':'Medallero de clubes'+(k?'':' · oficial'))+'</h3>'+medTable(medOf(clubPts(SEASON,null,k||'oficial').filter(x=>k=='internacional'||!isPais(x.id))).slice(0,10),k=='internacional')+'<p style="margin:12px 0 0"><a href="#rankings" data-f="rk:t:clubes">Medallero completo →</a></p></div>'+
@@ -1016,7 +1021,7 @@ const selBox=o=>{const L=selOf(o);if(!L.length)return '';const C=new Set(L.map(g
 /* fotos de perfil: se suben a mano con scripts/add_foto.py, solo con pedido del remero (o padre/club si es menor) */
 const FOTOS={};
 const pfoto=o=>FOTOS[o.id]?'<img class="pfoto" src="/fotos/'+esc(o.id)+'.jpg?v='+FOTOS[o.id]+'" alt="'+esc(o.n)+'" width="120" height="120">':'';
-const psos=o=>FOTOS[o.id]||o.tim?'':'<p class="psos"><a href="'+mailto('Foto para mi perfil: '+o.n,'Hola, quiero sumar mi foto al perfil de '+o.n+' en Ampollados: https://ampollados.com.ar/remeros/'+o.id+'\n\nAdjunto la foto (que se vea bien la cara; puede ser remando).\n\nPara confirmar que soy yo, mi Instagram o mi club:\n\nSi el remero es menor de 18, la foto la tiene que mandar su mamá, su papá o su club.')+'">¿Sos vos? Sumá tu foto</a></p>';
+const psos=o=>FOTOS[o.id]||o.tim||!o.h.length||o.h[o.h.length-1].r.y<new Date().getFullYear()-20?'':'<p class="psos"><a href="'+mailto('Foto para mi perfil: '+o.n,'Hola, quiero sumar mi foto al perfil de '+o.n+' en Ampollados: https://ampollados.com.ar/remeros/'+o.id+'\n\nAdjunto la foto (que se vea bien la cara; puede ser remando).\n\nPara confirmar que soy yo, mi Instagram o mi club:\n\nSi el remero es menor de 18, la foto la tiene que mandar su mamá, su papá o su club.')+'">¿Sos vos? Sumá tu foto</a></p>';
 V.remero=id=>{const o=IDX.rw[id];if(!o)return V.buscar();const s=rstat(o);
   const cs=CIRC.filter(c=>o.h.some(h=>hc(h.r,h.e)==c.k));if(RH.k&&!cs.some(c=>c.k==RH.k))RH.k='';
   const hs=o.h.filter(h=>!RH.k||hc(h.r,h.e)==RH.k);const byR=[];for(const h of hs.slice().reverse()){let g=byR.find(v=>v.r===h.r);if(!g)byR.push(g={r:h.r,l:[]});g.l.push(h)}
@@ -1079,7 +1084,7 @@ V.vsc=arg=>{const [ia,ib]=String(arg||'').split('~');const A=ia&&allClubs().some
 
 /* buscar */
 V.buscar=()=>{const top=IDX.list.filter(o=>!o.tim).map(o=>rstat(o,{y:SEASON})).filter(s=>s.med).sort((a,b)=>b.m[0]-a.m[0]||b.med-a.med).slice(0,12);
-  return '<div class="wrap"><h1>Buscar</h1><p class="mute">Encontrá a cualquier remero, club o regata.</p>'+searchBox('bq','Nombre, apellido, club o regata')+
+  return band('Remeros, clubes y regatas','Buscar')+'<p class="mute">Encontrá a cualquier remero, club o regata.</p>'+searchBox('bq','Nombre, apellido, club o regata')+
   sect('Remeros destacados de '+SEASON,'','<div class="chips">'+top.map(s=>'<a href="#remero-'+esc(s.o.id)+'">'+esc(s.o.n)+' <span class="mute">'+esc(CL(s.o.cl).s)+'</span></a>').join('')+'</div>')+
   sect('Clubes','<a href="#clubes">Ver todos →</a>','<div class="chips">'+clubPts(SEASON,null,'oficial').filter(c=>!isPais(c.id)&&c.pt>0).slice(0,16).map(c=>'<a href="#club-'+esc(c.id)+'">'+esc(c.n)+'</a>').join('')+'</div>')+'</div>'};
 
@@ -1121,7 +1126,7 @@ const mailto=(s,b)=>'mailto:'+MAIL+'?subject='+encodeURIComponent(s)+'&body='+en
 const fixBox=(view,arg)=>{const T={remero:'remero',regata:'regata',club:'club'}[view];if(!T)return '';
   const name=view=='remero'?(IDX.rw[arg]||{}).n:view=='regata'?(REGS.find(r=>r.id==arg)||{}).n:view=='club'?CL(arg).n:'';
   return '<div class="wrap"><div class="fixbox"><b>¿Ves un error o falta algo?</b> Nombres mal escritos, resultados que faltan, un club equivocado… <a href="'+mailto('Corrección · '+(name||arg),'Página: '+location.href+'\n\nQué está mal o qué falta:\n')+'">Avisanos por mail</a> y lo corregimos.</div></div>'};
-V.colabora=()=>'<div class="wrap"><h1>Colaborá con Ampollados</h1><p class="lead">Ampollados se arma con los resultados que publican la AARA, los clubes y los organizadores. Si tenés información que nos falta, nos ayudás un montón.</p>'+
+V.colabora=()=>band('Sumá información','Colaborá con Ampollados')+'<p class="lead">Ampollados se arma con los resultados que publican la AARA, los clubes y los organizadores. Si tenés información que nos falta, nos ayudás un montón.</p>'+
   '<div class="cmps">'+[['📄','Archivos de regatas','PDF, planillas, fotos de las pizarras o capturas con resultados que todavía no están en la página, de cualquier año.','Archivos de regatas'],
    ['✏️','Correcciones','Nombres mal escritos, una misma persona que aparece dos veces, un club equivocado o un tiempo que no es.','Corrección'],
    ['🔎','Lo que falta','Regatas, años o categorías que no encontrás. Contanos y las buscamos.','Faltantes'],
@@ -1130,9 +1135,54 @@ V.colabora=()=>'<div class="wrap"><h1>Colaborá con Ampollados</h1><p class="lea
 
 V.faltan=()=>{const F=REGS.filter(r=>!r.ev.length&&r.d<=new Date().toISOString().slice(0,10)).sort((a,b)=>b.d.localeCompare(a.d));
   const cn=k=>(CIRC.find(c=>c.k==k)||{}).n||'';const ys=[...new Set(F.map(r=>r.d.slice(0,4)))];
-  return '<div class="wrap"><h1>Regatas que nos faltan</h1><p class="lead">Sabemos que estas '+F.length+' regatas se corrieron, pero no encontramos sus resultados. Si tenés la planilla, una foto del pizarrón o una captura, mandánosla y la sumamos a la historia del remo argentino.</p>'+
+  return band('Ayudanos a completar la historia','Regatas que nos faltan')+'<p class="lead">Sabemos que estas '+F.length+' regatas se corrieron, pero no encontramos sus resultados. Si tenés la planilla, una foto del pizarrón o una captura, mandánosla y la sumamos a la historia del remo argentino.</p>'+
   '<p><a class="btn" href="'+mailto('Resultados de regatas','Hola, les mando resultados de:\n\nRegata:\nFecha:\n\nAdjunto el archivo.\n\nMi nombre:\nMi club:')+'">Mandar resultados</a></p>'+
   ys.map(y=>{const L=F.filter(r=>r.d.startsWith(y));return '<h2>'+y+' <small class="mute">· '+pl(L.length,'regata','regatas')+'</small></h2><table class="ptbl nocut faltan"><tbody>'+L.map(r=>'<tr><td class="mute small fd">'+esc(fdr(r))+'</td><td><a href="#regata-'+esc(r.id)+'"><b>'+esc(r.n)+'</b></a><br><small class="mute"><span class="fdm">'+esc(fdr(r))+' · </span>'+esc([cn(circ(r)),r.org,r.p].filter(Boolean).join(' · '))+'</small></td><td class="ft"><a class="small" href="'+mailto('Resultados: '+r.n+' ('+fdr(r)+')','Hola, les mando los resultados de '+r.n+' ('+fdr(r)+'). Adjunto el archivo.\n\nMi nombre:\nMi club:')+'">Los tengo</a></td></tr>').join('')+'</tbody></table>'}).join('')+'</div>'};
+
+/* calendario: fechas futuras confirmadas (se completan a mano cuando salen) + temporada desde REGS */
+const CAL=[
+ {d:'2027-07-16',d2:'2027-08-01',n:'Juegos Panamericanos Lima 2027',p:'Lima, Perú',k:'internacional'},
+ {d:'2027-09-20',d2:'2027-09-24',n:'Mundial de Remo Master',p:'Villach, Austria',k:'master'}
+];
+const MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const CY={y:''};
+const calRange=x=>{const a=x.d,b=x.d2;if(!b||b==a)return fd(a);if(a.slice(0,7)==b.slice(0,7))return (+a.slice(8))+' al '+fd(b);return fd(a)+' al '+fd(b)};
+V.calendario=()=>{const hoy=new Date().toISOString().slice(0,10);const cn=k=>(CIRC.find(c=>c.k==k)||{}).n||'';
+  const fut=[...CAL,...REGS.filter(r=>r.d>hoy&&!r.ev.length)].filter(x=>(x.d2||x.d)>=hoy).sort((a,b)=>a.d.localeCompare(b.d));
+  const ys=[...new Set(REGS.map(r=>r.y))].sort((a,b)=>b-a);const y=CY.y&&ys.includes(+CY.y)?+CY.y:ys[0];
+  const L=REGS.filter(r=>r.y==y&&r.d<=hoy).sort((a,b)=>a.d.localeCompare(b.d)||a.n.localeCompare(b.n));
+  const row=(x,past)=>'<tr><td class="cfd">'+esc(calRange(x))+'</td><td>'+(x.id?'<a href="#regata-'+esc(x.id)+'"><b>'+esc(x.n)+'</b></a>':'<b>'+esc(x.n)+'</b>')+'<br><small class="mute"><span class="cfm">'+esc(calRange(x))+' · </span>'+esc([cn(x.id?circ(x):x.k),x.org,x.p].filter(Boolean).join(' · '))+'</small></td><td class="calst">'+(past?(x.ev.length?'<a class="small" href="#regata-'+esc(x.id)+'">'+pl(x.ev.length,'prueba','pruebas')+'</a>':'<a class="small mute" href="#faltan">Sin resultados</a>'):'')+'</td></tr>';
+  let h=band('Regatas de remo de Argentina','Calendario')+'<p class="mute" style="margin:-4px 0 10px"><a href="#previa"><b>Camino al Campeonato Argentino:</b> quién defiende cada título y quién llega mejor</a></p><p class="lead">Las regatas de remo de Argentina, y las internacionales donde compite la selección. Cada regata que ya se corrió tiene su link a los resultados.</p>';
+  h+='<h2>Lo que viene</h2>'+(fut.length?'<table class="ptbl nocut cal"><tbody>'+fut.map(x=>row(x,false)).join('')+'</tbody></table>':'')+
+    '<p class="mute small">El calendario nacional '+(new Date().getFullYear()+(new Date().getMonth()>=10?1:0))+' de la AARA todavía no se publicó. Apenas salga, lo sumamos acá. ¿Organizás una regata? <a href="'+mailto('Regata para el calendario','Hola, les paso una regata para el calendario:\n\nNombre:\nFecha:\nLugar:\nClub organizador:\nTipo (oficial, promocional, travesía, master, coastal):\nLink al programa o inscripción:')+'">Mandanos la fecha</a>.</p>';
+  h+='<h2 style="margin-top:36px">Temporada '+y+'</h2>'+tabs('cy','y',y,ys.slice(0,10).map(v=>[v,v]));
+  for(let m=0;m<12;m++){const M=L.filter(r=>+r.d.slice(5,7)==m+1);if(!M.length)continue;h+='<h3 class="calm">'+MESL[m]+' <small class="mute">· '+pl(M.length,'regata','regatas')+'</small></h3><table class="ptbl nocut cal"><tbody>'+M.map(r=>row(r,true)).join('')+'</tbody></table>'}
+  return h+'</div>'};
+
+/* camino al Campeonato Argentino: defensor + los que más ganaron desde el último CAR */
+const BOO=b=>{const i=['1x','2x','2-','2+','4x','4-','4+','8x','8+'].indexOf(b);return i<0?99:i};
+V.previa=()=>{const hoy=new Date().toISOString().slice(0,10);
+  const camps=REGS.filter(r=>r.k=='Campeonato'&&r.ev.length&&/^campeonato-argentino-\d{4}$/.test(r.id)).sort((a,b)=>a.d.localeCompare(b.d));
+  if(!camps.length)return emptyState();const last=camps.at(-1),prev=camps.at(-2);const ny=last.d<hoy?last.y+1:last.y;
+  const desde=prev?prev.d:(last.y-1)+'-01-01';const okCl=x=>!(STCL[x.cl]||{}).ext&&!(STCL[x.cl]||{}).pais;
+  const key=e=>e.b+'|'+e.c+'|'+e.g+'|'+(e.x||'');
+  const EV=last.ev.filter(e=>(!e.fase||/^Final A/.test(e.fase))&&carTit(e)&&e.cr.some(x=>x.p));
+  const seen=new Set,ROWS=[];
+  for(const e of EV){const k=key(e);if(seen.has(k))continue;seen.add(k);
+    const ch=e.cr.filter(x=>x.p&&okCl(x)).sort((a,b)=>a.p-b.p)[0];
+    const W={};for(const r of REGS){if(r.d<=desde||r.d>last.d||circ(r)!='oficial')continue;
+      for(const f of r.ev){if(key(f)!=k||!scoring(f))continue;for(const x of f.cr){if(!x.p||x.p>3||!okCl(x))continue;
+        const solo=f.b=='1x';const id=solo?(x.ids[0]||x.cl):x.cl;const v=W[id]||(W[id]={id,solo,x,m:[0,0,0],last:''});v.m[x.p-1]++;if(r.d>v.last){v.last=r.d;v.x=x}}}}
+    const top=Object.values(W).sort((a,b)=>b.m[0]-a.m[0]||b.m[1]-a.m[1]||b.m[2]-a.m[2]).slice(0,3);
+    ROWS.push({e,ch,top})}
+  const who=v=>v.solo&&v.x.ids[0]?'<a href="#remero-'+esc(v.x.ids[0])+'">'+esc(RN(v.x.ids[0]))+'</a> <span class="mute small">'+esc(CL(v.x.cl).s)+'</span>':'<a href="#club-'+esc(v.x.cl)+'">'+esc(CL(v.x.cl).n)+'</a>';
+  const chN=x=>x.ids.length==1?'<a href="#remero-'+esc(x.ids[0])+'">'+esc(RN(x.ids[0]))+'</a> <span class="mute small">'+esc(CL(x.cl).s)+'</span>':'<a href="#club-'+esc(x.cl)+'">'+esc(CL(x.cl).n)+'</a> <span class="mute small">'+esc(x.ids.map(i=>RN(i).split(' ').slice(-1)[0]).join(', '))+'</span>';
+  const CO=['sen','b','jun','men','lib'],co=c=>{const i=CO.indexOf(c);return i<0?50+(CATS.findIndex(x=>x.k==c)<0?50:0):i};const cats=[...new Set(ROWS.map(v=>v.e.c))].sort((a,b)=>co(a)-co(b));
+  let h=band('Campeonato Argentino de Remo','Camino al Campeonato Argentino '+ny)+'<p class="lead">Quién defiende el título en cada prueba y quiénes llegan mejor: los que más podios sumaron en regatas oficiales entre el Campeonato '+(prev?prev.y:'')+' y el '+last.y+'. En los botes cortos de un remero contamos por remero; en los de tripulación, por club. A medida que se corra la temporada '+ny+' esto se va a ir actualizando.</p><p><a href="#regata-'+esc(last.id)+'">Ver los resultados del Campeonato '+last.y+'</a> · <a href="#campeones">Todos los campeones</a></p>';
+  for(const c of cats){const L=ROWS.filter(v=>v.e.c==c).sort((a,b)=>BOO(a.e.b)-BOO(b.e.b)||a.e.g.localeCompare(b.e.g));
+    h+='<h2 style="margin-top:30px">'+esc(catName(c))+'</h2><table class="ptbl nocut prev"><thead><tr><th>Prueba</th><th>Defiende el título</th><th>Más podios en la temporada</th></tr></thead><tbody>'+
+    L.map(v=>'<tr><td><b>'+esc((BOATS[v.e.b]?BOATS[v.e.b].n:v.e.b)+' '+(G[v.e.g]||'').toLowerCase()+(v.e.x?' · '+v.e.x:''))+'</b></td><td>'+(v.ch?chN(v.ch):'<span class="mute">—</span>')+'</td><td>'+(v.top.length?v.top.map(t=>'<div class="pvt">'+who(t)+' <span class="small pvm">'+t.m.map((n,i)=>n?md(i+1)+n:'').filter(Boolean).join(' &nbsp;')+'</span></div>').join(''):'<span class="mute">Sin regatas oficiales en la temporada</span>')+'</td></tr>').join('')+'</tbody></table>'}
+  return h+'</div>'};
 
 /* campeones argentinos */
 let CP={y:'',v:'anio',g:'',c:'',mv:'clubes'};
@@ -1189,7 +1239,7 @@ let CQ='';
 const clubGrid=()=>{const q=norm(CQ);const rk=clubPts(SEASON,null,CC.k).filter(c=>!isPais(c.id));const nr={};for(const o of IDX.list){if(o.h.some(h=>h.r.y==SEASON&&hc(h.r,h.e)==CC.k))nr[o.cl]=(nr[o.cl]||0)+1}
   const l=rk.filter(c=>!q||norm(c.n+' '+c.s).includes(q));
   return l.length?'<div class="grid">'+l.map(c=>'<a class="card club" href="#club-'+esc(c.id)+'"><div class="row"><div class="badge">'+esc(c.s)+'</div><div><b>'+esc(c.n)+'</b><br><span class="mute small">'+(c.pt?(rk.indexOf(c)+1)+'º · '+c.pt+' pts':'sin puntos')+' · '+pl(nr[c.id]||0,'remero','remeros')+'</span></div></div><p class="small" style="margin:8px 0 0">'+medTxt(c.m)+'</p></a>').join('')+'</div>':'<p class="mute">'+(rk.length?'Ningún club coincide.':esc(CI[CC.k].vacio||'Sin resultados en este circuito.'))+'</p>'};
-V.clubes=()=>{if(CC.k=='internacional')CC.k='oficial';return '<div class="wrap"><h1>Clubes</h1><p class="mute">Ordenados por puntos del circuito '+CI[CC.k].n.toLowerCase()+' '+SEASON+'. Entrá a uno para ver su plantel, sus figuras y sus resultados.</p>'+seasons('clubes')+tabs('cc','k',CC.k,CIRC.filter(c=>c.k!='internacional').map(c=>[c.k,c.n]))+'<div class="row" style="margin:12px 0 20px"><input id="cq" type="search" placeholder="Filtrar por nombre o sigla" aria-label="Filtrar clubes" value="'+esc(CQ)+'" style="max-width:420px"><a class="btn sec" href="#vsc-">Comparar dos clubes</a></div><div id="cg">'+clubGrid()+'</div></div>'};
+V.clubes=()=>{if(CC.k=='internacional')CC.k='oficial';return band('Ranking de clubes','Clubes')+'<p class="mute">Ordenados por puntos del circuito '+CI[CC.k].n.toLowerCase()+' '+SEASON+'. Entrá a uno para ver su plantel, sus figuras y sus resultados.</p>'+seasons('clubes')+tabs('cc','k',CC.k,CIRC.filter(c=>c.k!='internacional').map(c=>[c.k,c.n]))+'<div class="row" style="margin:12px 0 20px"><input id="cq" type="search" placeholder="Filtrar por nombre o sigla" aria-label="Filtrar clubes" value="'+esc(CQ)+'" style="max-width:420px"><a class="btn sec" href="#vsc-">Comparar dos clubes</a></div><div id="cg">'+clubGrid()+'</div></div>'};
 const rcOf=h=>h.cox?(h.x.orcx||h.x.cl):((h.x.orc&&h.x.orc[h.k])||h.x.cl);
 const pasesClub=(id,y)=>{const al=[],ba=[];const ok=h=>hc(h.r,h.e)!='master'&&circ(h.r)!='travesia'&&circ(h.r)!='coastal'&&circ(h.r)!='internacional';
   for(const o of IDX.list){if(o.tim)continue;const cur=o.h.filter(h=>h.r.y==y&&ok(h)),prev=o.h.filter(h=>h.r.y<y&&ok(h));if(!cur.length||prev.length<3)continue;
@@ -1223,7 +1273,7 @@ V.club=id=>{const c=CL(id);const pais=isPais(id);
   const mv=(v,inn)=>'<li><span class="mn2"><a href="#remero-'+esc(v.o.id)+'">'+esc(v.o.n)+'</a><small>'+fd(v.h.r.d)+', '+esc(v.h.r.n)+'</small></span><span class="mvv'+(inn?' in':'')+'"><span>'+esc(CL(inn?v.de:id).s)+'</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="pasó a"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>'+esc(CL(inn?id:v.a).s)+'</span></span></li>';
   const lst=(L,inn)=>L.length?'<ul class="mlist">'+L.slice(0,10).map(v=>mv(v,inn)).join('')+'</ul>'+(L.length>10?'<details class="more"><summary>Ver '+(L.length-10)+' más</summary><ul class="mlist">'+L.slice(10).map(v=>mv(v,inn)).join('')+'</ul></details>':''):'<p class="mute small">Nadie en '+SEASON+'.</p>';
   const ptab=(t,j)=>'<a href="#" data-jump="'+j+'">'+t+'</a>';
-  return '<section class="pband"><div class="pin"><div class="pmain cmain"><div class="cbadge">'+esc(c.s)+'</div><div style="min-width:0"><p class="pclub">'+esc(c.c||(pais?'Selección nacional':''))+'</p><h1>'+esc(c.n)+'</h1><p class="clk">'+(c.w?'<a href="'+esc(c.w)+'" target="_blank" rel="noopener">'+esc(c.w.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+'</a>':'')+(c.ig?'<a href="https://www.instagram.com/'+esc(c.ig)+'/" target="_blank" rel="noopener">@'+esc(c.ig)+'</a>':'')+(pais?'':'<a href="#vsc-'+esc(id)+'~">Comparar con otro club</a>')+'</p></div></div>'+
+  const TM=TEMAS[id];return '<section class="pband'+(TM?' ctem':'')+'"'+(TM?' style="--ta:'+TM[0]+';--tb:'+TM[1]+'"':'')+'><div class="pin"><div class="pmain cmain"><div class="cbadge">'+esc(c.s)+'</div><div style="min-width:0"><p class="pclub">'+esc(c.c||(pais?'Selección nacional':''))+'</p><h1>'+esc(c.n)+'</h1><p class="clk">'+(c.w?'<a href="'+esc(c.w)+'" target="_blank" rel="noopener">'+esc(c.w.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+'</a>':'')+(c.ig?'<a href="https://www.instagram.com/'+esc(c.ig)+'/" target="_blank" rel="noopener">@'+esc(c.ig)+'</a>':'')+(pais?'':'<a href="#vsc-'+esc(id)+'~">Comparar con otro club</a>')+'</p></div></div>'+
     '<div class="cst">'+st(rs.length,'remeros en '+SEASON)+st(M[0],'oros en '+SEASON)+st(ry.size,'regatas corridas')+(tit?st(tit,'títulos en el Argentino '+SEASON):st(nb,'botes largados'))+'</div></div>'+
     '<nav class="ptabs" aria-label="Secciones del club">'+(pais?'':'<span class="favw">'+favBtn('c:'+id)+'</span>')+ptab('Plantel '+SEASON,'c-pl')+(pais?'':ptab('Llegadas y salidas','c-mv'))+ptab('Medallero','c-md')+ptab('Por circuito','c-ci')+'</nav></section>'+
   '<div class="wrap" style="margin-top:20px">'+seasons('club-'+id)+'</div>'+
@@ -1458,7 +1508,7 @@ const fixLinks=root=>{for(const a of root.querySelectorAll('a[href^="#"]')){cons
 const NAV=(h,rep)=>{const p=H2P(h);if(p!=location.pathname||location.hash){history[rep?'replaceState':'pushState'](null,'',p);go()}else render()};
 /* render */
 const main=document.getElementById('main'),hero=document.getElementById('hero'),note=document.getElementById('note');
-const ST={rz:RZ,rk:RK,rf:RF,hm:HM,rh:RH,cc:CC,cp:CP};
+const ST={rz:RZ,rk:RK,rf:RF,hm:HM,rh:RH,cc:CC,cp:CP,cy:CY};
 const ALIAS={curiosidades:['rankings','curiosidades'],master:['resultados','master'],coastal:['resultados','coastal'],oficial:['resultados','oficial'],promocional:['resultados','promocional'],travesia:['resultados','travesia'],internacional:['resultados','internacional'],regatas:['resultados',''],ranking:['rankings','clubes'],records:['rankings','records'],historial:['rankings','campeones'],remeros:['buscar']};
 const NAVSEC={regata:'resultados',remero:'buscar',club:'clubes',vs:'rankings',vsc:'clubes',nota:'blog',escribir:'blog'};
 const render=()=>{if(!IDX)return;

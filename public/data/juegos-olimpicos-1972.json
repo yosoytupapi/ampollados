@@ -1,0 +1,116 @@
+{
+"id": "juegos-olimpicos-1972",
+"n": "Juegos Olímpicos 1972 (Múnich, Alemania)",
+"d": "1972-09-02",
+"d2": "1972-09-02",
+"p": "Múnich, Alemania",
+"k": "Internacional",
+"m": 2000,
+"fuente": "Olympedia (Argentina in Rowing): puesto final de cada bote argentino",
+"ev": [
+{
+"n": 1,
+"b": "1x",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Alberto Demiddi"
+],
+"p": 2
+}
+]
+},
+{
+"n": 2,
+"b": "2x",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Repechaje 2",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Jorge Imaz",
+"Ricardo Daniel Ibarra"
+],
+"p": 3
+}
+]
+},
+{
+"n": 3,
+"b": "2+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Repechaje 3",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Pedro Iucciolino",
+"Finfa Gabba"
+],
+"cox": "Raúl Mazerati",
+"p": 4
+}
+]
+},
+{
+"n": 4,
+"b": "4-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Repechaje 2",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Óscar de Andrés",
+"José Manuel Bugia",
+"Luciano Wilk",
+"Tomás Forray"
+],
+"p": 3
+}
+]
+},
+{
+"n": 5,
+"b": "8+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Juan Carlos Estol",
+"Ignacio Ruiz",
+"Guillermo Segurado",
+"Héctor Biassini",
+"Ricardo José Rodríguez",
+"Alfredo Martín",
+"Óscar de Dios",
+"Hugo Aberastegui"
+],
+"cox": "Raúl Mazerati",
+"p": 11
+}
+]
+}
+]
+}

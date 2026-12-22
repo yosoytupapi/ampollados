@@ -5,7 +5,7 @@ import { blogApi } from './blog-api.js';
 let META = null;
 let MV = null;
 const loadMeta = async (env, url) => { if (!META) { try { META = await (await env.ASSETS.fetch(new Request(url.origin + '/meta.json'))).json(); } catch (e) { META = {}; } } };
-const PAGES = new Set(['', 'resultados', 'campeones', 'rankings', 'clubes', 'seleccion', 'colabora', 'faltan']);
+const PAGES = new Set(['', 'resultados', 'campeones', 'rankings', 'clubes', 'seleccion', 'colabora', 'faltan', 'calendario', 'previa']);
 // Remeros unificados por correcciones: URL vieja -> nueva
 const MOVED={'/remeros/pedro-dickson-barc':'/remeros/peter-dickson-barc'};
 export default {
@@ -53,7 +53,7 @@ export default {
         .on('meta[property="og:description"]', set('content', info.d));
     }
     if (m && info && info.o) {
-      const img = 'https://ampollados.com.ar/og/' + m[1] + '/' + encodeURIComponent(decodeURIComponent(m[2])) + '.png?v=1';
+      const img = 'https://ampollados.com.ar/og/' + m[1] + '/' + encodeURIComponent(decodeURIComponent(m[2])) + '.png?v=2';
       rw = rw.on('meta[property="og:image"]', set('content', img)).on('meta[property="og:image:secure_url"]', set('content', img)).on('meta[name="twitter:image"]', set('content', img));
     }
     rw = rw.on('meta[property="og:url"]', set('content', canon)).on('link[rel="canonical"]', set('href', canon));

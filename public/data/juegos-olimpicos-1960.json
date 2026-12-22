@@ -1,0 +1,72 @@
+{
+"id": "juegos-olimpicos-1960",
+"n": "Juegos Olímpicos 1960 (Roma, Italia)",
+"d": "1960-09-03",
+"d2": "1960-09-03",
+"p": "Roma, Italia",
+"k": "Internacional",
+"m": 2000,
+"fuente": "Olympedia (Argentina in Rowing): puesto final de cada bote argentino",
+"ev": [
+{
+"n": 1,
+"b": "2-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Semifinal 2",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Pablo Ferrero",
+"Ricardo González"
+],
+"p": 6
+}
+]
+},
+{
+"n": 2,
+"b": "2+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Semifinal 1",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Osvaldo Cavagnaro",
+"Mario Maire"
+],
+"cox": "Jorge Somlay",
+"p": 3
+}
+]
+},
+{
+"n": 3,
+"b": "4-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Semifinal 2",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Juan Huber",
+"Héctor Moni",
+"Ángel Pontarolo",
+"Vicente Vansteenkiste"
+],
+"p": 4
+}
+]
+}
+]
+}

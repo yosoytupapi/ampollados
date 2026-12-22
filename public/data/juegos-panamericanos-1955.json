@@ -1,0 +1,136 @@
+{
+"id": "juegos-panamericanos-1955",
+"n": "Juegos Panamericanos 1955 (Ciudad de México, México)",
+"d": "1955-03-20",
+"d2": "1955-03-20",
+"p": "Ciudad de México, México",
+"k": "Internacional",
+"m": 2000,
+"parcial": 1,
+"fuente": "Wikipedia (List of Pan American Games medalists in rowing): solo los podios argentinos",
+"ev": [
+{
+"n": 1,
+"b": "2x",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Carlos Pineiro",
+"Juan Cremer"
+],
+"p": 2
+}
+]
+},
+{
+"n": 2,
+"b": "2-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Jorge Glusman",
+"Eduardo Glusman"
+],
+"p": 1
+}
+]
+},
+{
+"n": 3,
+"b": "2+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Osvaldo Allegretti",
+"Ricardo Bratschi"
+],
+"cox": "Juan Vega",
+"p": 1
+}
+]
+},
+{
+"n": 4,
+"b": "4-",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Rubén Cossettini",
+"Guido Mazzotta",
+"Juan Gómez",
+"Luis Pecchenino"
+],
+"p": 1
+}
+]
+},
+{
+"n": 5,
+"b": "4+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Jorge Schneider",
+"Alfredo Czerner",
+"Juan Ecker",
+"Emilio Czerner"
+],
+"cox": "Gerardo Santos",
+"p": 1
+}
+]
+},
+{
+"n": 6,
+"b": "8+",
+"c": "sen",
+"g": "M",
+"x": "",
+"m": 2000,
+"fase": "Final A",
+"cr": [
+{
+"cl": "arg",
+"rw": [
+"Juan Ecker",
+"Alfredo Czerner",
+"Jorge Schneider",
+"Emilio Czerner"
+],
+"cox": "Gerardo Santos",
+"p": 2
+}
+]
+}
+]
+}
