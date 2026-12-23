@@ -62,6 +62,13 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:
 .prev td{vertical-align:top}.prev td:first-child{width:28%}.prev .pvt{margin:0 0 4px}.prev .pvm{white-space:nowrap;margin-left:4px}.prev td:nth-child(2){width:32%}@media(max-width:600px){.prev thead{display:none}.prev tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.prev td{display:block;width:auto!important;padding:2px 0!important;border:0!important}.prev td:nth-child(2)::before{content:'Defiende: ';color:var(--mute);font-size:13px}.prev td:nth-child(3)::before{content:'Más podios: ';color:var(--mute);font-size:13px;display:block}}
 .ctem{position:relative}.ctem::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--stripe)}.ctem .cbadge{background:var(--ta);color:var(--tt);box-shadow:0 0 0 3px var(--tb)}
 .hasesc{background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:0!important;border:0!important}.hasesc img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px #0003)}
+.dest{background:var(--deep);margin:calc(-1*clamp(24px,4vw,56px)) calc(-1*max(5vw,16px)) 0;padding:clamp(18px,2.5vw,26px) max(5vw,16px) 0}.dest+.hband{margin-top:0}.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dcard{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff1f;color:#fff;text-decoration:none}
+.dcard:hover{background:#ffffff1a}.dcar{box-shadow:inset 6px 0 0 var(--ta,#A9C8C2)}
+.desc{flex:none;width:64px;height:64px;display:grid;place-items:center;font-weight:800;font-size:14px;border-radius:50%;background:var(--ta,#A9C8C2);color:var(--tt,#111)}.desc img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 1px 3px #0006)}.desc:has(img){background:none}
+.dflag{border-radius:6px;width:64px;height:42px;background:linear-gradient(#75AADB 0 33.3%,#fff 33.3% 66.6%,#75AADB 66.6%)}
+.dtx{display:flex;flex-direction:column;gap:3px;min-width:0}.dtx small{color:#A9C8C2;font-size:13px}.dtx b{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:900;font-size:clamp(22px,2.4vw,30px);line-height:1.05}.dtx>span{font-size:14px;color:#C7D6D2}.dlink{text-decoration:underline;cursor:pointer}
+@media(max-width:860px){.dgrid{grid-template-columns:1fr}.desc{width:48px;height:48px}.desc img{width:48px;height:48px}.dflag{width:48px;height:32px}.dcard{gap:12px;padding:14px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -864,7 +871,7 @@ let CC={k:'oficial'},HM={k:'oficial',g:''},RZ={k:''},RK={t:'valoracion',k:'ofici
 const favs=()=>{try{return JSON.parse(localStorage.ampFav||'[]')}catch(e){return []}};
 const isFav=k=>favs().includes(k);
 const favBtn=k=>'<button class="favb'+(isFav(k)?' on':'')+'" data-fav="'+esc(k)+'" aria-pressed="'+isFav(k)+'"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="'+(isFav(k)?'#E8B21E':'none')+'" stroke="#E8B21E" stroke-width="2" stroke-linejoin="round"/></svg>'+(isFav(k)?'Siguiendo':'Seguir')+'</button>';
-document.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;e.preventDefault();let f=favs();const k=b.dataset.fav;f=f.includes(k)?f.filter(x=>x!=k):[...f,k].slice(-12);try{localStorage.ampFav=JSON.stringify(f)}catch(_){}track('seguir',{item_id:k});render()});
+document.addEventListener('click',e=>{const dl=e.target.closest('.dlink');if(dl){e.preventDefault();e.stopPropagation();const h=dl.dataset.href;if(h.startsWith('#'))location.hash=h;else location.href=h;return}const b=e.target.closest('[data-fav]');if(!b)return;e.preventDefault();let f=favs();const k=b.dataset.fav;f=f.includes(k)?f.filter(x=>x!=k):[...f,k].slice(-12);try{localStorage.ampFav=JSON.stringify(f)}catch(_){}track('seguir',{item_id:k});render()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-azar]');if(!b)return;e.preventDefault();const L=IDX.list.filter(o=>!o.tim&&o.h.length>=5);if(L.length)NAV('#remero-'+L[Math.floor(Math.random()*L.length)].id)});
 let FIN=0,RUN=0;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fin]');if(b){e.preventDefault();FIN=+b.dataset.fin;RUN++;render();return}if(e.target.closest('[data-replay]')){RUN++;render()}});
@@ -892,6 +899,23 @@ const pasesAll=y=>{const out=[];const ok=h=>hc(h.r,h.e)!='master'&&circ(h.r)!='t
 const duelo=y=>{const m={};for(const {r,e} of IDX.evs){if(r.y!=y||circ(r)!='oficial'||e.c=='mas')continue;const cr=e.cr.filter(x=>x.p&&x.ids.length&&x.ids.length<=4);
   for(let i=0;i<cr.length;i++)for(let j=i+1;j<cr.length;j++)for(const a of cr[i].ids)for(const b of cr[j].ids){if(a[0]=='~'||b[0]=='~')continue;const [p,q,s]=a<b?[a,b,1]:[b,a,-1];const k=p+'|'+q;const v=m[k]||(m[k]={a:p,b:q,n:0,w:0,l:0});v.n++;const aw=(cr[i].p<cr[j].p)==(s==1);if(aw)v.w++;else v.l++}}
   return Object.values(m).filter(v=>v.n>=3&&Math.abs(v.w-v.l)<=1).sort((a,b)=>b.n-a.n||Math.abs(a.w-a.l)-Math.abs(b.w-b.l))[0]};
+
+/* destacados del año en el inicio: campeón argentino + gran torneo de la selección */
+const destacados=y=>{const okC=x=>!(STCL[x.cl]||{}).ext&&!(STCL[x.cl]||{}).pais;
+  const camps=REGS.filter(r=>r.k=='Campeonato'&&r.ev.length&&/^campeonato-argentino-\d{4}$/.test(r.id)).sort((a,b)=>a.d.localeCompare(b.d));
+  const champ=r=>{const T={};for(const e of r.ev){if(e.fase&&!/^Final A/.test(e.fase))continue;if(!carTit(e))continue;const x=e.cr.filter(x=>x.p&&okC(x)).sort((a,b)=>a.p-b.p)[0];if(x)T[x.cl]=(T[x.cl]||0)+1}const o=Object.entries(T).sort((a,b)=>b[1]-a[1]);return CAMPEON[r.y]?[CAMPEON[r.y],T[CAMPEON[r.y]]||0]:(o[0]||['',0])};
+  const out=[];const last=camps.at(-1);
+  if(last&&last.y>=y){const [c,n]=champ(last);let k=1;for(let i=camps.length-2;i>=0;i--){if(champ(camps[i])[0]==c&&camps[i].y==camps[i+1].y-1)k++;else break}
+    const ord=['','primera','segunda','tercera','cuarta','quinta','sexta','séptima','octava','novena','décima'];const note=c=='barc'&&last.y==2026?'/blog/el-barc-campeon-argentino-por-cuarta-vez-seguida':'';
+    if(c)out.push('<a class="dcard dcar" href="#regata-'+esc(last.id)+'" style="'+palStyle(c)+'"><span class="desc">'+escImg(c,CL(c).s)+'</span><span class="dtx"><small>Campeonato Argentino '+last.y+'</small><b>'+esc(CL(c).n)+', campeón'+(k>1&&k<=10?' por '+ord[k]+' vez seguida':'')+'</b><span>'+pl(n,'título','títulos')+' en el Campeonato'+(note?' · <span class="dlink" data-href="'+note+'">Leer la nota</span>':'')+'</span></span></a>')}
+  const PRI=['jjoo','mun','pan','odesur','cdm','sud'];const S=REGS.filter(r=>r.y==y&&r.ev.length&&circ(r)=='internacional'&&PRI.includes(selType(r)));
+  const md=r=>{const m=[0,0,0],g=[];for(const e of r.ev){if(e.fase&&!/^Final A/.test(e.fase))continue;for(const x of e.cr)if(x.cl=='arg'&&x.p>=1&&x.p<=3){m[x.p-1]++;if(x.p==1)g.push(e)}}return [m,g]};
+  const cand=S.map(r=>[r,...md(r)]).filter(v=>v[1].some(Boolean)).sort((a,b)=>PRI.indexOf(selType(a[0]))-PRI.indexOf(selType(b[0]))||(b[1][0]-a[1][0]));
+  if(cand.length){const [r,m,g]=cand[0];const nm=r.n.replace(/\s*·\s*Remo$/,'').replace(/\s*\(.*\)$/,'');
+    const gtx=g.slice(0,2).map(e=>{const x=e.cr.find(x=>x.cl=='arg'&&x.p==1);return 'oro en '+esc(BOATS[e.b]?BOATS[e.b].n.toLowerCase():e.b)+(x&&x.ids&&x.ids.length?': '+esc(x.ids.map(i=>RN(i)).join(' y ')):'')}).join(', ');
+    const parts=[m[0]&&pl(m[0],'oro','oros'),m[1]&&pl(m[1],'plata','platas'),m[2]&&pl(m[2],'bronce','bronces')].filter(Boolean);
+    out.push('<a class="dcard dsel" href="#regata-'+esc(r.id)+'"><span class="desc dflag"></span><span class="dtx"><small>'+esc(nm)+'</small><b>'+(parts.length>1?parts.slice(0,-1).join(', ')+' y '+parts.at(-1):parts[0])+' para la selección en remo</b><span>'+(gtx?gtx.charAt(0).toUpperCase()+gtx.slice(1)+' · ':'')+'<span class="dlink" data-href="#seleccion">Ver la selección</span></span></span></a>')}
+  return out.length?'<section class="dest"><div class="hin dgrid">'+out.join('')+'</div></section>':''};
 V.inicio=()=>{if(!IDX.evs.length)return emptyState();const y=IDX.ys[0];
   const F=finals();if(F&&FIN>=F.L.length)FIN=0;const R=F?race(F.r,F.L[FIN]):null;
   /* siguiendo */
@@ -914,7 +938,7 @@ V.inicio=()=>{if(!IDX.evs.length)return emptyState();const y=IDX.ys[0];
   const old=REGS.filter(r=>r.ev.length&&r.y<now.getFullYear()&&Math.abs(doy(r.d)-td)<=7*864e5).sort((a,b)=>b.ev.length-a.ev.length)[0];
   if(GCID)later(async()=>{const L=await api('notas');const el=document.getElementById('hblog');if(!el||!L.length)return;const n=L[0];el.innerHTML='<a class="nfeat" href="#nota-'+esc(n.slug)+'"><span>Del blog'+(n.cat?', '+esc(n.cat):'')+'</span><b>'+esc(n.titulo)+'</b><span>'+esc(n.autor||'')+(n.autor?', ':'')+pl(n.nc,'comentario','comentarios')+'</span></a>';fixLinks(el)});
   const doors=[['#promocional','Menores y escuelas','Cómo les fue a los chicos, de Sub 12 a Sub 16'],['#master','Master','Resultados por categoría de edad'],['#travesia','Travesías','Las de larga distancia, del Delta a Rosario'],['#seleccion','Seleccionado','Los argentinos afuera'],['#campeones','Campeones','Todos los títulos del Argentino'],['#rankings','Rankings','Clubes y remeros, año por año']];
-  return (R?'<section class="hband"><div class="hin"><div class="hhd"><div class="hh1">'+R.head+'</div><div class="row"><button class="sec ghost" data-replay>Ver la largada de nuevo</button><a class="btn" href="#regata-'+esc(F.r.id)+'">Ver toda la regata</a></div></div>'+R.body+
+  return destacados(y)+(R?'<section class="hband"><div class="hin"><div class="hhd"><div class="hh1">'+R.head+'</div><div class="row"><button class="sec ghost" data-replay>Ver la largada de nuevo</button><a class="btn" href="#regata-'+esc(F.r.id)+'">Ver toda la regata</a></div></div>'+R.body+
     (F.L.length>1?'<div class="ofin"><span>Otras finales:</span>'+F.L.map((e,i)=>i==FIN?'':'<a href="#" data-fin="'+i+'">'+esc((BOATS[e.b]?BOATS[e.b].n:e.b)+' '+catName(e.c).toLowerCase()+' '+(G[e.g]||'').toLowerCase())+'</a>').join('')+'</div>':'')+'</div></section>':'')+
   '<section class="sband"><div class="sin">'+searchBox('bq','Escribí tu nombre y encontrate')+'<div class="favs"><b>Siguiendo</b>'+(fv||'<span class="mute small">Tocá la estrella en el perfil de un remero o un club y lo vas a ver acá.</span>')+'</div></div></section>'+
   '<div class="wrap hgrid">'+
