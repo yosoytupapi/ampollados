@@ -24,3 +24,4 @@ for f,cid,crop,white in M:
     s=max(im.size);c=Image.new('RGBA',(s,s),(0,0,0,0));c.paste(im,((s-im.width)//2,(s-im.height)//2),im)
     c.resize((160,160),Image.LANCZOS).save(D+cid+'.png',optimize=False)
     print(cid,im.size)
+# Además (Wikipedia/Commons): csdba (banderín Club Suizo), cnmp (banderín CN Mar del Plata), rrc (escudo Rosario Rowing Club)
