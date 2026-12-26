@@ -716,11 +716,11 @@ const build=()=>{
       e.cr.forEach(x=>{if(!x.np)canon(x);x.pt=sc&&x.p&&x.p<=6?PTS[x.p-1]:0;x.med=sc&&x.p&&x.p<=3?x.p:0;x.ids=x.np?[]:(x.rw||[]).map((n,k)=>{const c=(x.rc&&x.rc[k])||x.cl;return FOR(c)?'~'+n:slug(n)+'-'+c})});
       evs.push({r,e});
       for(const x of e.cr){
-        x.ids.forEach((id,k)=>{if(id[0]=='~')return;const o=rw[id]||(rw[id]={id,n:x.rw[k],cl:(x.rc&&x.rc[k])||x.cl,g:e.g,c:e.c,ld:'',h:[],mate:{}});if(r.d>=o.ld){o.c=e.c;o.ld=r.d;if(e.g!='X')o.g=e.g}o.h.push({r,e,x,k});for(const o2 of x.ids)if(o2!=id&&o2[0]!='~')o.mate[o2]=(o.mate[o2]||0)+1});
+        x.ids.forEach((id,k)=>{if(id[0]=='~')return;const o=rw[id]||(rw[id]={id,n:x.rw[k],cl:(x.rc&&x.rc[k])||x.cl,g:e.g,c:e.c,ld:'',h:[],mate:{}});if(e.g=='F'||e.g=='M'){o.gc=o.gc||{F:0,M:0};o.gc[e.g]++}if(r.d>=o.ld){o.c=e.c;o.ld=r.d;if(e.g!='X')o.g=e.g}o.h.push({r,e,x,k});for(const o2 of x.ids)if(o2!=id&&o2[0]!='~')o.mate[o2]=(o.mate[o2]||0)+1});
         if(x.cox&&!x.np&&!FOR(x.rcx||x.cl)){const id=slug(x.cox)+'-'+(x.rcx||x.cl);const o=rw[id]||(rw[id]={id,n:x.cox,cl:x.rcx||x.cl,g:'',c:'',ld:'',h:[],mate:{},tim:1});o.h.push({r,e,x,cox:1})}
       }});
   }
-  for(const o of Object.values(rw))if(o.tim&&o.h.some(h=>!h.cox))o.tim=0;
+  for(const o of Object.values(rw)){if(o.tim&&o.h.some(h=>!h.cox))o.tim=0;if(o.gc&&o.gc.F!=o.gc.M)o.g=o.gc.F>o.gc.M?'F':'M'}
   IDX={rw,evs,ys:[...ys].sort((a,b)=>b-a),list:Object.values(rw).sort((a,b)=>a.n.localeCompare(b.n))};
   if(!SEASON||!IDX.ys.includes(SEASON))SEASON=IDX.ys[0]||new Date().getFullYear();
   try{const D=carData();if(D.T.length){const y=D.ys[0];const t={};for(const v of D.T.filter(v=>v.y==y))t[v.x.cl]=(t[v.x.cl]||0)+1;const tl=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,3);const r=D.camps.find(r=>r.y==y);
@@ -841,7 +841,7 @@ const curRemero=o=>{const out=[];if(o.tim)return out;
   if(m>=3)out.push({big:m,k:'oros seguidos',txt:'Su mejor racha, que terminó en '+ny(end.r)+'.'});
   const inv=rivals(o).filter(v=>v.n>=3&&v.l==0&&v.w>=3).sort((a,b)=>b.w-a.w)[0];if(inv)out.push({big:inv.w+'-0',k:'contra '+IDX.rw[inv.id].n,txt:'Nunca perdió contra '+IDX.rw[inv.id].n.split(' ')[0]+' en '+pl(inv.n,'cruce','cruces')+'.',href:'#vs-'+o.id+'~'+inv.id});
   const bestY={};for(const h of o.h)if(!h.cox&&h.x.med==1)bestY[h.r.y]=(bestY[h.r.y]||0)+1;const by=Object.entries(bestY).sort((a,b)=>b[1]-a[1])[0];if(by&&by[1]>=2)out.push({big:by[0],k:'su mejor año',txt:'Ganó '+by[1]+' pruebas ese año.'});
-  const bt={};for(const h of o.h)if(!h.cox)bt[h.e.b]=(bt[h.e.b]||0)+1;const fb=Object.entries(bt).sort((a,b)=>b[1]-a[1])[0];if(fb&&Object.keys(bt).length>1)out.push({big:fb[0],k:'su bote',txt:'Lo remó '+pl(fb[1],'vez','veces')+', más que cualquier otro.'});
+  const bt={};for(const h of o.h)if(!h.cox)bt[h.e.b]=(bt[h.e.b]||0)+1;const fb=Object.entries(bt).sort((a,b)=>b[1]-a[1])[0];if(fb&&Object.keys(bt).length>1)out.push({big:(BOATS[fb[0]]&&BOATS[fb[0]].nc?BOATS[fb[0]].n:fb[0]),k:'su bote',txt:'Lo remó '+pl(fb[1],'vez','veces')+', más que cualquier otro.'});
   const fm=o.h.find(h=>!h.cox&&h.x.med);if(fm)out.push({big:fm.r.y,k:'primera medalla',txt:(fm.x.med==1?'Oro':fm.x.med==2?'Plata':'Bronce')+' en '+evName(fm.e)+', '+fm.r.n+'.',href:'#regata-'+fm.r.id});
   return out.slice(0,4)};
 let CURPICK=null;
