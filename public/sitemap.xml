@@ -291,6 +291,7 @@
   <url><loc>https://ampollados.com.ar/regatas/especial-copa-otalora-2024</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/especial-copa-ricardo-alvarez-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/especial-cralb-2019</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/especial-crr-2017</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/especial-crsf-2018</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/especial-crsf-2019</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/especial-crsf-2021</loc></url>
@@ -482,6 +483,8 @@
   <url><loc>https://ampollados.com.ar/regatas/oficial-la-plata-2024-07</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/oficial-laguna-de-los-padres-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/oficial-laguna-de-los-padres-2025</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/oficial-mar-del-plata-2016</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/oficial-mar-del-plata-2017</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/oficial-mar-del-plata-2018</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/oficial-mar-del-plata-2021</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/oficial-mar-del-plata-2024</loc></url>
@@ -496,6 +499,7 @@
   <url><loc>https://ampollados.com.ar/regatas/oficial-villa-carlos-paz-2022</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/oficial-villa-carlos-paz-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/oficial-villa-carlos-paz-2026</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/oficial-villa-constitucion-2017-04</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/oficial-villa-constitucion-2024-03</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/oficial-zarate-dia-de-la-bandera-2026</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/preolimpico-de-las-americas-2016</loc></url>
@@ -552,6 +556,7 @@
   <url><loc>https://ampollados.com.ar/regatas/promocional-prc-2013</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-prc-2014</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-prc-2015</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/promocional-prc-2016-09</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-rosario-2025</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-tbc-2023</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-tbc-2024</loc></url>
@@ -561,7 +566,9 @@
   <url><loc>https://ampollados.com.ar/regatas/promocional-villa-constitucion-2014-03</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-villa-constitucion-2014-06</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-villa-constitucion-2015-06</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/promocional-villa-constitucion-2016-06</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-villa-constitucion-2017-03</loc></url>
+  <url><loc>https://ampollados.com.ar/regatas/promocional-villa-constitucion-2017-06</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-villa-constitucion-2018</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-villa-constitucion-2019</loc></url>
   <url><loc>https://ampollados.com.ar/regatas/promocional-villa-constitucion-2021-03</loc></url>
@@ -10767,7 +10774,6 @@
   <url><loc>https://ampollados.com.ar/remeros/roman-verselli-crsn</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/roman-vigo-crsn</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/romano-crt</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/romero-cbc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/romero-juan-rrc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/romina-andreotti-csf</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/romina-anduelo-crlm</loc></url>
@@ -11164,7 +11170,6 @@
   <url><loc>https://ampollados.com.ar/remeros/scheffer-cci</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/schiaratti-cra</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/schillaci-acr</loc></url>
-  <url><loc>https://ampollados.com.ar/remeros/schoo-barc</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/sebastian-abbate-crha</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/sebastian-aclan-cru</loc></url>
   <url><loc>https://ampollados.com.ar/remeros/sebastian-angel-pedace-crha</loc></url>
