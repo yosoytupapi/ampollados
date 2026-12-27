@@ -192,6 +192,6 @@ import hashlib
 _all=[json.load(open(os.path.join(D,i+'.json'))) for i in ix['regatas']]
 _txt=json.dumps(_all,ensure_ascii=False,separators=(',',':'))
 open(os.path.join(D,'all.json'),'w').write(_txt)
-_v=hashlib.md5((_txt+open(os.path.join(D,'alias.json')).read()).encode()).hexdigest()[:10]
+_v=hashlib.md5((_txt+open(os.path.join(D,'alias.json')).read()+open(os.path.join(D,'index.json')).read()).encode()).hexdigest()[:10]
 open(os.path.join(D,'version.txt'),'w').write(_v)
 print('all.json',len(_txt),'v',_v)
