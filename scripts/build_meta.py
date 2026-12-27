@@ -65,8 +65,10 @@ for i,o in rw.items():
     meta['remeros/'+i]={'t':o['n']+' · '+cls(o['cl']),'d':d,'o':{'k':'r','n':o['n'],'c':cln(o['cl']),'m':tot,'r':len(o['reg']),'p':o['pr'],'x':1 if o.get('tim') else 0}}
 for c,v in clubs.items():
     if (CL.get(c) or {}).get('pais'):continue
-    d=cln(c)+': resultados, medallas, figuras y plantel en '+str(len(v['reg']))+' regatas'+('; en el circuito oficial '+mtxt(v['m']) if sum(v['m']) else '')+'.'
-    meta['clubes/'+c]={'t':cln(c)+(' ('+cls(c)+')' if cls(c) and cls(c).lower()!=cln(c).lower() else '')+' · remo',  'd':d,'o':{'k':'c','n':cln(c),'m':v['m'],'r':len(v['reg'])}}
+    ci=(CL.get(c) or {}).get('c') or '';fu=(CL.get(c) or {}).get('f')
+    pre=cln(c)+(' ('+ci+(', desde '+str(fu) if fu else '')+')' if ci else (' (desde '+str(fu)+')' if fu else ''))
+    d=pre+': resultados, medallas, figuras y plantel en '+str(len(v['reg']))+' regatas'+('; en el circuito oficial '+mtxt(v['m']) if sum(v['m']) else '')+'.'
+    meta['clubes/'+c]={'t':cln(c)+(' ('+cls(c)+')' if cls(c) and cls(c).lower()!=cln(c).lower() else '')+(' · remo en '+ci.split(',')[0] if ci else ' · remo'),  'd':d,'o':{'k':'c','n':cln(c),'m':v['m'],'r':len(v['reg'])}}
 json.dump(meta,open(os.path.join(ROOT,'public','meta.json'),'w'),ensure_ascii=False,separators=(',',':'))
 
 # ---- contenido pre-renderizado para buscadores (SSR liviano) ----
