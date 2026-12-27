@@ -678,7 +678,7 @@ const dist=m=>!+m?'':+m>=3000?String(+m/1000).replace('.',',')+' km':m+' m';
 const catName=c=>CA[c]?CA[c].n:/^\d+$/.test(c||'')?'Categoría '+c:(c||'');
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const fd=d=>{const [y,m,dd]=d.split('-').map(Number);return dd+' '+MES[m-1]+' '+y};
-const fdr=r=>r.d2?(+r.d.slice(8))+' y '+fd(r.d2):fd(r.d);
+const fdr=r=>{if(!r.d2||r.d2==r.d)return fd(r.d);const [y1,m1,d1]=r.d.split('-').map(Number),[y2,m2,d2]=r.d2.split('-').map(Number);if(y1!=y2)return fd(r.d)+' al '+fd(r.d2);if(m1!=m2)return d1+' '+MES[m1-1]+' al '+fd(r.d2);return d1+(d2-d1==1?' y ':' al ')+fd(r.d2)};
 const today=(()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')})();
 
 const CATS=[{k:'s12',n:'Sub 12'},{k:'s14',n:'Sub 14'},{k:'s16',n:'Sub 16'},{k:'s18',n:'Sub 18'},{k:'men',n:'Menores'},{k:'jun',n:'Junior'},{k:'nov',n:'Novicios'},{k:'b',n:'Sub 23'},{k:'lib',n:'Libre'},{k:'sen',n:'Senior'},{k:'mas',n:'Master'},{k:'pr',n:'Remo adaptado'}];
