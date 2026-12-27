@@ -37,7 +37,7 @@ for r in regs:
             circ=CIR(r)
             if x.get('p') and x['p']<=3: pod.append((x['p'],x['cl'],[(n,slug(n)+'-'+rc[k]) for k,n in enumerate(names)],x.get('t')))
             for k,n in enumerate(names):
-                i=slug(n)+'-'+rc[k];RWE.setdefault(i,[]).append((r['d'],r['id'],r['n'],evn(e),e.get('fase') or '',x.get('p'),x.get('t')));o=rw.setdefault(i,{'n':n,'cl':rc[k],'reg':set(),'m':{},'pr':0})
+                i=slug(n)+'-'+rc[k];RWE.setdefault(i,[]).append((r['d'],r['id'],r['n'],evn(e),e.get('fase') or '',x.get('p'),x.get('t'),[nn for j,nn in enumerate(names) if j!=k]+([x['cox']+' (timonel)'] if x.get('cox') else [])));o=rw.setdefault(i,{'n':n,'cl':rc[k],'reg':set(),'m':{},'pr':0})
                 o['reg'].add(r['id']);o['pr']+=1;nrem.add(i)
                 if med:o['m'].setdefault(circ,[0,0,0])[med-1]+=1
             if x.get('cox'):
@@ -49,7 +49,7 @@ for r in regs:
             if med and CIR(r)=='oficial':c['m'][med-1]+=1
         REGD[r['id']].append((evn(e),e.get('fase') or '',sorted(pod,key=lambda z:z[0])))
     fecha=r['d'];place=(', '+r['p']) if r.get('p') else ''
-    meta['regatas/'+r['id']]={'o':{'k':'g','n':r['n'],'f':r['d'],'p':r.get('p') or '','e':len(r['ev']),'c':r.get('k') or ''},'t':r['n']+' '+r['d'][:4],'d':'Resultados de '+r['n']+' ('+fecha+place+'): '+str(len(r['ev']))+' pruebas, tiempos y tripulaciones.'}
+    meta['regatas/'+r['id']]={'o':{'k':'g','n':r['n'],'f':r['d'],'p':r.get('p') or '','e':len(r['ev']),'c':r.get('k') or ''},'t':r['n']+('' if r['d'][:4] in r['n'] else ' '+r['d'][:4]),'d':'Resultados de '+r['n']+' ('+fecha+place+'): '+str(len(r['ev']))+' pruebas, tiempos y tripulaciones.'}
 FORC={k for k,v in CL.items() if v.get('ext') or (v.get('pais') and k!='arg')}
 for _i in [i for i,o in rw.items() if o['cl'] in FORC]:rw.pop(_i)
 def mtxt(m):
@@ -88,7 +88,7 @@ for r in regs:
     W('regatas/'+r['id'],head,'<h1>'+E_(r['n'])+'</h1><p>'+E_(r['d'])+(' · '+E_(r['p']) if r.get('p') else '')+' · '+str(len(r['ev']))+' pruebas. Resultados completos, tiempos y tripulaciones.</p><h2>Podios</h2><ul>'+rows+'</ul>')
 for i,o in rw.items():
     L=sorted(RWE.get(i,[]),key=lambda z:(z[0],z[1]),reverse=True)[:80]
-    rows=''.join('<li>'+E_(d[:4])+' · <a href="/regatas/'+E_(rid)+'">'+E_(rn)+'</a> · '+E_(en)+(' ('+E_(f)+')' if f else '')+(f' · {p}º puesto' if p else '')+(' · '+ft(t) if t else '')+'</li>' for d,rid,rn,en,f,p,t in L)
+    rows=''.join('<li>'+E_(d[:4])+' · <a href="/regatas/'+E_(rid)+'">'+E_(rn)+'</a> · '+E_(en)+(' ('+E_(f)+')' if f else '')+(f' · {p}º puesto' if p else '')+(' · '+ft(t) if t else '')+(' · con '+E_(', '.join(tm[:-1])+(' y ' if len(tm)>1 else '')+tm[-1]) if tm else '')+'</li>' for d,rid,rn,en,f,p,t,tm in L)
     head=ld({'@context':'https://schema.org','@type':'Person','name':o['n'],'url':BASE+'/remeros/'+i,'memberOf':{'@type':'SportsOrganization','name':cln(o['cl']),'url':BASE+'/clubes/'+o['cl']},'knowsAbout':'Remo'})
     W('remeros/'+i,head,'<h1>'+E_(o['n'])+'</h1><p>'+E_(meta['remeros/'+i]['d'])+'</p><p>Club: <a href="/clubes/'+E_(o['cl'])+'">'+E_(cln(o['cl']))+'</a></p><h2>Historial de regatas</h2><ul>'+rows+'</ul>')
 for c,v in clubs.items():
@@ -160,11 +160,23 @@ W('privacidad','','<h1>Política de privacidad</h1><p>Cómo usa Ampollados los d
 GEN['privacidad']=('Política de privacidad','Política de privacidad de Ampollados.')
 W('blog','','<h1>Blog de Ampollados</h1><p>Notas, historias y datos del remo argentino.</p>')
 GEN['blog']=('Blog de remo argentino','Notas, historias y datos del remo argentino en Ampollados.')
+W('buscar','','<h1>Buscar remeros, clubes y regatas</h1><p>Encontrá a cualquier remero, club o regata del remo argentino.</p>')
+W('cara-a-cara','','<h1>Cara a cara entre remeros</h1><p>Elegí dos remeros y mirá cuántas veces corrieron la misma prueba y quién terminó adelante.</p>')
+W('cara-a-cara-clubes','','<h1>Cara a cara entre clubes</h1><p>Elegí dos clubes y compará sus resultados.</p>')
 GEN['buscar']=('Buscar remeros y clubes','Buscá a cualquier remero o club del remo argentino.')
 GEN['cara-a-cara']=('Cara a cara entre remeros','Compará a dos remeros del remo argentino: carreras en común y quién ganó más veces.')
 GEN['cara-a-cara-clubes']=('Cara a cara entre clubes','Compará a dos clubes de remo de Argentina.')
 for k,(t,d) in GEN.items(): meta['page/'+k]={'t':t,'d':d}
 json.dump(meta,open(os.path.join(ROOT,'public','meta.json'),'w'),ensure_ascii=False,separators=(',',':'))
+
+# título y descripción dentro de cada archivo pre-renderizado (el worker no necesita cargar meta.json entero)
+for k,v in meta.items():
+    if k.startswith('page/'): f=os.path.join(SS,(k[5:] or 'home')+'.html')
+    else: f=os.path.join(SS,k+'.html')
+    if not os.path.exists(f): continue
+    mm={'t':v['t'],'d':v['d']}
+    if 'o' in v: mm['o']=v['o']
+    c=open(f).read(); open(f,'w').write('<!--M:'+json.dumps(mm,ensure_ascii=False).replace('-->','--\\u003e')+'-->'+c)
 
 base=['','resultados','campeones','rankings','clubes','seleccion','colabora','faltan','calendario','previa','master','blog']+['resultados/'+k for k in RESK]+['rankings/'+k for k in ('records','campeones','clubes','curiosidades')]
 LM={'regatas/'+r['id']:(r.get('d2') or r['d']) for r in regs}
@@ -172,3 +184,12 @@ urls=[('https://ampollados.com.ar/'+u,None) for u in base]+[('https://ampollados
 open(os.path.join(ROOT,'public','sitemap-main.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc>'+(f'<lastmod>{d}</lastmod>' if d and d<=_hoy else '')+'</url>\n' for u,d in urls)+'</urlset>\n')
 open(os.path.join(ROOT,'public','sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>https://ampollados.com.ar/sitemap-main.xml</loc><lastmod>'+_hoy+'</lastmod></sitemap>\n  <sitemap><loc>https://ampollados.com.ar/sitemap-blog.xml</loc></sitemap>\n</sitemapindex>\n')
 print('paginas',len(meta),'remeros',sum(1 for k in meta if k.startswith('remeros/')))
+
+# ---- paquete único con todas las regatas (una sola descarga en vez de una por regata) ----
+import hashlib
+_all=[json.load(open(os.path.join(D,i+'.json'))) for i in ix['regatas']]
+_txt=json.dumps(_all,ensure_ascii=False,separators=(',',':'))
+open(os.path.join(D,'all.json'),'w').write(_txt)
+_v=hashlib.md5((_txt+open(os.path.join(D,'alias.json')).read()).encode()).hexdigest()[:10]
+open(os.path.join(D,'version.txt'),'w').write(_v)
+print('all.json',len(_txt),'v',_v)

@@ -12,6 +12,7 @@ const ALT = { oficial: '/resultados/oficial', promocional: '/resultados/promocio
 // Páginas de la app que existen pero no conviene que Google indexe
 const NOINDEX = /^\/(buscar|cargar|comentarios|escribir(\/.*)?|cara-a-cara(-clubes)?\/.+)$/;
 const OTHER = /^\/(cargar|comentarios|escribir(\/.*)?|cara-a-cara(-clubes)?\/.+|blog\/[^/]+)$/;
+const ssrGet = async (env, url, k) => { try { const r = await env.ASSETS.fetch(new Request(url.origin + '/ssr/' + encodeURI(k) + '.html')); if (!r.ok) return null; let t = await r.text(); let mm = null; const x = t.match(/^<!--M:([\s\S]*?)-->/); if (x) { try { mm = JSON.parse(x[1]); } catch (e) {} t = t.slice(x[0].length); } return { t, mm }; } catch (e) { return null; } };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Remeros unificados por correcciones: URL vieja -> nueva
 const MOVED={'/remeros/pedro-dickson-barc':'/remeros/peter-dickson-barc'};
@@ -26,8 +27,9 @@ export default {
     if (url.hostname === 'www.ampollados.com.ar') { url.hostname = 'ampollados.com.ar'; return Response.redirect(url.toString(), 301); }
     const og = url.pathname.match(/^\/og\/(remeros|clubes|regatas)\/([^/]+)\.png$/);
     if (og) {
-      await loadMeta(env, url);
-      const info = META[og[1] + '/' + decodeURIComponent(og[2])];
+      const sg = await ssrGet(env, url, og[1] + '/' + decodeURIComponent(og[2]));
+      let info = sg && sg.mm;
+      if (!info) { await loadMeta(env, url); info = META[og[1] + '/' + decodeURIComponent(og[2])]; }
       if (info && info.o) { try { return await ogImage(env, url, info, ctx); } catch (e) { return env.ASSETS.fetch(new Request(url.origin + '/og.png')); } }
       return env.ASSETS.fetch(new Request(url.origin + '/og.png'));
     }
@@ -46,9 +48,11 @@ export default {
     let key = null, ssrKey = null;
     if (m) { key = m[1] + '/' + decodeURIComponent(m[2]); ssrKey = key; }
     else { const p = path.replace(/^\//, ''); if (PAGES.has(p)) { key = 'page/' + p; ssrKey = p || 'home'; } }
-    await loadMeta(env, url);
-    let info = key ? META[key] : null;
     let head = '', body = '', status = 200, noindex = NOINDEX.test(path);
+    const sg = ssrKey ? await ssrGet(env, url, ssrKey) : null;
+    if (sg && sg.t.includes('<!--BODY-->')) [head, body] = sg.t.split('<!--BODY-->');
+    let info = sg && sg.mm;
+    if (!info && key && !(m && !sg)) { await loadMeta(env, url); info = META[key]; }
     // Nota del blog: título, descripción y texto desde la base del blog
     if (bm) {
       let n = null;
@@ -63,14 +67,7 @@ export default {
     } else if (m && !info) { status = 404; noindex = true; }
     else if (!key && !OTHER.test(path)) { status = 404; noindex = true; }
     const res = status === 200 ? res0 : new Response(res0.body, { status, headers: res0.headers });
-    try {
-      if (!ssrKey) throw 0;
-      const r = await env.ASSETS.fetch(new Request(url.origin + '/ssr/' + encodeURI(ssrKey) + '.html'));
-      if (r.ok) {
-        const t = await r.text();
-        if (t.includes('<!--BODY-->')) [head, body] = t.split('<!--BODY-->');
-      }
-    } catch (e) {}
+
     const canon = 'https://ampollados.com.ar' + (path || '/');
     const set = (attr, val) => ({ element(e) { e.setAttribute(attr, val); } });
     let rw = new HTMLRewriter();
