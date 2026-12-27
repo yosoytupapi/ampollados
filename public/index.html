@@ -1545,7 +1545,7 @@ const ALIAS={curiosidades:['rankings','curiosidades'],master:['resultados','mast
 const NAVSEC={regata:'resultados',remero:'buscar',club:'clubes',vs:'rankings',vsc:'clubes',nota:'blog',escribir:'blog'};
 const render=()=>{if(!IDX)return;
   const h=HH().slice(1);const m=h.match(/^(regata|remero|club|vsc|vs|nota|escribir)-(.*)$/);let view,arg;
-  if(m){view=m[1];arg=m[2]}else if(ALIAS[h]){const a=ALIAS[h];view=a[0];if(a[0]=='resultados')RZ.k=a[1];if(a[0]=='rankings')RK.t=a[1]}else view=V[h]?h:'inicio';
+  if(m){view=m[1];arg=m[2]}else if(ALIAS[h]){const a=ALIAS[h];view=a[0];if(a[0]=='resultados')RZ.k=a[1];if(a[0]=='rankings')RK.t=a[1]}else if(V[h])view=h;else if(!h||h=='inicio')view='inicio';else{main.innerHTML='<div class="wrap"><h1>Página no encontrada</h1><p>Esta dirección no existe. Probá buscar al remero o al club desde el buscador.</p><p><a href="/">Ir al inicio</a></p></div>';hero.style.display='none';document.title='Página no encontrada · Ampollados';return}
   main.innerHTML=V[view](arg)+fixBox(view,arg);fixLinks(main);autoCut(main);
   for(const t of main.querySelectorAll('.tabs,.seas')){if(t.scrollWidth>t.clientWidth+4){t.classList.add('ov');const on=t.querySelector('.on');if(on)t.scrollLeft=Math.max(0,on.offsetLeft-t.clientWidth/2+on.offsetWidth/2);const upd=()=>t.classList.toggle('end',t.scrollLeft+t.clientWidth>=t.scrollWidth-4);t.addEventListener('scroll',upd,{passive:true});upd()}}
   hero.style.display='none';

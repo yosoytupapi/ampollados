@@ -66,7 +66,7 @@ for i,o in rw.items():
 for c,v in clubs.items():
     if (CL.get(c) or {}).get('pais'):continue
     d=cln(c)+': resultados, medallas, figuras y plantel en '+str(len(v['reg']))+' regatas'+('; en el circuito oficial '+mtxt(v['m']) if sum(v['m']) else '')+'.'
-    meta['clubes/'+c]={'t':cln(c),'d':d,'o':{'k':'c','n':cln(c),'m':v['m'],'r':len(v['reg'])}}
+    meta['clubes/'+c]={'t':cln(c)+(' ('+cls(c)+')' if cls(c) and cls(c).lower()!=cln(c).lower() else '')+' · remo',  'd':d,'o':{'k':'c','n':cln(c),'m':v['m'],'r':len(v['reg'])}}
 json.dump(meta,open(os.path.join(ROOT,'public','meta.json'),'w'),ensure_ascii=False,separators=(',',':'))
 
 # ---- contenido pre-renderizado para buscadores (SSR liviano) ----
@@ -101,7 +101,7 @@ for c,v in clubs.items():
 regl=sorted(regs,key=lambda r:r['d'],reverse=True)
 reglist='<ul>'+''.join('<li><a href="/regatas/'+E_(r['id'])+'">'+E_(r['n'])+'</a> · '+E_(r['d'])+(' · '+E_(r['p']) if r.get('p') else '')+'</li>' for r in regl)+'</ul>'
 home_ld=ld({'@context':'https://schema.org','@type':'Organization','name':'Ampollados','url':BASE+'/','logo':BASE+'/icon-512.png','email':'contacto@ampollados.com.ar','sameAs':['https://www.instagram.com/ampollados.ar/','https://www.facebook.com/ampollados.ar/']})+ld({'@context':'https://schema.org','@type':'WebSite','name':'Ampollados','alternateName':'Ampollados · Resultados de remo argentino','url':BASE+'/','inLanguage':'es-AR','potentialAction':{'@type':'SearchAction','target':BASE+'/buscar?q={q}','query-input':'required name=q'}})
-W('home',home_ld,'<h1>Ampollados · Resultados de remo argentino</h1><p>Todos los resultados del remo argentino en un solo lugar: Campeonato Argentino, regatas oficiales y promocionales de la AARA, travesías, coastal y competencias internacionales. Buscá cualquier remero o club y mirá su historial, sus medallas y con quién remó.</p><p><a href="/campeones">Campeones argentinos</a> · <a href="/resultados">Resultados</a> · <a href="/rankings">Rankings</a> · <a href="/clubes">Clubes</a></p><h2>Últimas regatas</h2>'+(reglist if len(reglist)<=20000 else reglist[:reglist.rfind('</li>',0,20000)+5])+'</ul>')
+W('home',home_ld,'<h2>Ampollados · Resultados de remo argentino</h2><p>Todos los resultados del remo argentino en un solo lugar: Campeonato Argentino, regatas oficiales y promocionales de la AARA, travesías, coastal y competencias internacionales. Buscá cualquier remero o club y mirá su historial, sus medallas y con quién remó.</p><p><a href="/campeones">Campeones argentinos</a> · <a href="/resultados">Resultados</a> · <a href="/rankings">Rankings</a> · <a href="/clubes">Clubes</a></p><h2>Últimas regatas</h2>'+(reglist if len(reglist)<=20000 else reglist[:reglist.rfind('</li>',0,20000)+5])+'</ul>')
 W('resultados','', '<h1>Resultados de regatas de remo</h1><p>Resultados de todas las regatas de remo de Argentina: oficiales, promocionales, travesías, coastal e internacionales.</p>'+reglist)
 cars=[r for r in regl if r['k']=='Campeonato']
 cb=''
@@ -126,10 +126,49 @@ GEN={'':('Ampollados · Resultados de remo argentino','Resultados del remo argen
  'calendario':('Calendario de regatas de remo','Calendario de regatas de remo de Argentina: oficiales, promocionales, travesías, master y coastal, con links a los resultados de cada una.'),
  'faltan':('Regatas que nos faltan','Regatas de remo de Argentina que se corrieron pero todavía no tienen resultados en Ampollados. Si tenés la planilla, mandánosla.'),
  'seleccion':('Seleccionado argentino de remo','Resultados del seleccionado argentino de remo en competencias internacionales.')}
+
+# más páginas generales con contenido real
+for sub in ('resultados','rankings'): os.makedirs(os.path.join(SS,sub),exist_ok=True)
+RESK={'oficial':('Regatas oficiales de remo','Oficial'),'promocional':('Regatas promocionales de remo','Promocional'),'travesia':('Travesías de remo','Travesía'),'coastal':('Regatas de coastal rowing','Coastal'),'internacional':('Competencias internacionales de remo','Internacional')}
+def rk_of(r):
+    k=r.get('k') or ''
+    if k=='Promocional':return 'promocional'
+    if k=='Travesía':return 'travesia'
+    if k=='Coastal':return 'coastal'
+    if k=='Internacional':return 'internacional'
+    return 'oficial'
+def rlist(L): return '<ul>'+''.join('<li><a href="/regatas/'+E_(r['id'])+'">'+E_(r['n'])+'</a> · '+E_(r['d'])+(' · '+E_(r['p']) if r.get('p') else '')+'</li>' for r in L)+'</ul>'
+for k,(t,_) in RESK.items():
+    L=[r for r in regl if rk_of(r)==k]
+    W('resultados/'+k,'','<h1>'+E_(t)+'</h1><p>'+str(len(L))+' regatas con resultados, tiempos y tripulaciones.</p>'+rlist(L))
+    GEN['resultados/'+k]=(t,t+' de Argentina: '+str(len(L))+' regatas con resultados, tiempos y tripulaciones en Ampollados.')
+ML=[r for r in regl if re.search(r'master',r['n'],re.I) or any(e.get('c')=='mas' for e in r['ev'])]
+W('master','','<h1>Remo master</h1><p>Regatas con pruebas master: resultados, tiempos y tripulaciones.</p>'+rlist(ML))
+GEN['master']=('Remo master: regatas y resultados','Regatas de remo master de Argentina: resultados, tiempos y tripulaciones de cada prueba.')
+IL=[r for r in regl if r.get('k')=='Internacional']
+W('seleccion','','<h1>Seleccionado argentino de remo</h1><p>Resultados de los remeros argentinos en Juegos Olímpicos, mundiales, panamericanos, sudamericanos y otras competencias internacionales.</p>'+rlist(IL))
+W('colabora','','<h1>Colaborá con Ampollados</h1><p>Ampollados se arma con planillas, fotos y correcciones que manda la comunidad del remo. Si tenés resultados de una regata que no está cargada, encontraste un error en un perfil o querés sumar la foto de un remero, escribinos a contacto@ampollados.com.ar.</p><p>Mirá las <a href="/faltan">regatas que nos faltan</a>.</p>')
+# rankings: los más ganadores del circuito oficial
+top_rw=sorted(((o.get('m',{}).get('oficial',[0,0,0]),i) for i,o in rw.items()),key=lambda z:(-z[0][0],-z[0][1],-z[0][2]))[:50]
+top_cl=sorted(((v['m'],c) for c,v in clubs.items() if 'clubes/'+c in meta),key=lambda z:(-z[0][0],-z[0][1],-z[0][2]))[:30]
+rk_body='<h1>Rankings del remo argentino</h1><p>Los remeros y clubes con más medallas en el circuito oficial y el Campeonato Argentino.</p><h2>Remeros con más medallas</h2><ol>'+''.join('<li><a href="/remeros/'+E_(i)+'">'+E_(rw[i]['n'])+'</a> ('+E_(cls(rw[i]['cl']))+'): '+E_(mtxt(m))+'</li>' for m,i in top_rw if sum(m))+'</ol><h2>Clubes con más medallas</h2><ol>'+''.join('<li><a href="/clubes/'+E_(c)+'">'+E_(cln(c))+'</a>: '+E_(mtxt(m))+'</li>' for m,c in top_cl if sum(m))+'</ol>'
+W('rankings','',rk_body)
+for k,t in {'records':'Récords del remo argentino','campeones':'Historial de campeones argentinos','clubes':'Ranking de clubes de remo','curiosidades':'Curiosidades del remo argentino'}.items():
+    W('rankings/'+k,'',rk_body.replace('<h1>Rankings del remo argentino</h1>','<h1>'+E_(t)+'</h1>',1))
+    GEN['rankings/'+k]=(t,t+': medallas, títulos y datos de remeros y clubes de Argentina.')
+W('privacidad','','<h1>Política de privacidad</h1><p>Cómo usa Ampollados los datos de quienes visitan el sitio y comentan en el blog.</p>')
+GEN['privacidad']=('Política de privacidad','Política de privacidad de Ampollados.')
+W('blog','','<h1>Blog de Ampollados</h1><p>Notas, historias y datos del remo argentino.</p>')
+GEN['blog']=('Blog de remo argentino','Notas, historias y datos del remo argentino en Ampollados.')
+GEN['buscar']=('Buscar remeros y clubes','Buscá a cualquier remero o club del remo argentino.')
+GEN['cara-a-cara']=('Cara a cara entre remeros','Compará a dos remeros del remo argentino: carreras en común y quién ganó más veces.')
+GEN['cara-a-cara-clubes']=('Cara a cara entre clubes','Compará a dos clubes de remo de Argentina.')
 for k,(t,d) in GEN.items(): meta['page/'+k]={'t':t,'d':d}
 json.dump(meta,open(os.path.join(ROOT,'public','meta.json'),'w'),ensure_ascii=False,separators=(',',':'))
 
-base=['','resultados','campeones','rankings','clubes','seleccion','colabora','faltan','calendario','previa']
-urls=['https://ampollados.com.ar/'+u for u in base]+['https://ampollados.com.ar/'+k for k in sorted(meta)]
-open(os.path.join(ROOT,'public','sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
+base=['','resultados','campeones','rankings','clubes','seleccion','colabora','faltan','calendario','previa','master','blog']+['resultados/'+k for k in RESK]+['rankings/'+k for k in ('records','campeones','clubes','curiosidades')]
+LM={'regatas/'+r['id']:(r.get('d2') or r['d']) for r in regs}
+urls=[('https://ampollados.com.ar/'+u,None) for u in base]+[('https://ampollados.com.ar/'+k,LM.get(k)) for k in sorted(meta) if not k.startswith('page/')]
+open(os.path.join(ROOT,'public','sitemap-main.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc>'+(f'<lastmod>{d}</lastmod>' if d and d<=_hoy else '')+'</url>\n' for u,d in urls)+'</urlset>\n')
+open(os.path.join(ROOT,'public','sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>https://ampollados.com.ar/sitemap-main.xml</loc><lastmod>'+_hoy+'</lastmod></sitemap>\n  <sitemap><loc>https://ampollados.com.ar/sitemap-blog.xml</loc></sitemap>\n</sitemapindex>\n')
 print('paginas',len(meta),'remeros',sum(1 for k in meta if k.startswith('remeros/')))
