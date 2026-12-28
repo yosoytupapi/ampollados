@@ -195,3 +195,9 @@ open(os.path.join(D,'all.json'),'w').write(_txt)
 _v=hashlib.md5((_txt+open(os.path.join(D,'alias.json')).read()+open(os.path.join(D,'index.json')).read()).encode()).hexdigest()[:10]
 open(os.path.join(D,'version.txt'),'w').write(_v)
 print('all.json',len(_txt),'v',_v)
+# versiones comprimidas: el CDN no comprime /data, así que el navegador baja el .gz y lo descomprime
+import gzip
+for _n in ('all.json','alias.json'):
+    _b=open(os.path.join(D,_n),'rb').read()
+    open(os.path.join(D,_n+'.gz'),'wb').write(gzip.compress(_b,9,mtime=0))
+print('gz listo')
