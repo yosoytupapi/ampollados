@@ -183,7 +183,7 @@ for k,v in meta.items():
 base=['','resultados','campeones','rankings','clubes','seleccion','colabora','faltan','calendario','previa','master','blog']+['resultados/'+k for k in RESK]+['rankings/'+k for k in ('records','campeones','clubes','curiosidades')]
 LM={'regatas/'+r['id']:(r.get('d2') or r['d']) for r in regs}
 urls=[('https://ampollados.com.ar/'+u,None) for u in base]+[('https://ampollados.com.ar/'+k,LM.get(k)) for k in sorted(meta) if not k.startswith('page/')]
-open(os.path.join(ROOT,'public','sitemap-main.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc>'+(f'<lastmod>{d}</lastmod>' if d and d<=_hoy else '')+'</url>\n' for u,d in urls)+'</urlset>\n')
+open(os.path.join(ROOT,'public','sitemap-main.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc>'+(f'<lastmod>{d}</lastmod>' if d and '1970'<=d<=_hoy else '')+'</url>\n' for u,d in urls)+'</urlset>\n')
 open(os.path.join(ROOT,'public','sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>https://ampollados.com.ar/sitemap-main.xml</loc><lastmod>'+_hoy+'</lastmod></sitemap>\n  <sitemap><loc>https://ampollados.com.ar/sitemap-blog.xml</loc></sitemap>\n</sitemapindex>\n')
 print('paginas',len(meta),'remeros',sum(1 for k in meta if k.startswith('remeros/')))
 
