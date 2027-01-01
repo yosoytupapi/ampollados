@@ -102,7 +102,7 @@ for c,v in clubs.items():
     if _hi and _hi.get('h'):
         os.makedirs(os.path.join(SS,'historia'),exist_ok=True)
         meta['historia/'+c]={'t':'Historia de '+cln(c),'d':('Historia de '+cln(c)+': '+' '.join(str(y)+', '+x for y,x in _hi['h'][:2]))[:158]}
-        W('historia/'+c,ld({'@context':'https://schema.org','@type':'SportsOrganization','name':cln(c),'sport':'Remo','url':BASE+'/clubes/'+c,'foundingDate':str(CL[c].get('f') or '')}),'<h1>Historia de '+E_(cln(c))+'</h1><ol>'+''.join('<li>'+E_(str(y))+': '+E_(x)+'</li>' for y,x in _hi['h'])+'</ol>'+(('<h2>Autoridades y entrenadores</h2><ul>'+''.join('<li>'+E_(r)+': '+E_(n)+' '+E_(pp[0] if pp else '')+'</li>' for r,n,*pp in _hi.get('a',[])+_hi.get('e',[]))+'</ul>') if _hi.get('a') or _hi.get('e') else '')+'<p><a href="/clubes/'+E_(c)+'">Resultados de '+E_(cln(c))+'</a></p>')
+        W('historia/'+c,ld({'@context':'https://schema.org','@type':'SportsOrganization','name':cln(c),'sport':'Remo','url':BASE+'/clubes/'+c,'foundingDate':str(CL[c].get('f') or '')}),'<h1>Historia de '+E_(cln(c))+'</h1><ol>'+''.join('<li>'+E_(str(y))+': '+E_(x)+'</li>' for y,x in _hi['h'])+'</ol>'+(('<h2>Autoridades y entrenadores</h2><ul>'+''.join('<li>'+E_(r)+': '+E_(n)+' '+E_(pp[0] if pp else '')+'</li>' for r,n,*pp in _hi.get('a',[])+_hi.get('e',[]))+'</ul>') if _hi.get('a') or _hi.get('e') else '')+'<p><a href="/clubes/'+E_(c)+'">Resultados de '+E_(cln(c))+'</a> · <a href="/aara">Historia del remo argentino</a></p>')
     _hs=('<p><a href="/clubes/'+E_(c)+'/historia">Historia de '+E_(cln(c))+'</a></p>') if _hi and _hi.get('h') else ''
     _unused=('<h2>Historia</h2><ul>'+''.join('<li>'+E_(str(y))+': '+E_(x)+'</li>' for y,x in _hi.get('h',[]))+''.join('<li>'+E_(r)+': '+E_(n)+'</li>' for r,n,*_ in _hi.get('a',[])+_hi.get('e',[]))+'</ul>') if _hi else ''
     W('clubes/'+c,head,'<h1>'+E_(cln(c))+'</h1><p>'+E_(meta['clubes/'+c]['d'])+'</p>'+_hs+'<h2>Regatas</h2><ul>'+''.join('<li><a href="/regatas/'+E_(x)+'">'+E_(RB[x]['n'])+'</a> ('+E_(RB[x]['d'])+')</li>' for x in regl)+'</ul><h2>Remeros</h2><ul>'+''.join('<li><a href="/remeros/'+E_(i)+'">'+E_(rw[i]['n'])+'</a></li>' for i in mem if i in rw)+'</ul>')
@@ -117,9 +117,9 @@ cb=''
 EXTC={k for k,v in CL.items() if v.get('ext') or v.get('pais')}
 for r in cars:
     cb+='<h2>Campeones argentinos '+r['d'][:4]+'</h2><ul>'+''.join('<li>'+E_(n)+': '+E_(cln(pa[0][1]))+' ('+', '.join('<a href="/remeros/'+E_(i)+'">'+E_(nn)+'</a>' for nn,i in pa[0][2])+')</li>' for n,f,pod in REGD[r['id']] for pa in [[z for z in pod if z[1] not in EXTC]] if (not f or f.startswith('Final A')) and pa)+'</ul>'
-W('campeones','','<h1>Campeones argentinos de remo</h1><p>Todos los ganadores del Campeonato Argentino de Remo, año por año: títulos por club, multicampeones y prueba por prueba.</p>'+cb)
+W('campeones','','<h1>Campeones argentinos de remo</h1><p>Todos los ganadores del Campeonato Argentino de Remo, año por año: títulos por club, multicampeones y prueba por prueba.</p>'+cb+'<p><a href="/aara">Historia del remo argentino y de la AARA</a></p>')
 cl_list='<ul>'+''.join('<li><a href="/clubes/'+E_(c)+'">'+E_(cln(c))+'</a></li>' for c in sorted(clubs,key=lambda c:cln(c)) if 'clubes/'+c in meta)+'</ul>'
-W('clubes','','<h1>Clubes de remo de Argentina</h1><p>Resultados, medallas y remeros de cada club.</p>'+cl_list)
+W('clubes','','<h1>Clubes de remo de Argentina</h1><p>Resultados, medallas y remeros de cada club. <a href="/aara">Historia del remo argentino y de la AARA</a>.</p>'+cl_list)
 import datetime as _dt
 _hoy=_dt.date.today().isoformat()
 W('faltan','','<h1>Regatas que nos faltan</h1><p>Regatas que se corrieron y todavía no tienen resultados cargados.</p><ul>'+''.join('<li><a href="/regatas/'+E_(r['id'])+'">'+E_(r['n'])+'</a> ('+E_(r['d'])+')</li>' for r in sorted(regs,key=lambda r:r['d'],reverse=True) if not r['ev'] and r['d']<=_hoy)+'</ul>')
