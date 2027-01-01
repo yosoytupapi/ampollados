@@ -390,6 +390,7 @@ h1{letter-spacing:-.6px}
 
 /* ---- filtros ---- */
 .a3{display:inline-block;font:600 11px Archivo,sans-serif;padding:1px 6px;border-radius:5px;background:var(--panel);color:var(--mute);vertical-align:2px;cursor:help;white-space:nowrap}
+.hitz{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}.hitz:hover b{text-decoration:underline}.hitz .hiy{font-size:22px}.hiar{margin-left:auto;font-size:24px;opacity:.5}.hiwrap{max-width:760px}
 .hil{list-style:none;margin:0;padding:0}.hil li{display:flex;gap:14px;padding:7px 0;border-bottom:1px solid var(--line,#e5e7eb)}.hil li:last-child{border-bottom:0}.hiy{font-weight:700;min-width:3.2em;font-variant-numeric:tabular-nums}.hih{font-size:15px;margin:16px 0 6px}
 .pshr{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}.pshr .btn,.pshr .sec{width:auto;padding:8px 14px;font-size:14px;margin:0}.mbt tbody th,.mbt tfoot th{text-align:left}
 .shr{margin-top:14px;width:100%}
@@ -1286,15 +1287,20 @@ const pasesClub=(id,y)=>{const al=[],ba=[];const ok=h=>hc(h.r,h.e)!='master'&&ci
     if(cc.has(id)&&lp!=id&&!cc.has(lp)){const h=cur.find(h=>rcOf(h)==id);al.push({o,de:lp,h})}
     else if(lp==id&&!cc.has(id)){const h=cur[0];ba.push({o,a:rcOf(h),h})}}
   const so=(a,b)=>a.h.r.d<b.h.r.d?-1:1;return {al:al.sort(so),ba:ba.sort(so)}};
+const hiTeaser=c=>{const h=c.hi||{},ev=h.h||[];if(!ev.length)return '';const f=ev[0];
+ return '<a class="box hitz" href="#hist-'+esc(c.id)+'"><span class="hiy">'+esc(f[0])+'</span><span><b>Historia del club</b><span class="mute small" style="display:block">'+esc(f[1].split('. ')[0].replace(/\.$/,''))+'. Hitos, autoridades y entrenadores.</span></span><span class="hiar" aria-hidden="true">›</span></a>'};
 const hiBox=c=>{const h=c.hi||{},ev=h.h||[],au=h.a||[],en=h.e||[],src=h.s||[];
  const frm=mailto('Historia de '+c.n,'Club: '+c.n+'\n\nDato (fundación, hito, presidente, capitán de remo o entrenador actual):\n\nAño o período:\n\nFuente (web, nota, acta o documento del club):\n');
  const add='<p class="small" style="margin-top:12px"><a href="'+frm+'">Completá la historia de '+esc(c.s)+'</a>: hitos, autoridades y entrenadores actuales, con su fuente.</p>';
- if(!ev.length&&!au.length&&!en.length)return '<section class="box" id="c-hi"><h2>Historia</h2><p class="mute">Todavía no cargamos la historia de este club.</p>'+add+'</section>';
+ if(!ev.length&&!au.length&&!en.length)return '<section class="box" id="c-hi"><h2>Hitos</h2><p class="mute">Todavía no cargamos la historia de este club.</p>'+add+'</section>';
  const per=x=>'<tr><td>'+esc(x[0])+'</td><td><b>'+esc(x[1])+'</b></td><td class="mute">'+esc(x[2]||'')+'</td></tr>';
- return '<section class="box" id="c-hi"><h2>Historia</h2>'+(ev.length?'<ol class="hil">'+ev.map(x=>'<li><span class="hiy">'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></li>').join('')+'</ol>':'')+
+ return '<section class="box" id="c-hi"><h2>Hitos</h2>'+(ev.length?'<ol class="hil">'+ev.map(x=>'<li><span class="hiy">'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></li>').join('')+'</ol>':'')+
  (au.length?'<h3 class="hih">Autoridades</h3><table class="ptbl nocut"><tbody>'+au.map(per).join('')+'</tbody></table>':'')+
  (en.length?'<h3 class="hih">Entrenadores</h3><table class="ptbl nocut"><tbody>'+en.map(per).join('')+'</tbody></table>':'')+
  (src.length?'<p class="small mute" style="margin-top:12px">Fuentes: '+src.map(x=>'<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>').join(', ')+'.</p>':'')+add+'</section>'};
+V.hist=id=>{const c=CL(id);if(!STCL[id]&&!DBCL[id])return '<div class="wrap"><h1>Club no encontrado</h1></div>';
+ return '<section class="pband" style="padding-bottom:28px"><div class="pin"><div class="pmain cmain"><div class="cbadge'+(ESC.has(id)?' hasesc':'')+'">'+escImg(id,c.s)+'</div><div style="min-width:0"><p class="pclub"><a href="#club-'+esc(id)+'">'+esc(c.n)+'</a></p><h1>Historia</h1><p class="clk">'+(c.f?'<span>Fundado en '+esc(c.f)+'</span>':'')+'<a href="#club-'+esc(id)+'">Resultados y plantel</a></p></div></div></div></section>'+
+ '<div class="wrap hiwrap" style="margin-top:20px">'+hiBox(c)+'</div>'};
 V.club=id=>{const c=CL(id);const pais=isPais(id);
   const regs=REGS.filter(r=>r.ev.some(e=>e.cr.some(x=>x.cl==id))).reverse();
   const perReg=r=>{let pt=0,m=[0,0,0],n=0;for(const e of r.ev)for(const x of e.cr)if(x.cl==id){pt+=x.pt;n++;if(x.med)m[x.med-1]++}return {r,pt,m,n}};
@@ -1321,11 +1327,11 @@ V.club=id=>{const c=CL(id);const pais=isPais(id);
   const mv=(v,inn)=>'<li><span class="mn2"><a href="#remero-'+esc(v.o.id)+'">'+esc(v.o.n)+'</a><small>'+fd(v.h.r.d)+', '+esc(v.h.r.n)+'</small></span><span class="mvv'+(inn?' in':'')+'"><span>'+esc(CL(inn?v.de:id).s)+'</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="pasó a"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>'+esc(CL(inn?id:v.a).s)+'</span></span></li>';
   const lst=(L,inn)=>L.length?'<ul class="mlist">'+L.slice(0,10).map(v=>mv(v,inn)).join('')+'</ul>'+(L.length>10?'<details class="more"><summary>Ver '+(L.length-10)+' más</summary><ul class="mlist">'+L.slice(10).map(v=>mv(v,inn)).join('')+'</ul></details>':''):'<p class="mute small">Nadie en '+SEASON+'.</p>';
   const ptab=(t,j)=>'<a href="#" data-jump="'+j+'">'+t+'</a>';
-  const TM=PALAS[id];return '<section class="pband'+(TM?' ctem':'')+'"'+(TM?' style="'+palStyle(id)+'"':'')+'><div class="pin"><div class="pmain cmain"><div class="cbadge'+(ESC.has(id)?' hasesc':'')+'">'+escImg(id,c.s)+'</div><div style="min-width:0"><p class="pclub">'+esc((c.c||(pais?'Selección nacional':''))+(c.f?(c.c?' · ':'')+'desde '+c.f:''))+'</p><h1>'+esc(c.n)+'</h1><p class="clk">'+(c.w?'<a href="'+esc(c.w)+'" target="_blank" rel="noopener">'+esc(c.w.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+'</a>':'')+(c.ig?'<a href="https://www.instagram.com/'+esc(c.ig)+'/" target="_blank" rel="noopener">@'+esc(c.ig)+'</a>':'')+(pais?'':'<a href="#vsc-'+esc(id)+'~">Comparar con otro club</a>')+'</p>'+topShr('club')+'</div></div>'+
+  const TM=PALAS[id];return '<section class="pband'+(TM?' ctem':'')+'"'+(TM?' style="'+palStyle(id)+'"':'')+'><div class="pin"><div class="pmain cmain"><div class="cbadge'+(ESC.has(id)?' hasesc':'')+'">'+escImg(id,c.s)+'</div><div style="min-width:0"><p class="pclub">'+esc((c.c||(pais?'Selección nacional':''))+(c.f?(c.c?' · ':'')+'desde '+c.f:''))+'</p><h1>'+esc(c.n)+'</h1><p class="clk">'+(c.w?'<a href="'+esc(c.w)+'" target="_blank" rel="noopener">'+esc(c.w.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+'</a>':'')+(c.ig?'<a href="https://www.instagram.com/'+esc(c.ig)+'/" target="_blank" rel="noopener">@'+esc(c.ig)+'</a>':'')+(pais?'':'<a href="#hist-'+esc(id)+'">Historia del club</a><a href="#vsc-'+esc(id)+'~">Comparar con otro club</a>')+'</p>'+topShr('club')+'</div></div>'+
     '<div class="cst">'+st(rs.length,'remeros en '+SEASON)+st(M[0],'oros en '+SEASON)+st(ry.size,'regatas corridas')+(tit?st(tit,'títulos en el Argentino '+SEASON):st(nb,'botes largados'))+'</div></div>'+
-    '<nav class="ptabs" aria-label="Secciones del club">'+(pais?'':'<span class="favw">'+favBtn('c:'+id)+'</span>')+(pais?'':ptab('Historia','c-hi'))+ptab('Plantel '+SEASON,'c-pl')+(pais?'':ptab('Llegadas y salidas','c-mv'))+ptab('Medallero','c-md')+ptab('Por circuito','c-ci')+'</nav></section>'+
+    '<nav class="ptabs" aria-label="Secciones del club">'+(pais?'':'<span class="favw">'+favBtn('c:'+id)+'</span>')+ptab('Plantel '+SEASON,'c-pl')+(pais?'':ptab('Llegadas y salidas','c-mv'))+ptab('Medallero','c-md')+ptab('Por circuito','c-ci')+'</nav></section>'+
   '<div class="wrap" style="margin-top:20px">'+seasons('club-'+id)+'</div>'+
-  '<div class="wrap pgrid" style="margin-top:4px"><div class="pcol">'+(pais?'':hiBox(c))+
+  '<div class="wrap pgrid" style="margin-top:4px"><div class="pcol">'+(pais?'':hiTeaser(c))+
    '<section class="box" id="c-pl"><h2>Plantel '+SEASON+'</h2><p class="mute small" style="margin-top:-6px">Quienes corrieron para '+esc(c.s)+' este año, ordenados por medallas.</p>'+(pls.length?'<div class="scroll"><table class="ptbl nocut">'+thd+'<tbody>'+pls.slice(0,15).map(prow).join('')+'</tbody></table></div>'+(pls.length>15?'<details class="more"><summary>Ver los '+pls.length+' remeros</summary><div class="scroll"><table class="ptbl nocut">'+thd+'<tbody>'+pls.slice(15).map(prow).join('')+'</tbody></table></div></details>':''):'<p class="mute">Sin remeros en '+SEASON+'.</p>')+
    (tims.length?'<p class="small" style="margin-top:14px"><b>Timoneles:</b> '+tims.map(r=>'<a href="#remero-'+esc(r.id)+'">'+esc(r.n)+'</a>').join(', ')+'</p>':'')+'</section>'+
    (figs.length?'<section class="box"><h2>Sus figuras en '+CI[ck].n.toLowerCase()+'</h2><ol class="toplist">'+figs.map((s,i)=>'<li><a href="#remero-'+esc(s.o.id)+'"><span class="pos">'+(i+1)+'</span><span class="av">'+esc(ini(s.o.n))+'</span><span><b>'+esc(s.o.n)+'</b><br><span class="mute">'+esc(catName(s.o.c))+'</span></span><span class="md">'+medTxt(s.m)+'</span></a></li>').join('')+'</ol></section>':'')+
@@ -1537,6 +1543,7 @@ const P2H=p=>{p=decodeURIComponent(String(p||'/').replace(/\/+$/,''))||'/';let m
   if(p=='/')return '#inicio';
   if(m=p.match(/^\/regatas\/(.+)$/))return '#regata-'+m[1];
   if(m=p.match(/^\/remeros\/(.+)$/))return '#remero-'+m[1];
+  if(m=p.match(/^\/clubes\/([^/]+)\/historia$/))return '#hist-'+m[1];
   if(m=p.match(/^\/clubes\/(.+)$/))return '#club-'+m[1];
   if(m=p.match(/^\/blog\/(.+)$/))return '#nota-'+m[1];
   if(m=p.match(/^\/escribir\/(.+)$/))return '#escribir-'+m[1];
@@ -1550,6 +1557,7 @@ const H2P=h=>{h=String(h||'');if(h[0]=='/')return h;h=h.replace(/^#/,'');let m;
   if(m=h.match(/^regata-(.+)$/))return '/regatas/'+m[1];
   if(m=h.match(/^remero-(.+)$/))return '/remeros/'+m[1];
   if(m=h.match(/^club-(.+)$/))return '/clubes/'+m[1];
+  if(m=h.match(/^hist-(.+)$/))return '/clubes/'+m[1]+'/historia';
   if(m=h.match(/^nota-(.+)$/))return '/blog/'+m[1];
   if(m=h.match(/^escribir-(.+)$/))return '/escribir/'+m[1];
   if(m=h.match(/^vsc-(.*)$/))return '/cara-a-cara-clubes'+(m[1]?'/'+m[1]:'');
@@ -1565,9 +1573,9 @@ const NAV=(h,rep)=>{const p=H2P(h);if(p!=location.pathname||location.hash){histo
 const main=document.getElementById('main'),hero=document.getElementById('hero'),note=document.getElementById('note');
 const ST={rz:RZ,rk:RK,rf:RF,hm:HM,rh:RH,cc:CC,cp:CP,cy:CY};
 const ALIAS={curiosidades:['rankings','curiosidades'],master:['resultados','master'],coastal:['resultados','coastal'],oficial:['resultados','oficial'],promocional:['resultados','promocional'],travesia:['resultados','travesia'],internacional:['resultados','internacional'],regatas:['resultados',''],ranking:['rankings','clubes'],records:['rankings','records'],historial:['rankings','campeones'],remeros:['buscar']};
-const NAVSEC={regata:'resultados',remero:'buscar',club:'clubes',vs:'rankings',vsc:'clubes',nota:'blog',escribir:'blog'};
+const NAVSEC={regata:'resultados',remero:'buscar',club:'clubes',hist:'clubes',vs:'rankings',vsc:'clubes',nota:'blog',escribir:'blog'};
 const render=()=>{if(!IDX)return;
-  const h=HH().slice(1);const m=h.match(/^(regata|remero|club|vsc|vs|nota|escribir)-(.*)$/);let view,arg;
+  const h=HH().slice(1);const m=h.match(/^(regata|remero|club|hist|vsc|vs|nota|escribir)-(.*)$/);let view,arg;
   if(m){view=m[1];arg=m[2]}else if(ALIAS[h]){const a=ALIAS[h];view=a[0];if(a[0]=='resultados')RZ.k=a[1];if(a[0]=='rankings')RK.t=a[1]}else if(V[h])view=h;else if(!h||h=='inicio')view='inicio';else{main.innerHTML='<div class="wrap"><h1>Página no encontrada</h1><p>Esta dirección no existe. Probá buscar al remero o al club desde el buscador.</p><p><a href="/">Ir al inicio</a></p></div>';hero.style.display='none';document.title='Página no encontrada · Ampollados';return}
   main.innerHTML=V[view](arg)+fixBox(view,arg);fixLinks(main);autoCut(main);
   for(const t of main.querySelectorAll('.tabs,.seas')){if(t.scrollWidth>t.clientWidth+4){t.classList.add('ov');const on=t.querySelector('.on');if(on)t.scrollLeft=Math.max(0,on.offsetLeft-t.clientWidth/2+on.offsetWidth/2);const upd=()=>t.classList.toggle('end',t.scrollLeft+t.clientWidth>=t.scrollWidth-4);t.addEventListener('scroll',upd,{passive:true});upd()}}

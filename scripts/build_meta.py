@@ -99,7 +99,12 @@ for c,v in clubs.items():
     mem=sorted(CLR.get(c,set()),key=lambda i:-rw[i]['pr'] if i in rw else 0)[:120]
     head=ld({'@context':'https://schema.org','@type':'SportsOrganization','name':cln(c),'sport':'Remo','url':BASE+'/clubes/'+c})
     _hi=CL.get(c,{}).get('hi') or {}
-    _hs=('<h2>Historia</h2><ul>'+''.join('<li>'+E_(str(y))+': '+E_(x)+'</li>' for y,x in _hi.get('h',[]))+''.join('<li>'+E_(r)+': '+E_(n)+'</li>' for r,n,*_ in _hi.get('a',[])+_hi.get('e',[]))+'</ul>') if _hi else ''
+    if _hi and _hi.get('h'):
+        os.makedirs(os.path.join(SS,'historia'),exist_ok=True)
+        meta['historia/'+c]={'t':'Historia de '+cln(c),'d':('Historia de '+cln(c)+': '+' '.join(str(y)+', '+x for y,x in _hi['h'][:2]))[:158]}
+        W('historia/'+c,ld({'@context':'https://schema.org','@type':'SportsOrganization','name':cln(c),'sport':'Remo','url':BASE+'/clubes/'+c,'foundingDate':str(CL[c].get('f') or '')}),'<h1>Historia de '+E_(cln(c))+'</h1><ol>'+''.join('<li>'+E_(str(y))+': '+E_(x)+'</li>' for y,x in _hi['h'])+'</ol>'+(('<h2>Autoridades y entrenadores</h2><ul>'+''.join('<li>'+E_(r)+': '+E_(n)+' '+E_(pp[0] if pp else '')+'</li>' for r,n,*pp in _hi.get('a',[])+_hi.get('e',[]))+'</ul>') if _hi.get('a') or _hi.get('e') else '')+'<p><a href="/clubes/'+E_(c)+'">Resultados de '+E_(cln(c))+'</a></p>')
+    _hs=('<p><a href="/clubes/'+E_(c)+'/historia">Historia de '+E_(cln(c))+'</a></p>') if _hi and _hi.get('h') else ''
+    _unused=('<h2>Historia</h2><ul>'+''.join('<li>'+E_(str(y))+': '+E_(x)+'</li>' for y,x in _hi.get('h',[]))+''.join('<li>'+E_(r)+': '+E_(n)+'</li>' for r,n,*_ in _hi.get('a',[])+_hi.get('e',[]))+'</ul>') if _hi else ''
     W('clubes/'+c,head,'<h1>'+E_(cln(c))+'</h1><p>'+E_(meta['clubes/'+c]['d'])+'</p>'+_hs+'<h2>Regatas</h2><ul>'+''.join('<li><a href="/regatas/'+E_(x)+'">'+E_(RB[x]['n'])+'</a> ('+E_(RB[x]['d'])+')</li>' for x in regl)+'</ul><h2>Remeros</h2><ul>'+''.join('<li><a href="/remeros/'+E_(i)+'">'+E_(rw[i]['n'])+'</a></li>' for i in mem if i in rw)+'</ul>')
 # páginas generales
 regl=sorted(regs,key=lambda r:r['d'],reverse=True)
@@ -184,7 +189,7 @@ for k,v in meta.items():
 
 base=['','resultados','campeones','rankings','clubes','seleccion','colabora','faltan','calendario','previa','master','blog']+['resultados/'+k for k in RESK]+['rankings/'+k for k in ('records','campeones','clubes','curiosidades')]
 LM={'regatas/'+r['id']:(r.get('d2') or r['d']) for r in regs}
-urls=[('https://ampollados.com.ar/'+u,None) for u in base]+[('https://ampollados.com.ar/'+k,LM.get(k)) for k in sorted(meta) if not k.startswith('page/')]
+urls=[('https://ampollados.com.ar/'+u,None) for u in base]+[('https://ampollados.com.ar/'+('clubes/'+k[9:]+'/historia' if k.startswith('historia/') else k),LM.get(k)) for k in sorted(meta) if not k.startswith('page/')]
 open(os.path.join(ROOT,'public','sitemap-main.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc>'+(f'<lastmod>{d}</lastmod>' if d and '1970'<=d<=_hoy else '')+'</url>\n' for u,d in urls)+'</urlset>\n')
 open(os.path.join(ROOT,'public','sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>https://ampollados.com.ar/sitemap-main.xml</loc><lastmod>'+_hoy+'</lastmod></sitemap>\n  <sitemap><loc>https://ampollados.com.ar/sitemap-blog.xml</loc></sitemap>\n</sitemapindex>\n')
 print('paginas',len(meta),'remeros',sum(1 for k in meta if k.startswith('remeros/')))

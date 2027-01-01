@@ -44,9 +44,11 @@ export default {
     const path = url.pathname.replace(/\/$/, '');
     { const alt = ALT[path.slice(1)]; if (alt) return Response.redirect(url.origin + alt, 301); }
     const m = path.match(/^\/(remeros|clubes|regatas)\/([^/]+)$/);
+    const hm = path.match(/^\/clubes\/([^/]+)\/historia$/);
     const bm = path.match(/^\/blog\/([^/]+)$/);
     let key = null, ssrKey = null;
-    if (m) { key = m[1] + '/' + decodeURIComponent(m[2]); ssrKey = key; }
+    if (hm) { key = 'historia/' + decodeURIComponent(hm[1]); ssrKey = key; }
+    else if (m) { key = m[1] + '/' + decodeURIComponent(m[2]); ssrKey = key; }
     else { const p = path.replace(/^\//, ''); if (PAGES.has(p)) { key = 'page/' + p; ssrKey = p || 'home'; } }
     let head = '', body = '', status = 200, noindex = NOINDEX.test(path);
     const sg = ssrKey ? await ssrGet(env, url, ssrKey) : null;
@@ -65,6 +67,7 @@ export default {
         key = 'blog';
       } else { status = 404; noindex = true; }
     } else if (m && !info) { status = 404; noindex = true; }
+    else if (hm && !info) { noindex = true; }
     else if (!key && !OTHER.test(path)) { status = 404; noindex = true; }
     const res = status === 200 ? res0 : new Response(res0.body, { status, headers: res0.headers });
 
