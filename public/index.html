@@ -1306,16 +1306,21 @@ const carChamp=(D,y)=>{if(CAMPEON[y])return CAMPEON[y];const t={};for(const v of
 const carClub=id=>{const D=carData();if(!D.T.length)return null;const py={};let n=0;for(const v of D.T)if(v.x.cl==id){py[v.y]=(py[v.y]||0)+1;n++}
  const gen=D.ys.filter(y=>carChamp(D,y)==id).sort((a,b)=>a-b);return {D,py,n,gen}};
 const CLGEN=(id,pais)=>{if(pais)return 0;try{const K=carClub(id);return K?K.gen.length:0}catch(e){return 0}};
+const TRVPT=n=>n>=4?[10,7,5,3,2,1]:n>=2?[10,7,5]:[10];
 const trvYears=()=>{if(trvYears.c&&trvYears.n==REGS.length)return trvYears.c;const Y={};
- for(const {r,e} of IDX.evs){if(hc(r,e)!='travesia')continue;const o=Y[r.y]||(Y[r.y]={});for(const x of e.cr){if(!x.cl||(STCL[x.cl]||{}).ext||(STCL[x.cl]||{}).pais)continue;o[x.cl]=(o[x.cl]||0)+(x.pt||0)}}
- const out={};for(const y in Y){const l=Object.entries(Y[y]).filter(z=>z[1]>0).sort((a,b)=>b[1]-a[1]);if(l.length)out[y]=l}
+ for(const {r,e} of IDX.evs){if(hc(r,e)!='travesia')continue;const cl=e.cr.filter(x=>x.p>0);if(!cl.length)continue;const sc=TRVPT(cl.length);const o=Y[r.y]||(Y[r.y]={});
+  for(const x of cl){if(!x.cl||(STCL[x.cl]||{}).ext||(STCL[x.cl]||{}).pais)continue;
+   const tied=cl.filter(z=>z.p==x.p).length;let pb=0;for(let k=0;k<tied;k++)pb+=sc[x.p-1+k]||0;pb/=tied; // Art. 16
+   const nr=(x.rw&&x.rw.filter(Boolean).length)||(BOATS[e.b]||{}).s||1;const c=o[x.cl]||(o[x.cl]={pt:0,ps:[0,0,0,0,0,0]});c.pt+=pb*nr;if(x.p<=6)c.ps[x.p-1]++}}
+ const out={};for(const y in Y){const l=Object.entries(Y[y]).filter(z=>z[1].pt>0).sort((a,b)=>b[1].pt-a[1].pt||b[1].ps.map((v,k)=>v-a[1].ps[k]).find(v=>v)||0).map(([c,v])=>[c,Math.round(v.pt*10)/10]);if(l.length)out[y]=l}
  trvYears.n=REGS.length;return trvYears.c=out};
+const trvRow=r=>'<tr><td>'+r.y+'</td><td>'+(r.p==1?'<b>1º · campeón</b>':r.p+'º')+'</td><td class="n">'+r.pt+'</td></tr>';
 const trvBox=id=>{const T=trvYears();const ys=Object.keys(T).map(Number).sort((a,b)=>b-a);if(!ys.length)return '';
- const rows=ys.map(y=>{const l=T[y],k=l.findIndex(z=>z[0]==id);return k<0?null:{y,p:k+1,pt:l[k][1],lead:l[0][1]}}).filter(Boolean);const gen=rows.filter(r=>r.p==1).map(r=>r.y);
- return '<section class="box" id="c-trv"><h2>Circuito de travesías</h2><div class="carn"><div><b>'+gen.length+'</b><span>'+(gen.length==1?'vez ganó la general':'veces ganó la general')+'</span></div></div>'+
+ const rows=ys.map(y=>{const l=T[y],k=l.findIndex(z=>z[0]==id);return k<0?null:{y,p:k+1,pt:l[k][1]}}).filter(Boolean);const gen=rows.filter(r=>r.p==1).map(r=>r.y);
+ return '<section class="box" id="c-trv"><h2>Campeonato de travesía</h2><div class="carn"><div><b>'+gen.length+'</b><span>'+(gen.length==1?'vez ganó la general':'veces ganó la general')+'</span></div></div>'+
  (gen.length?'<p><b>Campeón de la general:</b> '+gen.slice().sort((a,b)=>a-b).join(', ')+'.</p>':'')+
- (rows.length?'<h3 class="hih">Puesto en la general de cada año</h3><div class="scroll"><table class="ptbl nocut"><thead><tr><th>Año</th><th>Puesto</th><th class="n">Puntos</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r.y+'</td><td>'+(r.p==1?'<b>1º · campeón</b>':r.p+'º')+'</td><td class="n">'+r.pt+'</td></tr>').join('')+'</tbody></table></div>':'<p class="mute">No sumó puntos en las travesías cargadas.</p>')+
- '<p class="small mute" style="margin-top:12px">La general es la suma de puntos del año en todas las travesías: 7, 5, 4, 3, 2 y 1 del 1º al 6º de cada categoría. Cuentan las travesías cargadas en Ampollados ('+ys[ys.length-1]+' a '+ys[0]+').</p></section>'};
+ (rows.length?'<h3 class="hih">Puesto en la general de cada año</h3><div class="scroll"><table class="ptbl nocut"><thead><tr><th>Año</th><th>Puesto</th><th class="n">Puntos</th></tr></thead><tbody>'+rows.slice(0,8).map(trvRow).join('')+'</tbody></table></div>'+(rows.length>8?'<details class="more"><summary>Ver los años anteriores</summary><div class="scroll"><table class="ptbl nocut"><tbody>'+rows.slice(8).map(trvRow).join('')+'</tbody></table></div></details>':''):'<p class="mute">No sumó puntos en las travesías cargadas.</p>')+
+ '<p class="small mute" style="margin-top:12px">La general es la suma de puntos del año en todas las travesías, según el reglamento de travesía de la AARA: 10, 7, 5, 3, 2 y 1 por tripulante del 1º al 6º de cada categoría; con 2 o 3 botes puntúan los tres primeros y con uno solo, el ganador. Cuentan las travesías cargadas en Ampollados ('+ys[ys.length-1]+' a '+ys[0]+'), y los botes mixtos suman todo para el club con que figuran.</p></section>'};
 const carBox=id=>{const K=carClub(id);if(!K)return '';const {D,py,n,gen}=K;const y0=D.ys[D.ys.length-1],y1=D.ys[0];
  const yrs=Object.keys(py).map(Number).sort((a,b)=>b-a);const mx=Math.max(1,...Object.values(py));
  return '<section class="box" id="c-car"><h2>Campeonato Argentino</h2><div class="carn">'+[[gen.length,gen.length==1?'vez campeón general':'veces campeón general'],[n,n==1?'prueba ganada':'pruebas ganadas']].map(([a,b])=>'<div><b>'+a+'</b><span>'+b+'</span></div>').join('')+'</div>'+
