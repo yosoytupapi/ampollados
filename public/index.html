@@ -390,8 +390,8 @@ h1{letter-spacing:-.6px}
 
 /* ---- filtros ---- */
 .a3{display:inline-block;font:600 11px Archivo,sans-serif;padding:1px 6px;border-radius:5px;background:var(--panel);color:var(--mute);vertical-align:2px;cursor:help;white-space:nowrap}
-.hitz{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}.hitz:hover b{text-decoration:underline}.hitz .hiy{font-size:22px}.hiar{margin-left:auto;font-size:24px;opacity:.5}.hiwrap{max-width:760px}
-.carn{display:flex;gap:32px;margin:2px 0 14px}.carn b{display:block;font-size:34px;line-height:1.1}.carn span{font-size:14px;opacity:.75}
+.hitz{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}.hitz:hover b{text-decoration:underline}.hitz .hiy{font-size:22px}.hiar{margin-left:auto;font-size:24px;opacity:.5}.hiwrap{max-width:760px}.hiwrap>.box{margin-bottom:20px}
+.carn{display:flex;flex-wrap:wrap;gap:12px 32px;margin:2px 0 14px}.carn b{display:block;font-size:34px;line-height:1.1}.carn span{font-size:14px;opacity:.75}
 .cstl{color:inherit;text-decoration:none;display:contents}.cstl:hover span{text-decoration:underline}
 .cary{display:grid;gap:4px}.cary a{display:grid;grid-template-columns:3.4em 1fr 2.4em;align-items:center;gap:10px;text-decoration:none;color:inherit;padding:3px 0}.cary i{display:block;height:10px;border-radius:5px;background:var(--acc,#1f6f5c);opacity:.55}.cary a.gen i{opacity:1}.cary a.gen span{font-weight:700}.cary b{text-align:right;font-variant-numeric:tabular-nums}.cary a:hover span{text-decoration:underline}
 .hil{list-style:none;margin:0;padding:0}.hil li{display:flex;gap:14px;padding:7px 0;border-bottom:1px solid var(--line,#e5e7eb)}.hil li:last-child{border-bottom:0}.hiy{font-weight:700;min-width:3.2em;font-variant-numeric:tabular-nums}.hih{font-size:15px;margin:16px 0 6px}
@@ -1297,15 +1297,16 @@ const pasesClub=(id,y)=>{const al=[],ba=[];const ok=h=>hc(h.r,h.e)!='master'&&ci
     else if(lp==id&&!cc.has(id)){const h=cur[0];ba.push({o,a:rcOf(h),h})}}
   const so=(a,b)=>a.h.r.d<b.h.r.d?-1:1;return {al:al.sort(so),ba:ba.sort(so)}};
 const hiTeaser=c=>{const h=c.hi||{},ev=h.h||[];let K=null;try{K=carClub(c.id)}catch(e){}
- if(!ev.length){if(!K||!K.n)return '';return '<a class="box hitz" href="#hist-'+esc(c.id)+'"><span class="hiy">'+K.n+'</span><span><b>Historia del club</b><span class="mute small" style="display:block">'+(K.gen.length?K.gen.length+(K.gen.length==1?' vez':' veces')+' campeón general del Argentino · ':'')+K.n+' pruebas ganadas en el Argentino.</span></span><span class="hiar" aria-hidden="true">›</span></a>'}const f=ev[0];
+ if(!ev.length){if(!K||!K.n)return '<a class="box hitz" href="#hist-'+esc(c.id)+'"><span class="hiy">›</span><span><b>Historia del club</b><span class="mute small" style="display:block">Números, títulos y los remeros más ganadores del club.</span></span></a>';return '<a class="box hitz" href="#hist-'+esc(c.id)+'"><span class="hiy">'+K.n+'</span><span><b>Historia del club</b><span class="mute small" style="display:block">'+(K.gen.length?K.gen.length+(K.gen.length==1?' vez':' veces')+' campeón general del Argentino · ':'')+K.n+' pruebas ganadas en el Argentino.</span></span><span class="hiar" aria-hidden="true">›</span></a>'}const f=ev[0];
  return '<a class="box hitz" href="#hist-'+esc(c.id)+'"><span class="hiy">'+esc(f[0])+'</span><span><b>Historia del club</b><span class="mute small" style="display:block">'+esc(f[1].split('. ')[0].replace(/\.$/,''))+'. '+(K&&K.gen.length?K.gen.length+(K.gen.length==1?' vez':' veces')+' campeón general del Argentino. ':'')+'Hitos, títulos y autoridades.</span></span><span class="hiar" aria-hidden="true">›</span></a>'};
 const hiBox=c=>{const h=c.hi||{},ev=h.h||[],au=h.a||[],en=h.e||[],src=h.s||[];
  const frm=mailto('Historia de '+c.n,'Club: '+c.n+'\n\nDato (fundación, hito, presidente, capitán de remo o entrenador actual):\n\nAño o período:\n\nFuente (web, nota, acta o documento del club):\n');
  const add='<p class="small" style="margin-top:12px"><a href="'+frm+'">Completá la historia de '+esc(c.s)+'</a>: hitos, autoridades y entrenadores actuales, con su fuente.</p>';
- if(!ev.length&&!au.length&&!en.length)return '<section class="box" id="c-hi"><h2>Hitos</h2><p class="mute">Todavía no cargamos la historia de este club.</p>'+add+'</section>';
+ if(!ev.length&&!au.length&&!en.length&&!(h.p&&h.p.length))return '<section class="box" id="c-hi"><h2>Hitos</h2><p class="mute">Todavía no cargamos la historia de este club.</p>'+add+'</section>';
  const per=x=>'<tr><td>'+esc(x[0])+'</td><td><b>'+esc(x[1])+'</b></td><td class="mute">'+esc(x[2]||'')+'</td></tr>';
  return '<section class="box" id="c-hi"><h2>Hitos</h2>'+(ev.length?'<ol class="hil">'+ev.map(x=>'<li><span class="hiy">'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></li>').join('')+'</ol>':'')+
  (au.length?'<h3 class="hih">Autoridades</h3><table class="ptbl nocut"><tbody>'+au.map(per).join('')+'</tbody></table>':'')+
+ (h.p&&h.p.length?'<h3 class="hih">Presidentes</h3><details class="more"><summary>Ver los '+h.p.length+' presidentes</summary><table class="ptbl nocut"><tbody>'+h.p.map(x=>'<tr><td class="mute">'+esc(x[0])+'</td><td><b>'+esc(x[1])+'</b></td></tr>').join('')+'</tbody></table></details>':'')+
  (en.length?'<h3 class="hih">Entrenadores</h3><table class="ptbl nocut"><tbody>'+en.map(per).join('')+'</tbody></table>':'')+
  (src.length?'<p class="small mute" style="margin-top:12px">Fuentes: '+src.map(x=>'<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>').join(', ')+'.</p>':'')+add+'</section>'};
 const carChamp=(D,y)=>{if(CAMPEON[y])return CAMPEON[y];const t={};for(const v of D.T)if(v.y==y)t[v.x.cl]=(t[v.x.cl]||0)+1;const e=Object.entries(t).sort((a,b)=>b[1]-a[1]);return e.length?e[0][0]:null};
@@ -1328,6 +1329,14 @@ const trvBox=id=>{const T=trvYears();const ys=Object.keys(T).map(Number).sort((a
  (gen.length?'<p><b>Campeón de la general:</b> '+gen.slice().sort((a,b)=>a-b).join(', ')+'.</p>':'')+
  (rows.length?'<h3 class="hih">Puesto en la general de cada año</h3><div class="scroll"><table class="ptbl nocut"><thead><tr><th>Año</th><th>Puesto</th><th class="n">Puntos</th></tr></thead><tbody>'+rows.slice(0,8).map(trvRow).join('')+'</tbody></table></div>'+(rows.length>8?'<details class="more"><summary>Ver los años anteriores</summary><div class="scroll"><table class="ptbl nocut"><tbody>'+rows.slice(8).map(trvRow).join('')+'</tbody></table></div></details>':''):'<p class="mute">No sumó puntos en las travesías cargadas.</p>')+
  (rows.some(r=>TRVCAMP[r.y])?'<p class="small" style="margin-top:10px">En '+rows.filter(r=>TRVCAMP[r.y]).map(r=>r.y).join(', ')+' figura el campeón oficial; con las regatas que tenemos cargadas ese año los puntos no alcanzan para reflejarlo.</p>':'')+'<p class="small mute" style="margin-top:12px">La general es la suma de puntos del año en todas las travesías, según el reglamento de travesía de la AARA: 10, 7, 5, 3, 2 y 1 por tripulante del 1º al 6º de cada categoría; con 2 o 3 botes puntúan los tres primeros y con uno solo, el ganador. Cuentan las travesías cargadas en Ampollados ('+ys[ys.length-1]+' a '+ys[0]+'), y los botes mixtos suman todo para el club con que figuran.</p></section>'};
+const numBox=id=>{let reg=new Set(),rw=new Set(),m=[0,0,0],ys={},y0=9999,gold={};
+ for(const {r,e} of IDX.evs)for(const x of e.cr){if(x.cl!=id)continue;reg.add(r.id);if(r.y<y0)y0=r.y;for(const i of x.ids||[])if(i[0]!='~')rw.add(i);if(x.med){m[x.med-1]++;if(x.med==1){ys[r.y]=(ys[r.y]||0)+1;for(const i of x.ids||[])if(i[0]!='~')gold[i]=(gold[i]||0)+1}}}
+ if(!reg.size)return '';const by=Object.entries(ys).sort((a,b)=>b[1]-a[1])[0];const top=Object.entries(gold).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const it=[[reg.size,'regatas corridas'],[rw.size,'remeros distintos'],[m[0]+m[1]+m[2],'medallas ('+m[0]+' oros, '+m[1]+' platas, '+m[2]+' bronces)']];
+ return '<section class="box" id="c-num"><h2>En números</h2><div class="carn">'+it.map(([a,b])=>'<div><b>'+a+'</b><span>'+b+'</span></div>').join('')+'</div>'+
+ '<p>Corre en las regatas cargadas desde <b>'+y0+'</b>'+(by?'. Su mejor año fue <b>'+by[0]+'</b>, con '+by[1]+(by[1]==1?' oro':' oros'):'')+'.</p>'+
+ (top.length?'<h3 class="hih">Los más ganadores del club</h3><table class="ptbl nocut"><tbody>'+top.map(([i,n],k)=>'<tr><td class="mute">'+(k+1)+'</td><td><a href="#remero-'+esc(i)+'"><b>'+esc(RN(i))+'</b></a></td><td class="n">'+n+(n==1?' oro':' oros')+'</td></tr>').join('')+'</tbody></table>':'')+
+ '<p class="small mute" style="margin-top:12px">Todos los circuitos, con los resultados cargados en Ampollados.</p></section>'};
 const carBox=id=>{const K=carClub(id);if(!K)return '';const {D,py,n,gen}=K;const y0=D.ys[D.ys.length-1],y1=D.ys[0];
  const yrs=Object.keys(py).map(Number).sort((a,b)=>b-a);const mx=Math.max(1,...Object.values(py));
  return '<section class="box" id="c-car"><h2>Campeonato Argentino</h2><div class="carn">'+[[gen.length,gen.length==1?'vez campeón general':'veces campeón general'],[n,n==1?'prueba ganada':'pruebas ganadas']].map(([a,b])=>'<div><b>'+a+'</b><span>'+b+'</span></div>').join('')+'</div>'+
@@ -1336,7 +1345,7 @@ const carBox=id=>{const K=carClub(id);if(!K)return '';const {D,py,n,gen}=K;const
  '<p class="small mute" style="margin-top:12px">Campeón general es el club con más pruebas ganadas en cada Argentino. Cuentan los Campeonatos Argentinos cargados en Ampollados ('+y0+' a '+y1+').</p></section>'};
 V.hist=id=>{const c=CL(id);if(!STCL[id]&&!DBCL[id])return '<div class="wrap"><h1>Club no encontrado</h1></div>';
  return '<section class="pband" style="padding-bottom:28px"><div class="pin"><div class="pmain cmain"><div class="cbadge'+(ESC.has(id)?' hasesc':'')+'">'+escImg(id,c.s)+'</div><div style="min-width:0"><p class="pclub"><a href="#club-'+esc(id)+'">'+esc(c.n)+'</a></p><h1>Historia</h1><p class="clk">'+(c.f?'<span>Fundado en '+esc(c.f)+'</span>':'')+'<a href="#club-'+esc(id)+'">Resultados y plantel</a></p></div></div></div></section>'+
- '<div class="wrap hiwrap" style="margin-top:20px">'+hiBox(c)+carBox(id)+trvBox(id)+'</div>'};
+ '<div class="wrap hiwrap" style="margin-top:20px">'+hiBox(c)+numBox(id)+carBox(id)+trvBox(id)+'</div>'};
 V.club=id=>{const c=CL(id);const pais=isPais(id);
   const regs=REGS.filter(r=>r.ev.some(e=>e.cr.some(x=>x.cl==id))).reverse();
   const perReg=r=>{let pt=0,m=[0,0,0],n=0;for(const e of r.ev)for(const x of e.cr)if(x.cl==id){pt+=x.pt;n++;if(x.med)m[x.med-1]++}return {r,pt,m,n}};
