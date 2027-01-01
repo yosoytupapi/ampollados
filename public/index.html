@@ -1304,6 +1304,7 @@ const NUMW=['','un','dos','tres','cuatro','cinco','seis','siete','ocho','nueve',
 const autoHitos=id=>{const out=[];let K=null;try{K=carClub(id)}catch(e){}
  if(K){for(const [a,b] of runs(K.gen)){const n=b-a+1;out.push([a==b?a:a+'–'+b,n==1?'Campeón general del Campeonato Argentino, con '+K.py[a]+' pruebas ganadas.':'Campeón general del Campeonato Argentino '+(NUMW[n]||n)+' años seguidos.',a])}
   const yrs=Object.keys(K.py).map(Number).sort((a,b)=>a-b);}
+ try{const P=phYears();const py=Object.keys(P).map(Number).filter(y=>P[y].ph[0][0]==id);for(const [a,b] of runs(py)){const n=b-a+1;out.push([a==b?a:a+'–'+b,n==1?'Gana el Premio de Honor de la AARA, según los resultados oficiales cargados.':'Gana el Premio de Honor de la AARA '+(NUMW[n]||n)+' años seguidos, según los resultados oficiales cargados.',a])}}catch(e){}
  const T=TRVGEN(id,false);for(const [a,b] of runs(T)){const n=b-a+1;out.push([a==b?a:a+'–'+b,n==1?'Gana el Campeonato de travesía.':'Gana el Campeonato de travesía '+(NUMW[n]||n)+' años seguidos.',a])}
  const S={};for(const {r,e} of IDX.evs)for(const x of e.cr){if(x.cl!=id)continue;const o=S[r.y]||(S[r.y]={reg:new Set(),m:[0,0,0]});o.reg.add(r.id);if(x.med)o.m[x.med-1]++}
  const ly=Math.max(...Object.keys(S).map(Number));if(isFinite(ly)){const o=S[ly],t=o.m[0]+o.m[1]+o.m[2];out.push([ly,'Temporada '+ly+': corre '+o.reg.size+(o.reg.size==1?' regata':' regatas')+(t?' y suma '+t+(t==1?' medalla':' medallas')+' ('+o.m[0]+(o.m[0]==1?' oro':' oros')+').':'.'),ly+0.9])}
@@ -1374,7 +1375,15 @@ const AARA_ORG='<section class="box"><h2>Cómo se organiza el remo</h2><p>El Reg
  ['Masters','Desde el año en que se cumplen 27, con hándicaps por edad.'],
  ['Adaptado','Según los criterios de World Rowing y la Comisión de Remo Adaptado.']].map(x=>'<tr><td><b>'+x[0]+'</b></td><td>'+x[1]+'</td></tr>').join('')+'</tbody></table>'+
  '<h3 class="hih">Premio de Honor</h3><p>Cada año la AARA entrega el Premio de Honor al club que suma más puntos en las pruebas oficiales del país, de Cadete a Senior, Peso Ligero y Adaptado. Con los tres primeros se arma el Cuadro de Honor.</p>'+
- '<h3 class="hih">Autoridades</h3><table class="ptbl nocut"><tbody><tr><td>Presidente</td><td><b>Daniel Concilio</b></td><td class="mute">en 2020</td></tr></tbody></table><p class="small mute" style="margin-top:8px">Fuentes: Reglamento General de Regatas de la AARA (2016) y <a href="https://www.elmarplatense.com/el-conflicto-entre-el-marplatense-brian-rosso-y-la-federacion-de-remo" target="_blank" rel="noopener">El Marplatense</a>. Si conocés la lista de presidentes de la AARA, sumala con el link de los hitos.</p></section>';
+ '<h3 class="hih">Autoridades</h3><table class="ptbl nocut"><tbody><tr><td>Presidente</td><td><b>Félix Fernández Madero</b></td><td class="mute">desde 2026</td></tr><tr><td>Presidente</td><td><b>Daniel Concilio</b></td><td class="mute">hasta 2026</td></tr></tbody></table><p class="small mute" style="margin-top:8px">Fuentes: Reglamento General de Regatas de la AARA (2016) y <a href="https://www.elmarplatense.com/el-conflicto-entre-el-marplatense-brian-rosso-y-la-federacion-de-remo" target="_blank" rel="noopener">El Marplatense</a>; el cambio de presidencia de 2026 es un dato aportado a Ampollados. Si conocés la lista de presidentes anteriores, sumala con el link de los hitos.</p></section>';
+// Premio de Honor y Gallardete de la AARA (Reglamento General de Regatas 2016, Art. 158-159 y Anexos II-III)
+const PHT={men:[[6,4,3],[7,5,4],[8,6,4]],jun:[[7,5,4],[8,6,4],[10,7,5]],b:[[8,6,4],[10,7,5],[12,8,5]],lig:[[8,6,4],[10,7,5],[12,8,5]],sen:[[10,7,5],[12,8,5],[14,9,7]],ini:[[4,2,1],[5,3,1],[5,3,1]],int:[[4,2,1],[5,3,1],[5,3,1]]};
+const phGroup=e=>{const x=e.x||'';if(e.c=='pr')return 'ad';if(/ligero/i.test(x)&&(e.c=='sen'||e.c=='b'))return 'lig';if(/intermed/i.test(x))return 'int';if(/inicial/i.test(x)&&(e.c=='sen'||e.c=='lib'))return 'ini';if(x)return null;return ['men','jun','b','sen'].includes(e.c)?e.c:null};
+const phYears=()=>{if(phYears.c&&phYears.n==REGS.length)return phYears.c;const Y={};
+ for(const {r,e} of IDX.evs){if(circ(r)!='oficial')continue;const g=phGroup(e);if(!g)continue;const s=(BOATS[e.b]||{}).s||1,row=g=='ad'?[12,8,5]:PHT[g][s>=8?2:s>=4?1:0];
+  for(const x of e.cr){if(!x.med||!x.cl||(STCL[x.cl]||{}).ext||(STCL[x.cl]||{}).pais)continue;const o=Y[r.y]||(Y[r.y]={});const c=o[x.cl]||(o[x.cl]={pt:0,w:0,ws:0});c.pt+=row[x.med-1]||0;if(x.med==1){c.w++;if(g=='sen')c.ws++}}}
+ const out={};for(const y in Y){const l=Object.entries(Y[y]);out[y]={ph:l.slice().sort((a,b)=>b[1].pt-a[1].pt||b[1].ws-a[1].ws),ga:l.slice().sort((a,b)=>b[1].w-a[1].w||b[1].ws-a[1].ws)}}
+ phYears.n=REGS.length;return phYears.c=out};
 V.aara=()=>{const D=carData();const cy=D.ys.slice().sort((a,b)=>b-a);const T=trvYears();const ty=Object.keys(T).map(Number).sort((a,b)=>b-a);
  const cl=id=>'<a href="#club-'+esc(id)+'">'+esc(CL(id).n)+'</a>';
  const tally=l=>{const o={};for(const c of l)if(c)o[c]=(o[c]||0)+1;return Object.entries(o).sort((a,b)=>b[1]-a[1])};
@@ -1390,6 +1399,14 @@ V.aara=()=>{const D=carData();const cy=D.ys.slice().sort((a,b)=>b-a);const T=trv
   '<div class="carn">'+tT.slice(0,3).map(([c,n])=>'<div><b>'+n+'</b><span>'+esc(CL(c).n)+'</span></div>').join('')+'</div>'+
   tbl(ty.slice(0,10).map(y=>'<tr><td class="mute">'+y+'</td><td>'+cl(T[y][0][0])+'</td><td class="n">'+T[y][0][1]+' pts</td></tr>'))+
   (ty.length>10?'<details class="more"><summary>Ver los años anteriores</summary>'+tbl(ty.slice(10).map(y=>'<tr><td class="mute">'+y+'</td><td>'+cl(T[y][0][0])+'</td><td class="n">'+T[y][0][1]+' pts</td></tr>'))+'</details>':'')+'</section>':'')+
+ (()=>{const P=phYears(),ys=Object.keys(P).map(Number).sort((a,b)=>b-a);if(!ys.length)return '';const cl=id=>'<a href="#club-'+esc(id)+'">'+esc(CL(id).n)+'</a>';
+  const tall={};for(const y of ys){const c=P[y].ph[0][0];tall[c]=(tall[c]||0)+1}const top=Object.entries(tall).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const row=y=>'<tr><td class="mute">'+y+'</td><td>'+cl(P[y].ph[0][0])+' <span class="mute small">'+P[y].ph[0][1].pt+' pts</span></td><td>'+cl(P[y].ga[0][0])+' <span class="mute small">'+P[y].ga[0][1].w+' regatas</span></td></tr>';
+  return '<section class="box"><h2>Premio de Honor y Gallardete</h2><p class="mute small" style="margin-top:-6px">Calculados con los resultados oficiales cargados en Ampollados y las tablas del Reglamento General de Regatas de la AARA.</p>'+
+  '<div class="carn">'+top.map(([c,n])=>'<div><b>'+n+'</b><span>'+esc(CL(c).n)+'</span></div>').join('')+'</div>'+
+  '<div class="scroll"><table class="ptbl nocut"><thead><tr><th>Año</th><th>Premio de Honor</th><th>Gallardete</th></tr></thead><tbody>'+ys.slice(0,10).map(row).join('')+'</tbody></table></div>'+
+  (ys.length>10?'<details class="more"><summary>Ver los años anteriores</summary><div class="scroll"><table class="ptbl nocut"><tbody>'+ys.slice(10).map(row).join('')+'</tbody></table></div></details>':'')+
+  '<p class="small mute" style="margin-top:12px">El Premio de Honor va al club con más puntos en las pruebas oficiales del año (de 6 a 14 puntos al ganador según categoría y bote); el Gallardete, al club que gana más regatas. Cuentan Menor, Junior, Sub 23, Senior, Peso Ligero, Inicial, Intermedio y Adaptado. Si un año falta alguna regata en Ampollados, el resultado puede no coincidir con el oficial.</p></section>'})()+
  '</div>'};
 V.hist=id=>{const c=CL(id);if(!STCL[id]&&!DBCL[id])return '<div class="wrap"><h1>Club no encontrado</h1></div>';
  return '<section class="pband" style="padding-bottom:28px"><div class="pin"><div class="pmain cmain"><div class="cbadge'+(ESC.has(id)?' hasesc':'')+'">'+escImg(id,c.s)+'</div><div style="min-width:0"><p class="pclub"><a href="#club-'+esc(id)+'">'+esc(c.n)+'</a></p><h1>Historia</h1><p class="clk">'+(c.f?'<span>Fundado en '+esc(c.f)+'</span>':'')+'<a href="#club-'+esc(id)+'">Resultados y plantel</a></p></div></div></div></section>'+
