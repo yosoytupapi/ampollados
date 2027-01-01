@@ -98,7 +98,9 @@ for c,v in clubs.items():
     regl=sorted(v['reg'],key=lambda x:RB[x]['d'],reverse=True)
     mem=sorted(CLR.get(c,set()),key=lambda i:-rw[i]['pr'] if i in rw else 0)[:120]
     head=ld({'@context':'https://schema.org','@type':'SportsOrganization','name':cln(c),'sport':'Remo','url':BASE+'/clubes/'+c})
-    W('clubes/'+c,head,'<h1>'+E_(cln(c))+'</h1><p>'+E_(meta['clubes/'+c]['d'])+'</p><h2>Regatas</h2><ul>'+''.join('<li><a href="/regatas/'+E_(x)+'">'+E_(RB[x]['n'])+'</a> ('+E_(RB[x]['d'])+')</li>' for x in regl)+'</ul><h2>Remeros</h2><ul>'+''.join('<li><a href="/remeros/'+E_(i)+'">'+E_(rw[i]['n'])+'</a></li>' for i in mem if i in rw)+'</ul>')
+    _hi=CL.get(c,{}).get('hi') or {}
+    _hs=('<h2>Historia</h2><ul>'+''.join('<li>'+E_(str(y))+': '+E_(x)+'</li>' for y,x in _hi.get('h',[]))+''.join('<li>'+E_(r)+': '+E_(n)+'</li>' for r,n,*_ in _hi.get('a',[])+_hi.get('e',[]))+'</ul>') if _hi else ''
+    W('clubes/'+c,head,'<h1>'+E_(cln(c))+'</h1><p>'+E_(meta['clubes/'+c]['d'])+'</p>'+_hs+'<h2>Regatas</h2><ul>'+''.join('<li><a href="/regatas/'+E_(x)+'">'+E_(RB[x]['n'])+'</a> ('+E_(RB[x]['d'])+')</li>' for x in regl)+'</ul><h2>Remeros</h2><ul>'+''.join('<li><a href="/remeros/'+E_(i)+'">'+E_(rw[i]['n'])+'</a></li>' for i in mem if i in rw)+'</ul>')
 # páginas generales
 regl=sorted(regs,key=lambda r:r['d'],reverse=True)
 reglist='<ul>'+''.join('<li><a href="/regatas/'+E_(r['id'])+'">'+E_(r['n'])+'</a> · '+E_(r['d'])+(' · '+E_(r['p']) if r.get('p') else '')+'</li>' for r in regl)+'</ul>'

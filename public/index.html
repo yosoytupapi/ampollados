@@ -390,6 +390,7 @@ h1{letter-spacing:-.6px}
 
 /* ---- filtros ---- */
 .a3{display:inline-block;font:600 11px Archivo,sans-serif;padding:1px 6px;border-radius:5px;background:var(--panel);color:var(--mute);vertical-align:2px;cursor:help;white-space:nowrap}
+.hil{list-style:none;margin:0;padding:0}.hil li{display:flex;gap:14px;padding:7px 0;border-bottom:1px solid var(--line,#e5e7eb)}.hil li:last-child{border-bottom:0}.hiy{font-weight:700;min-width:3.2em;font-variant-numeric:tabular-nums}.hih{font-size:15px;margin:16px 0 6px}
 .pshr{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}.pshr .btn,.pshr .sec{width:auto;padding:8px 14px;font-size:14px;margin:0}.mbt tbody th,.mbt tfoot th{text-align:left}
 .shr{margin-top:14px;width:100%}
 .wa{display:flex;align-items:center;justify-content:center;gap:8px;background:#1f9e54;color:#fff;border:1px solid #1f9e54;text-decoration:none}.wa:hover{background:#178244}.wa:focus-visible{outline:3px solid #f6b40e;outline-offset:2px}.shrow{display:flex;gap:10px;flex-wrap:wrap}.shrow .shr{width:auto;flex:1}
@@ -701,7 +702,7 @@ const scoring=e=>!e.fase||/^(Final A|Serie)/.test(e.fase);
 
 /* estado */
 let AL={},STATIC=[],STCL={},DBREGS=[],DBCL={},REGS=[],DB=null,EDIT=false,IDX=null,SEASON=null,HIST=false,DRAFT=null,KT='';
-const CL=id=>{const b=STCL[id]||{},d=DBCL[id]||{};const s=d.s||b.s||String(id).toUpperCase();return {id,s,n:d.n||b.n||s,c:d.c||b.c||'',f:d.f||b.f||'',w:/^https?:\/\//.test(d.w||b.w||'')?(d.w||b.w):'',ig:(d.ig||b.ig||'').replace(/[^\w.]/g,'')}};
+const CL=id=>{const b=STCL[id]||{},d=DBCL[id]||{};const s=d.s||b.s||String(id).toUpperCase();return {id,s,n:d.n||b.n||s,c:d.c||b.c||'',f:d.f||b.f||'',w:/^https?:\/\//.test(d.w||b.w||'')?(d.w||b.w):'',ig:(d.ig||b.ig||'').replace(/[^\w.]/g,''),hi:b.hi||null}};
 const allClubs=()=>{const ids=new Set([...Object.keys(STCL),...Object.keys(DBCL)]);if(IDX)for(const {e} of IDX.evs)for(const x of e.cr)ids.add(x.cl);return [...ids].map(CL).sort((a,b)=>a.n.localeCompare(b.n))};
 const merge=()=>{const m={};for(const r of STATIC)m[r.id]={...JSON.parse(JSON.stringify(r)),src:'static'};for(const r of DBREGS){if(r.del){delete m[r.id];continue}m[r.id]={...JSON.parse(JSON.stringify(r)),src:m[r.id]?'edit':'db'}}REGS=Object.values(m)};
 
@@ -1285,6 +1286,15 @@ const pasesClub=(id,y)=>{const al=[],ba=[];const ok=h=>hc(h.r,h.e)!='master'&&ci
     if(cc.has(id)&&lp!=id&&!cc.has(lp)){const h=cur.find(h=>rcOf(h)==id);al.push({o,de:lp,h})}
     else if(lp==id&&!cc.has(id)){const h=cur[0];ba.push({o,a:rcOf(h),h})}}
   const so=(a,b)=>a.h.r.d<b.h.r.d?-1:1;return {al:al.sort(so),ba:ba.sort(so)}};
+const hiBox=c=>{const h=c.hi||{},ev=h.h||[],au=h.a||[],en=h.e||[],src=h.s||[];
+ const frm=mailto('Historia de '+c.n,'Club: '+c.n+'\n\nDato (fundación, hito, presidente, capitán de remo o entrenador actual):\n\nAño o período:\n\nFuente (web, nota, acta o documento del club):\n');
+ const add='<p class="small" style="margin-top:12px"><a href="'+frm+'">Completá la historia de '+esc(c.s)+'</a>: hitos, autoridades y entrenadores actuales, con su fuente.</p>';
+ if(!ev.length&&!au.length&&!en.length)return '<section class="box" id="c-hi"><h2>Historia</h2><p class="mute">Todavía no cargamos la historia de este club.</p>'+add+'</section>';
+ const per=x=>'<tr><td>'+esc(x[0])+'</td><td><b>'+esc(x[1])+'</b></td><td class="mute">'+esc(x[2]||'')+'</td></tr>';
+ return '<section class="box" id="c-hi"><h2>Historia</h2>'+(ev.length?'<ol class="hil">'+ev.map(x=>'<li><span class="hiy">'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></li>').join('')+'</ol>':'')+
+ (au.length?'<h3 class="hih">Autoridades</h3><table class="ptbl nocut"><tbody>'+au.map(per).join('')+'</tbody></table>':'')+
+ (en.length?'<h3 class="hih">Entrenadores</h3><table class="ptbl nocut"><tbody>'+en.map(per).join('')+'</tbody></table>':'')+
+ (src.length?'<p class="small mute" style="margin-top:12px">Fuentes: '+src.map(x=>'<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>').join(', ')+'.</p>':'')+add+'</section>'};
 V.club=id=>{const c=CL(id);const pais=isPais(id);
   const regs=REGS.filter(r=>r.ev.some(e=>e.cr.some(x=>x.cl==id))).reverse();
   const perReg=r=>{let pt=0,m=[0,0,0],n=0;for(const e of r.ev)for(const x of e.cr)if(x.cl==id){pt+=x.pt;n++;if(x.med)m[x.med-1]++}return {r,pt,m,n}};
@@ -1313,9 +1323,9 @@ V.club=id=>{const c=CL(id);const pais=isPais(id);
   const ptab=(t,j)=>'<a href="#" data-jump="'+j+'">'+t+'</a>';
   const TM=PALAS[id];return '<section class="pband'+(TM?' ctem':'')+'"'+(TM?' style="'+palStyle(id)+'"':'')+'><div class="pin"><div class="pmain cmain"><div class="cbadge'+(ESC.has(id)?' hasesc':'')+'">'+escImg(id,c.s)+'</div><div style="min-width:0"><p class="pclub">'+esc((c.c||(pais?'Selección nacional':''))+(c.f?(c.c?' · ':'')+'desde '+c.f:''))+'</p><h1>'+esc(c.n)+'</h1><p class="clk">'+(c.w?'<a href="'+esc(c.w)+'" target="_blank" rel="noopener">'+esc(c.w.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+'</a>':'')+(c.ig?'<a href="https://www.instagram.com/'+esc(c.ig)+'/" target="_blank" rel="noopener">@'+esc(c.ig)+'</a>':'')+(pais?'':'<a href="#vsc-'+esc(id)+'~">Comparar con otro club</a>')+'</p>'+topShr('club')+'</div></div>'+
     '<div class="cst">'+st(rs.length,'remeros en '+SEASON)+st(M[0],'oros en '+SEASON)+st(ry.size,'regatas corridas')+(tit?st(tit,'títulos en el Argentino '+SEASON):st(nb,'botes largados'))+'</div></div>'+
-    '<nav class="ptabs" aria-label="Secciones del club">'+(pais?'':'<span class="favw">'+favBtn('c:'+id)+'</span>')+ptab('Plantel '+SEASON,'c-pl')+(pais?'':ptab('Llegadas y salidas','c-mv'))+ptab('Medallero','c-md')+ptab('Por circuito','c-ci')+'</nav></section>'+
+    '<nav class="ptabs" aria-label="Secciones del club">'+(pais?'':'<span class="favw">'+favBtn('c:'+id)+'</span>')+(pais?'':ptab('Historia','c-hi'))+ptab('Plantel '+SEASON,'c-pl')+(pais?'':ptab('Llegadas y salidas','c-mv'))+ptab('Medallero','c-md')+ptab('Por circuito','c-ci')+'</nav></section>'+
   '<div class="wrap" style="margin-top:20px">'+seasons('club-'+id)+'</div>'+
-  '<div class="wrap pgrid" style="margin-top:4px"><div class="pcol">'+
+  '<div class="wrap pgrid" style="margin-top:4px"><div class="pcol">'+(pais?'':hiBox(c))+
    '<section class="box" id="c-pl"><h2>Plantel '+SEASON+'</h2><p class="mute small" style="margin-top:-6px">Quienes corrieron para '+esc(c.s)+' este año, ordenados por medallas.</p>'+(pls.length?'<div class="scroll"><table class="ptbl nocut">'+thd+'<tbody>'+pls.slice(0,15).map(prow).join('')+'</tbody></table></div>'+(pls.length>15?'<details class="more"><summary>Ver los '+pls.length+' remeros</summary><div class="scroll"><table class="ptbl nocut">'+thd+'<tbody>'+pls.slice(15).map(prow).join('')+'</tbody></table></div></details>':''):'<p class="mute">Sin remeros en '+SEASON+'.</p>')+
    (tims.length?'<p class="small" style="margin-top:14px"><b>Timoneles:</b> '+tims.map(r=>'<a href="#remero-'+esc(r.id)+'">'+esc(r.n)+'</a>').join(', ')+'</p>':'')+'</section>'+
    (figs.length?'<section class="box"><h2>Sus figuras en '+CI[ck].n.toLowerCase()+'</h2><ol class="toplist">'+figs.map((s,i)=>'<li><a href="#remero-'+esc(s.o.id)+'"><span class="pos">'+(i+1)+'</span><span class="av">'+esc(ini(s.o.n))+'</span><span><b>'+esc(s.o.n)+'</b><br><span class="mute">'+esc(catName(s.o.c))+'</span></span><span class="md">'+medTxt(s.m)+'</span></a></li>').join('')+'</ol></section>':'')+
