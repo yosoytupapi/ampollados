@@ -11,17 +11,24 @@ RULES=[  # (club, nombre en datos, condicion, nombre correcto)
  ('barc','Peter Dickson',lambda e:e.get('_r')=='campeonato-argentino-2018' and e['n']==21,'Duncan Alan Kirk Dickson'),
  ('barc','Schoo',lambda e:e.get('_r')=='campeonato-argentino-2018' and e['n']==21,'Manuel Schoo'),
  ('barc','Schoo',lambda e:e.get('_r')=='campeonato-argentino-2018' and e['n'] in (14,57),'Francisco Schoo'),
+ # Confirmado por Manuel: Sol Ordás y Sol Amaya son la misma remera (Amaya es el apellido materno)
+ ('*','María Sol Amaya',lambda e:True,'María Sol Ordás'),
+ ('*','Maria Sol Amaya',lambda e:True,'María Sol Ordás'),
+ ('*','María Sol Ordas',lambda e:True,'María Sol Ordás'),
+ ('*','Maria Sol Ordas',lambda e:True,'María Sol Ordás'),
+ ('*','Sol Ordas',lambda e:True,'María Sol Ordás'),
 ]
 n=0
 for base in ('/home/claude/ampollados/public/data/','/home/claude/paladas/data/'):
     for f in glob.glob(base+'*.json'):
         if f.endswith(('index.json','alias.json')):continue
         d=json.load(open(f));ch=False
+        if not isinstance(d,dict):continue
         for e in d.get('ev',[]):
             e['_r']=d.get('id')
             for x in e['cr']:
                 for cl,old,cond,new in RULES:
-                    if x.get('cl')==cl and cond(e):
+                    if (cl=='*' or x.get('cl')==cl) and cond(e):
                         if old in x['rw']:x['rw']=[new if r==old else r for r in x['rw']];ch=True;n+=1
                         if x.get('cox')==old:x['cox']=new;ch=True;n+=1
         for e in d.get('ev',[]):e.pop('_r',None)
