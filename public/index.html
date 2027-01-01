@@ -698,7 +698,7 @@ const PTS=[7,5,4,3,2,1];
 const CAMPEON={2023:'barc'};
 const TIPOS=['Oficial AARA','Campeonato','Interior','Internacional','Promocional','Travesía','Coastal'];
 const EVORD=e=>CATS.findIndex(c=>c.k==e.c)*100+BK.indexOf(e.b)*10+({M:0,F:1,X:2}[e.g]||0);
-const CIRC=[{k:'oficial',n:'Oficial',d:'Regatas oficiales de la AARA y el Campeonato Argentino, con finales y tiempos',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada final A.',vacio:''},{k:'promocional',n:'Promocional',d:'Regatas de escuela y desarrollo, de Sub 12 a Libre, corridas por series',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada serie.',vacio:''},{k:'master',n:'Master',d:'Pruebas Master de las regatas oficiales, promocionales y del Campeonato Argentino, por categoría de edad',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada final.',vacio:''},{k:'travesia',n:'Travesía',d:'Pruebas de larga distancia, clasificadas por categoría de edad y sexo. Cada travesía se corre en un solo tipo de bote: X (de a 2) o F (de a 3)',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º de cada categoría.',vacio:'Acá van a estar las travesías: recorrido, distancia, la clasificación de cada categoría y la general por tiempo.'},{k:'coastal',n:'Coastal',d:'Beach sprint y coastal rowing: regatas cortas desde la playa y de mayor distancia en el mar o el río abierto',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada final.',vacio:'Todavía no hay resultados de coastal cargados. Cuando se publiquen los del Selectivo de Beach Sprint de Zárate o los de Mar del Plata, aparecen acá.'},{k:'internacional',n:'Internacional',d:'Mundiales, Sudamericanos y Juegos ODESUR, con los botes argentinos y sus rivales',pts:'Medallero por país: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada final A.',vacio:''}];
+const CIRC=[{k:'oficial',n:'Oficial',d:'Regatas oficiales de la AARA y el Campeonato Argentino, con finales y tiempos',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada final A.',vacio:''},{k:'promocional',n:'Promocional',d:'Regatas de escuela y desarrollo, de Sub 12 a Libre, corridas por series',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada serie.',vacio:''},{k:'master',n:'Master',d:'Pruebas Master de las regatas oficiales, promocionales y del Campeonato Argentino, por categoría de edad',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada final.',vacio:''},{k:'travesia',n:'Travesía',d:'Pruebas de larga distancia, clasificadas por categoría de edad y sexo. Cada travesía se corre en un solo tipo de bote: X (de a 2) o F (de a 3)',pts:'Puntos según el reglamento de travesía de la AARA: 10, 7, 5, 3, 2 y 1 por tripulante del 1º al 6º de cada categoría (con 2 o 3 botes puntúan los tres primeros; con uno solo, el ganador).',vacio:'Acá van a estar las travesías: recorrido, distancia, la clasificación de cada categoría y la general por tiempo.'},{k:'coastal',n:'Coastal',d:'Beach sprint y coastal rowing: regatas cortas desde la playa y de mayor distancia en el mar o el río abierto',pts:'Puntos: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada final.',vacio:'Todavía no hay resultados de coastal cargados. Cuando se publiquen los del Selectivo de Beach Sprint de Zárate o los de Mar del Plata, aparecen acá.'},{k:'internacional',n:'Internacional',d:'Mundiales, Sudamericanos y Juegos ODESUR, con los botes argentinos y sus rivales',pts:'Medallero por país: 7, 5, 4, 3, 2 y 1 del 1º al 6º en cada final A.',vacio:''}];
 const CI=Object.fromEntries(CIRC.map(c=>[c.k,c]));
 const circ=r=>r.k=='Promocional'?'promocional':r.k=='Travesía'?'travesia':r.k=='Coastal'?'coastal':r.k=='Internacional'?'internacional':'oficial';
 const hc=(r,e)=>e&&e.c=='mas'&&(circ(r)=='oficial'||circ(r)=='promocional')?'master':circ(r); const inCirc=(r,k)=>!k||(k=='master'?circ(r)!='travesia'&&r.ev.some(e=>e.c=='mas'):circ(r)==k&&(k!='oficial'&&k!='promocional'||!r.ev.length||r.ev.some(e=>e.c!='mas')))||(k=='coastal'&&!!r.co);
@@ -712,6 +712,11 @@ const merge=()=>{const m={};for(const r of STATIC)m[r.id]={...JSON.parse(JSON.st
 
 const canon=x=>{if(x.rw){const rc=x.rw.map((n,k)=>(x.rc&&x.rc[k])||x.cl);x.orc=rc.slice();x.rw=x.rw.map((n,k)=>{const v=AL[rc[k]+'|'+slug(n)];if(Array.isArray(v)){rc[k]=v[1];return v[0]}return v||n});x.rc=rc}
   if(x.cox){x.orcx=x.orcx||x.rcx||x.cl;const v=AL[(x.rcx||x.cl)+'|'+slug(x.cox)];if(Array.isArray(v)){x.cox=v[0];x.rcx=v[1]}else if(v)x.cox=v}};
+const TRVPT=n=>n>=4?[10,7,5,3,2,1]:n>=2?[10,7,5]:[10];
+// Reglamento de Travesía AARA: Art. 14 (puntos por tripulante), 16 (empates), 17 (botes mixtos)
+const trvScore=(e,x)=>{x.ptc=null;x.ptr=0;if(!x.p){x.pt=0;return}const cl=e.cr.filter(z=>z.p>0),sc=TRVPT(cl.length),tied=cl.filter(z=>z.p==x.p).length;let pb=0;for(let k=0;k<tied;k++)pb+=sc[x.p-1+k]||0;pb/=tied;
+ const rw=(x.rw||[]).filter(Boolean),nr=Math.max(rw.length,(BOATS[e.b]||{}).s||1);x.ptr=pb;x.pt=pb*nr;
+ if(x.rc&&x.rc.length==(x.rw||[]).length&&new Set(x.rc).size>1){const o={},per=x.pt/x.rc.length;for(const c of x.rc)o[c]=(o[c]||0)+per;x.ptc=o}};
 const build=()=>{
   merge();const rw={},evs=[],ys=new Set();
   REGS.sort((a,b)=>a.d<b.d?-1:1);
@@ -721,7 +726,8 @@ const build=()=>{
       if(!hasP){const s=e.cr.slice().filter(x=>x.t!=null).sort((a,b)=>a.t-b.t);s.forEach((x,j)=>x.p=j+1)}
       e.cr.sort((a,b)=>(a.p??99)-(b.p??99)||(a.t??1e9)-(b.t??1e9));
       e.hasT=e.cr.some(x=>x.t!=null);
-      e.cr.forEach(x=>{if(!x.np)canon(x);x.pt=sc&&x.p&&x.p<=6?PTS[x.p-1]:0;x.med=sc&&x.p&&x.p<=3?x.p:0;x.ids=x.np?[]:(x.rw||[]).map((n,k)=>{const c=(x.rc&&x.rc[k])||x.cl;return FOR(c)?'~'+n:slug(n)+'-'+c})});
+      const isT=circ(r)=='travesia';
+      e.cr.forEach(x=>{if(!x.np)canon(x);x.pt=sc&&x.p&&x.p<=6?PTS[x.p-1]:0;if(isT)trvScore(e,x);x.med=sc&&x.p&&x.p<=3?x.p:0;x.ids=x.np?[]:(x.rw||[]).map((n,k)=>{const c=(x.rc&&x.rc[k])||x.cl;return FOR(c)?'~'+n:slug(n)+'-'+c})});
       evs.push({r,e});
       for(const x of e.cr){
         x.ids.forEach((id,k)=>{if(id[0]=='~')return;const o=rw[id]||(rw[id]={id,n:x.rw[k],cl:(x.rc&&x.rc[k])||x.cl,g:e.g,c:e.c,ld:'',h:[],mate:{}});if(e.g=='F'||e.g=='M'){o.gc=o.gc||{F:0,M:0};o.gc[e.g]++}if(r.d>=o.ld){o.c=e.c;o.ld=r.d;if(e.g!='X')o.g=e.g}o.h.push({r,e,x,k});for(const o2 of x.ids)if(o2!=id&&o2[0]!='~')o.mate[o2]=(o.mate[o2]||0)+1});
@@ -736,7 +742,7 @@ const build=()=>{
   document.getElementById('stats').innerHTML=[[REGS.filter(r=>r.ev.length).length,'regatas'],[evs.length,'pruebas'],[IDX.list.length,'remeros'],[allClubs().filter(c=>!(STCL[c.id]&&STCL[c.id].pais)).length,'clubes']].map(([n,l])=>'<div><b>'+n+'</b><span>'+l+'</span></div>').join('');
 };
 
-const clubPts=(y,g,k,rid)=>{const o={};for(const {r,e} of IDX.evs){if(y&&r.y!=y)continue;if(g&&e.g!=g)continue;if(k&&hc(r,e)!=k)continue;if(rid&&r.id!=rid)continue;for(const x of e.cr){const c=o[x.cl]||(o[x.cl]={...CL(x.cl),pt:0,m:[0,0,0],nb:0});c.pt+=x.pt;c.nb++;if(x.med)c.m[x.med-1]++}}return Object.values(o).sort((a,b)=>b.m[0]-a.m[0]||b.m[1]-a.m[1]||b.m[2]-a.m[2]||b.pt-a.pt)};
+const clubPts=(y,g,k,rid)=>{const o={};for(const {r,e} of IDX.evs){if(y&&r.y!=y)continue;if(g&&e.g!=g)continue;if(k&&hc(r,e)!=k)continue;if(rid&&r.id!=rid)continue;for(const x of e.cr){const c=o[x.cl]||(o[x.cl]={...CL(x.cl),pt:0,m:[0,0,0],nb:0});c.nb++;if(x.med)c.m[x.med-1]++;if(x.ptc){for(const k in x.ptc){const d=o[k]||(o[k]={...CL(k),pt:0,m:[0,0,0],nb:0});d.pt+=x.ptc[k]}}else c.pt+=x.pt}}const L=Object.values(o);L.forEach(c=>c.pt=Math.round(c.pt*10)/10);return k=='travesia'?L.sort((a,b)=>b.pt-a.pt||b.m[0]-a.m[0]||b.m[1]-a.m[1]||b.m[2]-a.m[2]):L.sort((a,b)=>b.m[0]-a.m[0]||b.m[1]-a.m[1]||b.m[2]-a.m[2]||b.pt-a.pt)};
 const medals=(o,y,k)=>{const m=[0,0,0];for(const h of o.h)if(!h.cox&&h.x.med&&(!y||h.r.y==y)&&(!k||hc(h.r,h.e)==k))m[h.x.med-1]++;return m};
 const evName=e=>(BOATS[e.b]?BOATS[e.b].n:e.b)+(BOATS[e.b]&&BOATS[e.b].nc?' ':' ('+e.b+') ')+catName(e.c)+' '+(G[e.g]||'')+(e.x?' · '+e.x:'');
 const crewL=x=>x.np?esc((x.rw||[]).join(', ')):x.ids.map(rl).join(', ');const coxL=x=>x.np?esc(x.cox||''):(rl(slug(x.cox)+'-'+(x.rcx||x.cl))||esc(x.cox||''));
@@ -758,13 +764,13 @@ const hDate=h=>h.e.dia&&h.r.d2&&h.e.dia.startsWith(String(+h.r.d2.slice(8)))?h.r
 const pl=(n,a,b)=>n+' '+(n==1?a:b);
 const kmf=m=>m>=1000?(Math.round(m/100)/10).toString().replace('.',',')+' km':m+' m';
 const regInfo=r=>{if(r._i)return r._i;const cl=new Set(),rw=new Set(),pts={},m={},md3={};let b=0;
-  for(const e of r.ev)for(const x of e.cr){b++;cl.add(x.cl);x.ids.forEach(i=>rw.add(i));pts[x.cl]=(pts[x.cl]||0)+x.pt;if(x.med==1)m[x.cl]=(m[x.cl]||0)+1;if(x.med)(md3[x.cl]||(md3[x.cl]=[0,0,0]))[x.med-1]++}
+  for(const e of r.ev)for(const x of e.cr){b++;cl.add(x.cl);x.ids.forEach(i=>rw.add(i));if(x.ptc){for(const k in x.ptc)pts[k]=(pts[k]||0)+x.ptc[k]}else pts[x.cl]=(pts[x.cl]||0)+x.pt;if(x.med==1)m[x.cl]=(m[x.cl]||0)+1;if(x.med)(md3[x.cl]||(md3[x.cl]=[0,0,0]))[x.med-1]++}
   const rk=Object.entries(pts).filter(p=>p[1]>0).sort((a,b)=>b[1]-a[1]);
   const med=Object.entries(md3).sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]||b[1][2]-a[1][2]);
   return r._i={botes:b,clubes:cl.size,remeros:rw.size,rk,oros:m,med}};
 const rstat=(o,f={})=>{const s={o,pr:0,reg:new Set(),m:[0,0,0],pt:0,km:0,boats:new Set(),cox:0};
   for(const h of o.h){if(f.y&&h.r.y!=f.y)continue;if(f.k&&hc(h.r,h.e)!=f.k)continue;if(f.c&&h.e.c!=f.c)continue;if(f.g&&h.e.g!=f.g)continue;
-    s.pr++;s.reg.add(h.r.id);s.km+=evDist(h.r,h.e);if(h.cox){s.cox++;continue}if(h.x.med)s.m[h.x.med-1]++;s.pt+=h.x.pt;s.boats.add(h.e.b)}
+    s.pr++;s.reg.add(h.r.id);s.km+=evDist(h.r,h.e);if(h.cox){s.cox++;continue}if(h.x.med)s.m[h.x.med-1]++;s.pt+=(h.x.ptr||h.x.pt);s.boats.add(h.e.b)}
   s.nreg=s.reg.size;s.med=s.m[0]+s.m[1]+s.m[2];return s};
 const medTxt=m=>md(1)+m[0]+' &nbsp;'+md(2)+m[1]+' &nbsp;'+md(3)+m[2];
 const band=(k,t)=>'<section class="pband"><div class="pin"><div class="pmain"><p class="pclub">'+k+'</p><h1>'+t+'</h1></div></div><div style="height:24px"></div></section><div class="wrap" style="margin-top:20px">';
@@ -1306,13 +1312,13 @@ const carChamp=(D,y)=>{if(CAMPEON[y])return CAMPEON[y];const t={};for(const v of
 const carClub=id=>{const D=carData();if(!D.T.length)return null;const py={};let n=0;for(const v of D.T)if(v.x.cl==id){py[v.y]=(py[v.y]||0)+1;n++}
  const gen=D.ys.filter(y=>carChamp(D,y)==id).sort((a,b)=>a-b);return {D,py,n,gen}};
 const CLGEN=(id,pais)=>{if(pais)return 0;try{const K=carClub(id);return K?K.gen.length:0}catch(e){return 0}};
-const TRVPT=n=>n>=4?[10,7,5,3,2,1]:n>=2?[10,7,5]:[10];
+const TRVCAMP={2014:'barc'}; // campeones oficiales cuando los resultados cargados no alcanzan
 const trvYears=()=>{if(trvYears.c&&trvYears.n==REGS.length)return trvYears.c;const Y={};
- for(const {r,e} of IDX.evs){if(hc(r,e)!='travesia')continue;const cl=e.cr.filter(x=>x.p>0);if(!cl.length)continue;const sc=TRVPT(cl.length);const o=Y[r.y]||(Y[r.y]={});
-  for(const x of cl){if(!x.cl||(STCL[x.cl]||{}).ext||(STCL[x.cl]||{}).pais)continue;
-   const tied=cl.filter(z=>z.p==x.p).length;let pb=0;for(let k=0;k<tied;k++)pb+=sc[x.p-1+k]||0;pb/=tied; // Art. 16
-   const nr=(x.rw&&x.rw.filter(Boolean).length)||(BOATS[e.b]||{}).s||1;const c=o[x.cl]||(o[x.cl]={pt:0,ps:[0,0,0,0,0,0]});c.pt+=pb*nr;if(x.p<=6)c.ps[x.p-1]++}}
- const out={};for(const y in Y){const l=Object.entries(Y[y]).filter(z=>z[1].pt>0).sort((a,b)=>b[1].pt-a[1].pt||b[1].ps.map((v,k)=>v-a[1].ps[k]).find(v=>v)||0).map(([c,v])=>[c,Math.round(v.pt*10)/10]);if(l.length)out[y]=l}
+ for(const {r,e} of IDX.evs){if(hc(r,e)!='travesia')continue;const o=Y[r.y]||(Y[r.y]={});
+  const add=(c,v,x)=>{if(!c||(STCL[c]||{}).ext||(STCL[c]||{}).pais)return;const d=o[c]||(o[c]={pt:0,ps:[0,0,0,0,0,0]});d.pt+=v};
+  for(const x of e.cr){if(!x.p||!x.pt)continue;if(x.ptc){for(const k in x.ptc)add(k,x.ptc[k])}else add(x.cl,x.pt);const d=o[x.cl];if(d&&x.p<=6)d.ps[x.p-1]++}}
+ const out={};for(const y in Y){let l=Object.entries(Y[y]).filter(z=>z[1].pt>0).sort((a,b)=>b[1].pt-a[1].pt||b[1].ps.map((v,k)=>v-a[1].ps[k]).find(v=>v)||0).map(([c,v])=>[c,Math.round(v.pt)]);
+  const oc=TRVCAMP[y];if(oc){const k=l.findIndex(z=>z[0]==oc);if(k>0){const z=l.splice(k,1)[0];l.unshift(z)}}if(l.length)out[y]=l}
  trvYears.n=REGS.length;return trvYears.c=out};
 const trvRow=r=>'<tr><td>'+r.y+'</td><td>'+(r.p==1?'<b>1º · campeón</b>':r.p+'º')+'</td><td class="n">'+r.pt+'</td></tr>';
 const trvBox=id=>{const T=trvYears();const ys=Object.keys(T).map(Number).sort((a,b)=>b-a);if(!ys.length)return '';
@@ -1320,7 +1326,7 @@ const trvBox=id=>{const T=trvYears();const ys=Object.keys(T).map(Number).sort((a
  return '<section class="box" id="c-trv"><h2>Campeonato de travesía</h2><div class="carn"><div><b>'+gen.length+'</b><span>'+(gen.length==1?'vez ganó la general':'veces ganó la general')+'</span></div></div>'+
  (gen.length?'<p><b>Campeón de la general:</b> '+gen.slice().sort((a,b)=>a-b).join(', ')+'.</p>':'')+
  (rows.length?'<h3 class="hih">Puesto en la general de cada año</h3><div class="scroll"><table class="ptbl nocut"><thead><tr><th>Año</th><th>Puesto</th><th class="n">Puntos</th></tr></thead><tbody>'+rows.slice(0,8).map(trvRow).join('')+'</tbody></table></div>'+(rows.length>8?'<details class="more"><summary>Ver los años anteriores</summary><div class="scroll"><table class="ptbl nocut"><tbody>'+rows.slice(8).map(trvRow).join('')+'</tbody></table></div></details>':''):'<p class="mute">No sumó puntos en las travesías cargadas.</p>')+
- '<p class="small mute" style="margin-top:12px">La general es la suma de puntos del año en todas las travesías, según el reglamento de travesía de la AARA: 10, 7, 5, 3, 2 y 1 por tripulante del 1º al 6º de cada categoría; con 2 o 3 botes puntúan los tres primeros y con uno solo, el ganador. Cuentan las travesías cargadas en Ampollados ('+ys[ys.length-1]+' a '+ys[0]+'), y los botes mixtos suman todo para el club con que figuran.</p></section>'};
+ (rows.some(r=>TRVCAMP[r.y])?'<p class="small" style="margin-top:10px">En '+rows.filter(r=>TRVCAMP[r.y]).map(r=>r.y).join(', ')+' figura el campeón oficial; con las regatas que tenemos cargadas ese año los puntos no alcanzan para reflejarlo.</p>':'')+'<p class="small mute" style="margin-top:12px">La general es la suma de puntos del año en todas las travesías, según el reglamento de travesía de la AARA: 10, 7, 5, 3, 2 y 1 por tripulante del 1º al 6º de cada categoría; con 2 o 3 botes puntúan los tres primeros y con uno solo, el ganador. Cuentan las travesías cargadas en Ampollados ('+ys[ys.length-1]+' a '+ys[0]+'), y los botes mixtos suman todo para el club con que figuran.</p></section>'};
 const carBox=id=>{const K=carClub(id);if(!K)return '';const {D,py,n,gen}=K;const y0=D.ys[D.ys.length-1],y1=D.ys[0];
  const yrs=Object.keys(py).map(Number).sort((a,b)=>b-a);const mx=Math.max(1,...Object.values(py));
  return '<section class="box" id="c-car"><h2>Campeonato Argentino</h2><div class="carn">'+[[gen.length,gen.length==1?'vez campeón general':'veces campeón general'],[n,n==1?'prueba ganada':'pruebas ganadas']].map(([a,b])=>'<div><b>'+a+'</b><span>'+b+'</span></div>').join('')+'</div>'+
