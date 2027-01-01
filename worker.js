@@ -5,7 +5,7 @@ import { blogApi } from './blog-api.js';
 let META = null;
 let MV = null;
 const loadMeta = async (env, url) => { if (!META) { try { META = await (await env.ASSETS.fetch(new Request(url.origin + '/meta.json'))).json(); } catch (e) { META = {}; } } };
-const PAGES = new Set(['', 'resultados', 'campeones', 'rankings', 'clubes', 'seleccion', 'colabora', 'faltan', 'calendario', 'previa', 'master', 'privacidad', 'blog', 'buscar', 'cara-a-cara', 'cara-a-cara-clubes',
+const PAGES = new Set(['', 'resultados', 'campeones', 'rankings', 'clubes', 'seleccion', 'colabora', 'faltan', 'calendario', 'previa', 'master', 'privacidad', 'blog', 'buscar', 'aara', 'cara-a-cara', 'cara-a-cara-clubes',
   'resultados/oficial', 'resultados/promocional', 'resultados/travesia', 'resultados/coastal', 'resultados/internacional', 'rankings/records', 'rankings/campeones', 'rankings/clubes', 'rankings/curiosidades']);
 // Direcciones viejas o alternativas de la app -> la dirección principal
 const ALT = { oficial: '/resultados/oficial', promocional: '/resultados/promocional', travesia: '/resultados/travesia', coastal: '/resultados/coastal', internacional: '/resultados/internacional', regatas: '/resultados', ranking: '/rankings', records: '/rankings/records', historial: '/rankings/campeones', curiosidades: '/rankings/curiosidades', remeros: '/buscar' };

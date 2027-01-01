@@ -168,6 +168,8 @@ for k,t in {'records':'Récords del remo argentino','campeones':'Historial de ca
 W('privacidad','','<h1>Política de privacidad</h1><p>Cómo usa Ampollados los datos de quienes visitan el sitio y comentan en el blog.</p>')
 GEN['privacidad']=('Política de privacidad','Política de privacidad de Ampollados.')
 W('blog','','<h1>Blog de Ampollados</h1><p>Notas, historias y datos del remo argentino.</p>')
+W('aara','','<h1>Historia del remo argentino y de la AARA</h1><p>Desde la primera regata en el río Luján en 1873 y la fundación de la Asociación Argentina de Remo en 1901 hasta hoy: hitos, medallas olímpicas y los campeones del Campeonato Argentino y de travesía.</p>')
+GEN['aara']=('Historia del remo argentino y de la AARA','Hitos del remo argentino desde 1873, la fundación de la AARA en 1901, medallas olímpicas y campeones del Campeonato Argentino y de travesía.')
 GEN['blog']=('Blog de remo argentino','Notas, historias y datos del remo argentino en Ampollados.')
 W('buscar','','<h1>Buscar remeros, clubes y regatas</h1><p>Encontrá a cualquier remero, club o regata del remo argentino.</p>')
 W('cara-a-cara','','<h1>Cara a cara entre remeros</h1><p>Elegí dos remeros y mirá cuántas veces corrieron la misma prueba y quién terminó adelante.</p>')
@@ -187,7 +189,7 @@ for k,v in meta.items():
     if 'o' in v: mm['o']=v['o']
     c=open(f).read(); open(f,'w').write('<!--M:'+json.dumps(mm,ensure_ascii=False).replace('-->','--\\u003e')+'-->'+c)
 
-base=['','resultados','campeones','rankings','clubes','seleccion','colabora','faltan','calendario','previa','master','blog']+['resultados/'+k for k in RESK]+['rankings/'+k for k in ('records','campeones','clubes','curiosidades')]
+base=['','resultados','campeones','rankings','clubes','seleccion','colabora','faltan','calendario','previa','master','blog','aara']+['resultados/'+k for k in RESK]+['rankings/'+k for k in ('records','campeones','clubes','curiosidades')]
 LM={'regatas/'+r['id']:(r.get('d2') or r['d']) for r in regs}
 urls=[('https://ampollados.com.ar/'+u,None) for u in base]+[('https://ampollados.com.ar/'+('clubes/'+k[9:]+'/historia' if k.startswith('historia/') else k),LM.get(k)) for k in sorted(meta) if not k.startswith('page/')]
 open(os.path.join(ROOT,'public','sitemap-main.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc>'+(f'<lastmod>{d}</lastmod>' if d and '1970'<=d<=_hoy else '')+'</url>\n' for u,d in urls)+'</urlset>\n')
