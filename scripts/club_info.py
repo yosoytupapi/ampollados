@@ -25,9 +25,9 @@ HI={
  's':[['Historia del BARC','https://barc.com.ar/en/history/'],['Wikipedia','https://en.wikipedia.org/wiki/Buenos_Aires_Rowing_Club']]},
 'tbc':{'h':[[1888,'Lo fundan remeros británicos que se separan del Buenos Aires Rowing Club.'],[1901,'Es uno de los seis clubes que fundan la Asociación Argentina de Remo.']],
  's':[['Wikipedia','https://en.wikipedia.org/wiki/Rowing_Club_Argentino']]},
-'crlm':{'h':[[1876,'Se funda el 18 de julio en Buenos Aires, con su primera sede en la Vuelta de Rocha, sobre el Riachuelo.'],[1901,'Es uno de los seis clubes que fundan la Asociación Argentina de Remo.'],[1927,'Inaugura su edificio actual en Tigre, con la presencia del presidente Marcelo T. de Alvear.'],[2026,'Cumple 150 años.']],
+'crlm':{'h':[[1876,'Se funda el 18 de julio en Buenos Aires, con su primera sede en la Vuelta de Rocha, sobre el Riachuelo.'],[1901,'Es uno de los seis clubes que fundan la Asociación Argentina de Remo.'],[1927,'Inaugura su edificio actual en Tigre, con la presencia del presidente Marcelo T. de Alvear.'],[1952,'Eduardo Guerrero gana, junto a Tranquilo Capozzo, el oro olímpico en doble par en Helsinki: la única medalla dorada del remo argentino.'],[2026,'Cumple 150 años.']],
  'a':[['Presidente','Gustavo Louzao','desde julio de 2026']],
- 's':[['Tiempo Argentino','https://www.tiempoar.com.ar/ta_article/club-de-regatas-la-marina-del-delta-para-el-mundo-un-icono-del-remo-nacional-que-cumplio-150-anos/']]},
+ 's':[['Tiempo Argentino','https://www.tiempoar.com.ar/ta_article/club-de-regatas-la-marina-del-delta-para-el-mundo-un-icono-del-remo-nacional-que-cumplio-150-anos/'],['Legislatura bonaerense','https://normas.gba.gob.ar/documentos/VG5nLbTM.html']]},
 'crt':{'h':[[1890,'Lo funda la comunidad alemana de Buenos Aires con el nombre de Ruder Verein Teutonia.'],[1901,'Es uno de los seis clubes que fundan la Asociación Argentina de Remo.'],[2024,'Sonia Baluzzo lo representa en los Juegos Olímpicos de París.']],
  's':[['World Rowing','https://worldrowing.com/2019/05/28/what-name-rowing-club-names-around-the-world/'],['Olympedia','https://www.olympedia.org/affiliations/270057']]},
 'cnz':{'h':[[1928,'Se funda el 28 de noviembre en Zárate.'],[2019,'Evelyn Silvestro y Franco Calvo ganan el oro en cuádruple con timonel de remo coastal en los Juegos Suramericanos de Playa de Rosario.'],[2026,'Agustín Scenna y Juan Martín Mancino reman con el seleccionado en la Royal Canadian Henley Regatta.']],
@@ -49,6 +49,14 @@ HI={
  's':[['La Capital','https://www.lacapital.com.ar/ovacion/rosario-rowing-club-el-decano-los-remos-n10020293.html']]},
 'cralb':{'h':[[1919,'Se funda en Alberdi (Rosario), dedicado en sus comienzos al remo y la natación. El 11 de noviembre ya compite en las regatas internacionales del Tigre.'],[1924,'Justo Pellejero (hijo), socio del club, integra la primera delegación argentina en los Juegos Olímpicos de París.']],
  's':[['La Capital','https://www.lacapital.com.ar/ovacion/cien-anos-junto-al-rio-n1744540.html']]},
+'cci':{'h':[[1910,'Se funda en Tigre, impulsado por la comunidad italiana.'],[1921,'Inaugura su sede, un palacio de estilo veneciano proyectado por el arquitecto Gaetano Moretti.'],[1952,'Tranquilo Capozzo gana, junto a Eduardo Guerrero, el oro olímpico en doble par en Helsinki: la única medalla dorada del remo argentino.']],
+ 's':[['Billiken','https://billiken.lat/interesante/canottieri-italiani-un-asombroso-palacio-en-tigre/'],['Legislatura bonaerense','https://normas.gba.gob.ar/documentos/VG5nLbTM.html']]},
+'crha':{'h':[[1913,'Se funda el 10 de abril en Buenos Aires.'],[1947,'Reforma su estatuto en la asamblea del 12 de junio.']],
+ 's':[['Estatuto del club','https://www.crha.org.ar/img/files/610da62e326c53b173b6db7eb.pdf']]},
+'nrc':{'h':[[1916,'Se funda el 9 de junio en Tigre como Nacional Rowing Club. Más tarde pasa a llamarse Nahuel, nombre mapuche del tigre, y conserva las iniciales. Hoy su sede es la casona donde veraneaba la familia Urquiza.']],
+ 's':[['Flags of the World','https://www.fotw.info/flags/ar~nrc.html'],['Página/12','https://www.pagina12.com.ar/diario/suplementos/turismo/subnotas/436-444-2004-08-01.html']]},
+'cbc':{'h':[[1898,'Se funda en Campana.'],[1901,'Es uno de los seis clubes que fundan la Asociación Argentina de Remo.']],
+ 's':[['Wikipedia','https://en.wikipedia.org/wiki/Rowing_Club_Argentino']]},
 }
 for d in ['/home/claude/ampollados/public/data','/home/claude/paladas/data']:
     f=d+'/index.json';x=json.load(open(f))
